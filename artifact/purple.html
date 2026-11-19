@@ -1,0 +1,904 @@
+<title>보라 발사</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-bleed stage; HUD floats on the safe-area edges; start card centered. One committed dark look. */
+:root{
+  --bg:#07050d;
+  --ink:#f4f0ff;
+  --dim:rgba(244,240,255,.66);
+  --glass:rgba(16,10,30,.6);
+  --line:rgba(255,255,255,.16);
+  --red:#ff3a52;
+  --blue:#3a94ff;
+  --purple:#a945ff;
+  --display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--bg);touch-action:none}
+#vid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+
+#steps{position:fixed;left:0;right:0;top:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  pointer-events:none}
+.step{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:var(--glass);white-space:nowrap;
+  border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--dim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:color .2s,border-color .2s}
+.step b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:rgba(255,255,255,.1);color:var(--ink)}
+.step.on{color:var(--ink);border-color:rgba(255,255,255,.42)}
+.step[data-k="1"].on b{background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.step[data-k="2"].on b{background:var(--purple)}
+.step[data-k="3"].on b{background:#fff;color:#2a0b55}
+#hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);text-align:center;font-size:15px;font-weight:500;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));text-shadow:0 1px 8px rgba(0,0,0,.85);pointer-events:none}
+
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+#dock button{pointer-events:auto;font:500 13px var(--body);color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+#dock button[aria-pressed="true"]{border-color:rgba(255,255,255,.55);background:rgba(120,60,220,.5)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+#intro{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;
+  padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(60% 45% at 25% 35%,rgba(255,40,70,.22),transparent 70%),
+             radial-gradient(60% 45% at 75% 65%,rgba(40,120,255,.24),transparent 70%),var(--bg)}
+.card{width:min(440px,100%);display:grid;gap:18px}
+.card h1{margin:0;font:400 clamp(44px,13vw,64px)/1 var(--display);letter-spacing:.01em;
+  background:linear-gradient(100deg,var(--red),var(--purple) 50%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0;font-size:15px;line-height:1.6;color:var(--dim)}
+.lede strong{color:var(--ink)}
+.cta{font:400 20px var(--display);letter-spacing:.02em;color:#fff;border:0;border-radius:14px;padding:16px;cursor:pointer;
+  background:linear-gradient(100deg,#e0203d,#8a2dff 50%,#1f6dff);box-shadow:0 10px 40px rgba(140,50,255,.45)}
+.or{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.or h2{margin:0;font-size:15px;font-weight:700}
+.or p{margin:0;font-size:13px;line-height:1.6;color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{flex:1 1 140px;font:500 15px var(--body);color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.ghost:disabled,.cta:disabled{opacity:.55;cursor:progress}
+#status{font-size:13px;color:var(--dim);min-height:1.4em;margin:0}
+#status.err{color:#ff9aa6}
+@media (prefers-reduced-motion:reduce){.step{transition:none}}
+</style>
+
+<canvas id="stage"></canvas>
+<video id="vid" playsinline muted loop></video>
+<input id="fileCap" type="file" accept="video/*" capture="user" hidden>
+<input id="filePick" type="file" accept="video/*" hidden>
+
+<div id="steps" hidden>
+  <div class="step" data-k="1"><b>1</b>구슬 소환</div>
+  <div class="step" data-k="2"><b>2</b>구슬 합치기</div>
+  <div class="step" data-k="3"><b>3</b>던져서 발사</div>
+</div>
+<div id="hint" hidden></div>
+<div id="dock" hidden>
+  <button id="bNew" type="button" data-for="video">영상 바꾸기</button>
+  <button id="bMirror" type="button" data-for="video" aria-pressed="false">좌우반전</button>
+  <button id="bSlow" type="button" data-for="video" aria-pressed="false">느리게</button>
+  <button id="bBones" type="button" data-for="video" aria-pressed="false">손 뼈대</button>
+  <button id="bSound" type="button" aria-pressed="true">소리</button>
+  <button id="bHome" type="button">처음으로</button>
+</div>
+
+<section id="intro">
+  <div class="card">
+    <h1>보라 발사</h1>
+    <p class="lede"><strong>빨강</strong>과 <strong>파랑</strong> 구슬을 부딪혀 보라 구슬을 만들고, 휙 던져서 발사하세요.</p>
+    <button id="goTouch" class="cta" type="button">터치로 바로 시작</button>
+    <div class="or">
+      <h2>내 손으로 하기</h2>
+      <p>이 페이지에서는 실시간 카메라를 켤 수 없어요. 양손 검지를 펴고 부딪힌 뒤 던지는 모습을 찍어 올리면, 영상 속 손을 인식해서 효과를 입혀 줘요. 영상은 기기 안에서만 처리돼요.</p>
+      <div class="row">
+        <button id="goCap" class="ghost" type="button">지금 촬영하기</button>
+        <button id="goPick" class="ghost" type="button">영상 고르기</button>
+      </div>
+    </div>
+    <p id="status">처음 손 인식을 쓸 때 인식 엔진(약 17MB)을 한 번 내려받아요.</p>
+  </div>
+</section>
+
+<script type="module">
+/* ---------- small math ---------- */
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const easeOutBack = t => { const c = 1.9; t = clamp(t, 0, 1) - 1; return 1 + (c + 1) * t * t * t + c * t * t; };
+const rand = (a, b) => a + Math.random() * (b - a);
+
+/* One Euro filter: low jitter when still, low lag when moving fast */
+class OneEuro {
+  constructor(minCutoff, beta, dCutoff = 1.2) { this.minCutoff = minCutoff; this.beta = beta; this.dCutoff = dCutoff; this.reset(); }
+  reset() { this.x = null; this.dx = 0; this.t = null; }
+  a(cutoff, dt) { const tau = 1 / (TAU * cutoff); return 1 / (1 + tau / dt); }
+  filter(x, t) {
+    if (this.t === null) { this.t = t; this.x = x; this.dx = 0; return x; }
+    const dt = Math.max(1e-3, t - this.t); this.t = t;
+    const dx = (x - this.x) / dt;
+    this.dx += this.a(this.dCutoff, dt) * (dx - this.dx);
+    const cutoff = this.minCutoff + this.beta * Math.abs(this.dx);
+    this.x += this.a(cutoff, dt) * (x - this.x);
+    return this.x;
+  }
+}
+/* filters a screen point in units of the short screen side, so tuning is resolution independent */
+class PointFilter {
+  constructor(minCutoff = 1.6, beta = 6) { this.fx = new OneEuro(minCutoff, beta); this.fy = new OneEuro(minCutoff, beta); }
+  reset() { this.fx.reset(); this.fy.reset(); }
+  filter(p, t) { return [this.fx.filter(p[0] / S, t) * S, this.fy.filter(p[1] / S, t) * S]; }
+}
+
+const MP_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+
+const TAU = Math.PI * 2;
+const $ = s => document.querySelector(s);
+const canvas = $('#stage'), ctx = canvas.getContext('2d');
+const video = $('#vid');
+const params = new URLSearchParams(location.search);
+
+let W = 0, H = 0, S = 1, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight; S = Math.min(W, H);
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  for (const tr of tracks) if (tr.homeF) {
+    tr.home = [tr.homeF[0] * W, tr.homeF[1] * H];
+    if (tr.rest) tr.rest = [clamp(tr.rest[0], 0, W), clamp(tr.rest[1], 0, H)];
+  }
+}
+window.addEventListener('resize', () => resize());
+
+/* ---------- state ---------- */
+let mode = 'intro';                        // intro | touch | video
+let landmarker = null, modelPromise = null, videoURL = null;
+let mirror = false, running = false, showBones = params.has('debug'), soundOn = true;
+let lastVideoTime = -1, lastDetectTs = 0;
+let tracks = [], nextId = 1;
+let phase = 'split', phaseT = 0;          // split | fusing | purple | fired
+let purple = null, proj = null;
+let particles = [], rings = [], voids = [];
+let flash = { a: 0, c: [255, 255, 255] }, shake = 0;
+let lastHandSeen = 0, startedAt = 0;
+let detMs = 0;
+
+const LOST_MS = 220;          // keep a hand alive this long without detections
+const FIRE_SPEED = 2.3;       // short-screen-sides per second
+const HAND_CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const PAL = {
+  red:    { hi: [255,230,232], core: [255,70,92],  edge: [176,0,28],  glow: [255,40,70],  rim: [255,200,208], sw: [[255,160,175],[255,20,60]] },
+  blue:   { hi: [226,242,255], core: [60,155,255], edge: [10,60,210], glow: [40,130,255], rim: [200,228,255], sw: [[160,215,255],[20,90,255]] },
+  purple: { hi: [255,220,255], core: [150,50,255], edge: [40,18,210], glow: [165,70,255], rim: [255,255,255], sw: [[255,60,240],[60,40,255]] },
+};
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+/* ---------- video → screen mapping (contain, optional mirror) ---------- */
+const map = { s: 1, ox: 0, oy: 0, dw: 0, dh: 0 };
+function updateMap() {
+  const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+  map.s = Math.min(W / vw, H / vh); map.dw = vw * map.s; map.dh = vh * map.s;
+  map.ox = (W - map.dw) / 2; map.oy = (H - map.dh) / 2;
+}
+function toScreen(p) {
+  let x = map.ox + p.x * map.dw; const y = map.oy + p.y * map.dh;
+  if (mirror) x = W - x;
+  return [x, y];
+}
+
+/* ---------- hand tracking ---------- */
+function newTrack(color) {
+  return { id: nextId++, color, pts: null, palm: [0,0], lastSeen: 0, seen: false,
+    f: new PointFilter(1.6, 6), sf: null, anchor: null, r: 0, dir: [0,-1], pointing: false, power: 0,
+    hist: [], vel: [0,0], speed: 0, lastFastSpeed: 0, spawnedSound: false };
+}
+function palmOf(P) {
+  const ids = [0,5,9,13,17]; let x = 0, y = 0;
+  for (const i of ids) { x += P[i][0]; y += P[i][1]; }
+  return [x / 5, y / 5];
+}
+function d3(a, b) { return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); }
+
+function processHands(res, tMs) {
+  const t = tMs / 1000;
+  const dets = (res.landmarks || []).map((lms, i) => {
+    const P = lms.map(toScreen);
+    return { P, palm: palmOf(P), world: res.worldLandmarks && res.worldLandmarks[i] };
+  });
+  for (const tr of tracks) tr.seen = false;
+
+  // match detections to existing tracks (nearest palm, gated)
+  const pairs = [];
+  dets.forEach((d, di) => tracks.forEach((tr, ti) => pairs.push([dist(d.palm, tr.palm), di, ti])));
+  pairs.sort((a, b) => a[0] - b[0]);
+  const usedD = new Set(), usedT = new Set(), assign = new Map();
+  for (const [dd, di, ti] of pairs) {
+    if (usedD.has(di) || usedT.has(ti) || dd > S * 0.6) continue;
+    usedD.add(di); usedT.add(ti); assign.set(di, tracks[ti]);
+  }
+  // unmatched detections → new tracks; colour = opposite of the other hand, else by screen side
+  const fresh = dets.map((d, i) => i).filter(i => !assign.has(i)).sort((a, b) => dets[a].palm[0] - dets[b].palm[0]);
+  for (const di of fresh) {
+    if (tracks.length >= 2) {
+      // replace the stalest unmatched track
+      const stale = tracks.filter(tr => !usedT.has(tracks.indexOf(tr))).sort((a, b) => a.lastSeen - b.lastSeen)[0];
+      if (!stale) continue;
+      usedT.add(tracks.indexOf(stale)); stale.f.reset(); stale.hist = []; stale.anchor = null; stale.sf = null;
+      assign.set(di, stale); continue;
+    }
+    const other = tracks[0];
+    const color = other ? (other.color === 'red' ? 'blue' : 'red') : (dets[di].palm[0] < W / 2 ? 'red' : 'blue');
+    const tr = newTrack(color); tracks.push(tr); usedT.add(tracks.length - 1); assign.set(di, tr);
+  }
+  for (const [di, tr] of assign) updateTrack(tr, dets[di], t, tMs);
+  if (dets.length) lastHandSeen = tMs;
+}
+
+function updateTrack(tr, d, t, tMs) {
+  const P = d.P;
+  tr.pts = P; tr.palm = d.palm; tr.lastSeen = tMs; tr.seen = true;
+  const scale = Math.max(8, dist(P[0], P[9]));
+  tr.sf = tr.sf == null ? scale : lerp(tr.sf, scale, 0.25);
+
+  // is the index finger extended? use 3D world landmarks so it works when pointing at the camera too
+  let ratio;
+  if (d.world) ratio = d3(d.world[0], d.world[8]) / Math.max(1e-4, d3(d.world[0], d.world[5]));
+  else ratio = dist(P[0], P[8]) / Math.max(1, dist(P[0], P[5]));
+  const curl = d.world ? d3(d.world[5], d.world[8]) / Math.max(1e-4, d3(d.world[5], d.world[6])) : 2.5;
+  if (!tr.pointing && ratio > 1.55 && curl > 1.9) tr.pointing = true;
+  else if (tr.pointing && (ratio < 1.32 || curl < 1.6)) tr.pointing = false;
+
+  // orb sits just beyond the fingertip, along the finger
+  let dx = P[8][0] - P[6][0], dy = P[8][1] - P[6][1]; const dl = Math.hypot(dx, dy) || 1;
+  dx /= dl; dy /= dl; tr.dir = [dx, dy];
+  const raw = [P[8][0] + dx * tr.sf * 0.30, P[8][1] + dy * tr.sf * 0.30];
+  const prev = tr.anchor;
+  tr.anchor = tr.f.filter(raw, t);
+  tr.r = tr.sf * 0.42;
+
+  // velocity over ~90 ms window (in short-sides per second)
+  tr.hist.push([tMs, tr.anchor[0], tr.anchor[1]]);
+  while (tr.hist.length > 2 && tMs - tr.hist[0][0] > 110) tr.hist.shift();
+  const h0 = tr.hist[0], dtw = (tMs - h0[0]) / 1000;
+  if (dtw > 0.02) { tr.vel = [(tr.anchor[0] - h0[1]) / dtw / S, (tr.anchor[1] - h0[2]) / dtw / S]; }
+  else if (!prev) tr.vel = [0, 0];
+  tr.speed = Math.hypot(tr.vel[0], tr.vel[1]);
+  if (tr.speed > 1.2) tr.lastFastSpeed = tr.speed, tr.lastFastAt = tMs;
+}
+
+/* ---------- audio ---------- */
+let ac = null, noiseBuf = null;
+function initAudio() {
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate);
+    const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  } catch { ac = null; }
+}
+function env(g, t0, a, peak, dec) { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + dec); }
+function sfx(kind, pitch = 1) {
+  if (!ac || !soundOn) return;
+  const t0 = ac.currentTime, out = ac.createGain(); out.gain.value = 0.8; out.connect(ac.destination);
+  if (kind === 'spawn') {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(320 * pitch, t0); o.frequency.exponentialRampToValueAtTime(900 * pitch, t0 + 0.18);
+    env(g, t0, 0.01, 0.12, 0.25); o.connect(g).connect(out); o.start(t0); o.stop(t0 + 0.4);
+  } else if (kind === 'fuse') {
+    const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(3000, t0); f.frequency.exponentialRampToValueAtTime(120, t0 + 0.9);
+    env(g, t0, 0.005, 0.9, 1.0); n.connect(f).connect(g).connect(out); n.start(t0); n.stop(t0 + 1.2);
+    const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(150, t0); o.frequency.exponentialRampToValueAtTime(38, t0 + 0.8);
+    env(g2, t0, 0.005, 0.9, 0.9); o.connect(g2).connect(out); o.start(t0); o.stop(t0 + 1);
+  } else if (kind === 'fire') {
+    const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(300, t0); f.frequency.exponentialRampToValueAtTime(4200, t0 + 0.5);
+    env(g, t0, 0.02, 0.8, 0.9); n.connect(f).connect(g).connect(out); n.start(t0); n.stop(t0 + 1.2);
+    const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(90, t0); o.frequency.exponentialRampToValueAtTime(30, t0 + 1);
+    env(g2, t0, 0.01, 0.25, 1.0); o.connect(g2).connect(out); o.start(t0); o.stop(t0 + 1.2);
+  }
+}
+
+/* ---------- effects ---------- */
+function burst(x, y, n, colors, spMin, spMax, size, life) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * TAU, sp = rand(spMin, spMax) * S;
+    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: rand(life * 0.6, life),
+      size: rand(size * 0.5, size), c: colors[(Math.random() * colors.length) | 0], kind: Math.random() < 0.7 ? 'spark' : 'dot', drag: 2.6 });
+  }
+}
+function explodeFusion(x, y, r) {
+  flash = { a: 0.9, c: [255, 245, 255] };
+  shake = Math.max(shake, S * 0.03);
+  rings.push({ x, y, r: r, vr: S * 2.2, w: r * 0.5, c: [255, 60, 90], life: 0, max: 0.45 });
+  rings.push({ x, y, r: r, vr: S * 1.6, w: r * 0.45, c: [60, 140, 255], life: 0, max: 0.55 });
+  rings.push({ x, y, r: r * 0.5, vr: S * 3.0, w: r * 0.25, c: [255, 255, 255], life: 0, max: 0.35 });
+  burst(x, y, 70, [[255,50,80],[60,140,255],[255,255,255],[190,90,255]], 0.8, 3.2, Math.max(2, r * 0.12), 0.7);
+  for (let i = 0; i < 2; i++) {
+    const a = rand(0, TAU), d = rand(1.6, 3.2) * r;
+    voids.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: rand(0.5, 1.0) * r, life: 0, max: rand(0.35, 0.55) });
+  }
+  sfx('fuse');
+}
+
+function startFusion(a, b) {
+  const m = [(a.anchor[0] + b.anchor[0]) / 2, (a.anchor[1] + b.anchor[1]) / 2];
+  const r = Math.max(a.r, b.r);
+  phase = 'fusing'; phaseT = performance.now();
+  purple = { x: m[0], y: m[1], r, vx: 0, vy: 0, host: null, born: phaseT, lostAt: 0,
+    from: { red: [...(a.color === 'red' ? a.anchor : b.anchor)], blue: [...(a.color === 'blue' ? a.anchor : b.anchor)] },
+    rr: a.color === 'red' ? a.r : b.r, br: a.color === 'blue' ? a.r : b.r };
+  explodeFusion(m[0], m[1], r);
+}
+
+function fire(dirx, diry, speedHint) {
+  if (!purple) return;
+  const l = Math.hypot(dirx, diry) || 1; dirx /= l; diry /= l;
+  const sp = S * clamp(1.3 + (speedHint || 0) * 0.2, 1.3, 2.4);
+  proj = { x: purple.x, y: purple.y, sx: purple.x, sy: purple.y, vx: dirx * sp, vy: diry * sp, r0: purple.r, r: purple.r,
+    t0: performance.now(), path: [[purple.x, purple.y]], gone: false, beam: 1 };
+  phase = 'fired'; phaseT = performance.now();
+  purple = null;
+  flash = { a: 0.55, c: [200, 120, 255] };
+  shake = Math.max(shake, S * 0.025);
+  rings.push({ x: proj.x, y: proj.y, r: proj.r, vr: S * 2.4, w: proj.r * 0.6, c: [170, 80, 255], life: 0, max: 0.5 });
+  rings.push({ x: proj.x, y: proj.y, r: proj.r * 0.6, vr: S * 3.2, w: proj.r * 0.25, c: [255, 255, 255], life: 0, max: 0.35 });
+  burst(proj.x, proj.y, 40, [[200,110,255],[255,255,255],[120,80,255]], 0.6, 2.4, Math.max(2, proj.r * 0.12), 0.6);
+  sfx('fire');
+}
+function manualFire() {
+  if (phase !== 'purple' || !purple) return;
+  const host = purple.host;
+  const d = host ? host.dir : [0, -1];
+  fire(d[0], d[1], 0);
+}
+
+/* ---------- game logic per frame ---------- */
+function update(dt, tMs) {
+  // drop lost tracks
+  for (let i = tracks.length - 1; i >= 0; i--) {
+    const tr = tracks[i];
+    if (tMs - tr.lastSeen > LOST_MS) {
+      // lost while flicking the purple orb → that was a throw (fast motion often breaks tracking)
+      if (phase === 'purple' && purple && purple.host === tr && tr.lastFastSpeed > FIRE_SPEED * 0.6 && tMs - (tr.lastFastAt || 0) < 300 && tMs - purple.born > 450) {
+        fire(tr.vel[0], tr.vel[1], tr.lastFastSpeed);
+      }
+      if (purple && purple.host === tr) { purple.host = null; purple.lostAt = tMs; }
+      tracks.splice(i, 1);
+    }
+  }
+  // power up / down
+  for (const tr of tracks) {
+    const want = tr.pointing && tr.seen !== undefined && (phase === 'split') ? 1 : 0;
+    const rate = want ? 4.5 : 3.5;
+    tr.power = clamp(tr.power + (want - tr.power > 0 ? 1 : -1) * rate * dt, 0, 1);
+    if (tr.power > 0.4 && !tr.spawnedSound) { tr.spawnedSound = true; sfx('spawn', tr.color === 'red' ? 0.8 : 1.15); }
+    if (tr.power < 0.05) tr.spawnedSound = false;
+    // ambient sparks
+    if (phase === 'split' && tr.power > 0.6 && tr.anchor && Math.random() < dt * 14) {
+      const p = PAL[tr.color]; const a = rand(0, TAU);
+      particles.push({ x: tr.anchor[0] + Math.cos(a) * tr.r, y: tr.anchor[1] + Math.sin(a) * tr.r, vx: Math.cos(a) * S * 0.15, vy: Math.sin(a) * S * 0.15 - S * 0.05,
+        life: 0, max: 0.5, size: Math.max(1.5, tr.r * 0.07), c: p.sw[0], kind: 'dot', drag: 1.5 });
+    }
+  }
+
+  if (phase === 'split') {
+    const red = tracks.find(t => t.color === 'red'), blue = tracks.find(t => t.color === 'blue');
+    if (red && blue && red.anchor && blue.anchor && red.power > 0.7 && blue.power > 0.7) {
+      const d = dist(red.anchor, blue.anchor), touch = (red.r + blue.r);
+      const oneMissing = !red.seen || !blue.seen;
+      if (d < touch * 0.95 || (oneMissing && d < touch * 2.0 && (tMs - Math.min(red.lastSeen, blue.lastSeen)) > 70)) startFusion(red, blue);
+    }
+  } else if (phase === 'fusing') {
+    const k = (tMs - phaseT) / 420;
+    const red = tracks.find(t => t.color === 'red'), blue = tracks.find(t => t.color === 'blue');
+    if (red && blue && red.anchor && blue.anchor) { purple.x = (red.anchor[0] + blue.anchor[0]) / 2; purple.y = (red.anchor[1] + blue.anchor[1]) / 2; }
+    else if (red || blue) { const h = red || blue; if (h.anchor) { purple.x = lerp(purple.x, h.anchor[0], 0.3); purple.y = lerp(purple.y, h.anchor[1], 0.3); } }
+    if (k >= 1) { phase = 'purple'; phaseT = tMs; purple.born = tMs; }
+  } else if (phase === 'purple') {
+    if (mode === 'touch') { const held = tracks.find(t => t.held != null); if (held) purple.host = held; }
+    // choose / keep a host hand: nearest hand to the orb
+    if (!purple.host || !tracks.includes(purple.host)) {
+      let best = null, bd = Infinity;
+      for (const tr of tracks) if (tr.anchor) { const d = dist(tr.anchor, [purple.x, purple.y]); if (d < bd) { bd = d; best = tr; } }
+      purple.host = best;
+    } else if (tMs - purple.born < 900) {
+      // during the first moments both hands are near; prefer the one that is still pointing
+      const other = tracks.find(t => t !== purple.host && t.anchor);
+      if (other && !purple.host.pointing && other.pointing) purple.host = other;
+    }
+    const h = purple.host;
+    if (h && h.anchor) {
+      purple.x = h.anchor[0]; purple.y = h.anchor[1];
+      purple.vx = h.vel[0]; purple.vy = h.vel[1];
+      purple.r = lerp(purple.r, h.r * 1.35, 0.15);
+      purple.lostAt = 0;
+      if (h.seen && h.speed > FIRE_SPEED && tMs - purple.born > 450) fire(h.vel[0], h.vel[1], h.speed);
+    } else {
+      purple.vx *= 0.9; purple.vy *= 0.9;
+      if (!purple.lostAt) purple.lostAt = tMs;
+      if (tMs - purple.lostAt > 2500) { // nobody holding it → fizzle
+        burst(purple.x, purple.y, 30, [[200,110,255],[255,255,255]], 0.3, 1.2, 3, 0.6);
+        purple = null; phase = 'split'; phaseT = tMs;
+      }
+    }
+  } else if (phase === 'fired') {
+    if (proj) {
+      const age = (tMs - proj.t0) / 1000;
+      if (!proj.gone) {
+        proj.x += proj.vx * dt; proj.y += proj.vy * dt;
+        proj.r = lerp(proj.r0, S * 0.26, clamp(age / 0.28, 0, 1));
+        proj.path.push([proj.x, proj.y]);
+        // trail
+        for (let i = 0; i < 5; i++) {
+          const a = rand(0, TAU), rr = proj.r * rand(0.6, 1.05);
+          particles.push({ x: proj.x + Math.cos(a) * rr, y: proj.y + Math.sin(a) * rr, vx: -proj.vx * 0.15 + Math.cos(a) * S * 0.3, vy: -proj.vy * 0.15 + Math.sin(a) * S * 0.3,
+            life: 0, max: rand(0.3, 0.6), size: rand(2, Math.max(3, proj.r * 0.08)), c: Math.random() < 0.5 ? [255,255,255] : [190, 90, 255], kind: 'spark', drag: 3 });
+        }
+        if (proj.x < -proj.r * 1.5 || proj.x > W + proj.r * 1.5 || proj.y < -proj.r * 1.5 || proj.y > H + proj.r * 1.5) { proj.gone = true; proj.goneAt = tMs; }
+      } else {
+        proj.beam = clamp(1 - (tMs - proj.goneAt) / 700, 0, 1);
+        if (proj.beam <= 0) {
+          proj = null; phase = 'split'; phaseT = tMs;
+          for (const tr of tracks) { tr.power = 0; tr.spawnedSound = false; if (tr.home) { tr.rest = [...tr.home]; tr.held = null; } }
+        }
+      }
+    }
+  }
+
+  // particles & rings
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i]; p.life += dt; if (p.life > p.max) { particles.splice(i, 1); continue; }
+    const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy *= k; p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  if (particles.length > 900) particles.splice(0, particles.length - 900);
+  for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.life += dt; r.r += r.vr * dt; r.vr *= Math.exp(-3 * dt); if (r.life > r.max) rings.splice(i, 1); }
+  for (let i = voids.length - 1; i >= 0; i--) { const v = voids[i]; v.life += dt; if (v.life > v.max) voids.splice(i, 1); }
+  flash.a *= Math.exp(-dt * 6);
+  shake *= Math.exp(-dt * 8);
+}
+
+/* ---------- drawing ---------- */
+function blobPath(x, y, r, t, seed, amp) {
+  ctx.beginPath();
+  const N = 44;
+  for (let i = 0; i <= N; i++) {
+    const a = i / N * TAU;
+    const k = 1 + amp * (Math.sin(a * 3 + t * 2.3 + seed) * 0.5 + Math.sin(a * 5 - t * 3.1 + seed * 2) * 0.3 + Math.sin(a * 2 + t * 1.4 + seed * 3) * 0.4);
+    const px = x + Math.cos(a) * r * k, py = y + Math.sin(a) * r * k;
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath();
+}
+function glow(x, y, r0, r1, c, a) {
+  const g = ctx.createRadialGradient(x, y, r0, x, y, r1);
+  g.addColorStop(0, rgba(c, a)); g.addColorStop(0.4, rgba(c, a * 0.35)); g.addColorStop(1, rgba(c, 0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r1, 0, TAU); ctx.fill();
+}
+function drawOrb(pal, x, y, r, t, seed, vx = 0, vy = 0, opts = {}) {
+  if (r < 0.5) return;
+  ctx.save();
+  ctx.translate(x, y);
+  // stretch along motion so the orb visibly "drags" with the fingertip
+  const sp = Math.hypot(vx, vy), st = Math.min(sp * 0.11, 0.5);
+  if (st > 0.02) { const a = Math.atan2(vy, vx); ctx.rotate(a); ctx.scale(1 + st, 1 / (1 + st * 0.6)); ctx.rotate(-a); }
+  ctx.globalCompositeOperation = 'lighter';
+  glow(0, 0, r * 0.3, r * (opts.glowR || 2.5), pal.glow, opts.glowA || 0.55);
+  if (opts.aura) glow(0, 0, r * 0.8, r * 1.7, [255, 255, 255], 0.35);
+  ctx.globalCompositeOperation = 'source-over';
+  // body
+  blobPath(0, 0, r, t, seed, opts.amp || 0.07);
+  let g = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.05, 0, 0, r * 1.12);
+  g.addColorStop(0, rgba(pal.hi, 1)); g.addColorStop(0.42, rgba(pal.core, 1)); g.addColorStop(1, rgba(pal.edge, 1));
+  ctx.fillStyle = g; ctx.fill();
+  // swirling interior
+  ctx.save(); ctx.clip(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 4; i++) {
+    const a = t * (1.2 + i * 0.45) * (i % 2 ? -1 : 1) + seed + i * 1.7;
+    const sx = Math.cos(a) * r * 0.45, sy = Math.sin(a * 1.2) * r * 0.42, rr = r * (0.42 + 0.1 * i);
+    const g2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr);
+    g2.addColorStop(0, rgba(pal.sw[i % 2], 0.5)); g2.addColorStop(1, rgba(pal.sw[i % 2], 0));
+    ctx.fillStyle = g2; ctx.fillRect(-r * 1.5, -r * 1.5, r * 3, r * 3);
+  }
+  ctx.restore();
+  // rim + highlight
+  blobPath(0, 0, r, t, seed, opts.amp || 0.07);
+  ctx.lineWidth = Math.max(1.5, r * 0.09); ctx.strokeStyle = rgba(pal.rim, 0.85); ctx.stroke();
+  ctx.globalAlpha = 0.75; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.ellipse(-r * 0.36, -r * 0.42, r * 0.2, r * 0.11, -0.6, 0, TAU); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  if (opts.streaks) {
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineCap = 'round';
+    for (let k = 0; k < 6; k++) {
+      const a = t * (2.2 + k * 0.3) + k * 1.1, rr = r * (1.14 + 0.1 * Math.sin(t * 5 + k));
+      ctx.lineWidth = Math.max(1, r * 0.035);
+      ctx.beginPath(); ctx.arc(x, y, rr, a, a + 0.45 + 0.3 * Math.sin(t * 3 + k)); ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+function lightning(a, b, intensity, t) {
+  const segs = 10, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let j = 0; j < 3; j++) {
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+    for (let i = 1; i < segs; i++) {
+      const k = i / segs, off = (Math.random() - 0.5) * l * 0.28 * Math.sin(k * Math.PI);
+      ctx.lineTo(a[0] + dx * k + nx * off, a[1] + dy * k + ny * off);
+    }
+    ctx.lineTo(b[0], b[1]);
+    ctx.strokeStyle = j === 0 ? `rgba(255,255,255,${0.7 * intensity})` : `rgba(180,90,255,${0.6 * intensity})`;
+    ctx.lineWidth = j === 0 ? 1.5 : 3.5; ctx.stroke();
+  }
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  glow(m[0], m[1], 0, l * 0.6, [170, 70, 255], 0.35 * intensity);
+  ctx.restore();
+}
+function drawBones() {
+  ctx.save(); ctx.lineWidth = 2;
+  for (const tr of tracks) {
+    if (!tr.pts) continue;
+    const c = tr.color === 'red' ? 'rgba(255,90,110,.9)' : 'rgba(90,160,255,.9)';
+    ctx.strokeStyle = c; ctx.globalAlpha = tr.seen ? 1 : 0.35;
+    ctx.beginPath(); for (const [i, j] of HAND_CONN) { ctx.moveTo(tr.pts[i][0], tr.pts[i][1]); ctx.lineTo(tr.pts[j][0], tr.pts[j][1]); } ctx.stroke();
+    ctx.fillStyle = '#fff'; for (const p of tr.pts) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.5, 0, TAU); ctx.fill(); }
+    ctx.font = '12px ui-monospace,monospace'; ctx.fillText(`${tr.pointing ? '☝' : '✊'} v=${tr.speed.toFixed(1)}`, tr.pts[0][0] + 8, tr.pts[0][1] + 16);
+  }
+  ctx.restore();
+}
+
+function draw(tMs) {
+  const t = tMs / 1000;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#07050d'; ctx.fillRect(0, 0, W, H);
+  if (shake > 0.3) ctx.translate(rand(-shake, shake), rand(-shake, shake));
+
+  // camera frame (the exact frame the landmarks came from)
+  if (mode !== 'video') drawBackdrop(t);
+  else if (video.readyState >= 2) {
+    ctx.save();
+    if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(video, map.ox, map.oy, map.dw, map.dh);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(8,2,20,0.18)'; ctx.fillRect(-50, -50, W + 100, H + 100);
+  }
+  if (showBones) drawBones();
+
+  // split: red / blue orbs on fingertips + tension arcs
+  if (phase === 'split') {
+    const red = tracks.find(tr => tr.color === 'red'), blue = tracks.find(tr => tr.color === 'blue');
+    if (red && blue && red.anchor && blue.anchor && red.power > 0.5 && blue.power > 0.5) {
+      const d = dist(red.anchor, blue.anchor), touch = red.r + blue.r;
+      const k = clamp(1 - (d - touch) / (touch * 2.2), 0, 1);
+      if (k > 0) lightning(red.anchor, blue.anchor, k * Math.min(red.power, blue.power), t);
+    }
+    for (const tr of tracks) {
+      if (!tr.anchor || tr.power <= 0.01) continue;
+      const fade = tr.seen ? 1 : clamp(1 - (tMs - tr.lastSeen) / LOST_MS, 0, 1);
+      ctx.globalAlpha = fade;
+      drawOrb(PAL[tr.color], tr.anchor[0], tr.anchor[1], tr.r * easeOutBack(tr.power), t, tr.color === 'red' ? 1.3 : 4.1, tr.vel[0], tr.vel[1]);
+      ctx.globalAlpha = 1;
+    }
+  } else if (phase === 'fusing' && purple) {
+    const k = clamp((tMs - phaseT) / 420, 0, 1);
+    const shrink = 1 - k;
+    const red = tracks.find(tr => tr.color === 'red'), blue = tracks.find(tr => tr.color === 'blue');
+    const rp = red && red.anchor ? red.anchor : purple.from.red, bp = blue && blue.anchor ? blue.anchor : purple.from.blue;
+    drawOrb(PAL.red, lerp(rp[0], purple.x, k), lerp(rp[1], purple.y, k), purple.rr * shrink, t, 1.3);
+    drawOrb(PAL.blue, lerp(bp[0], purple.x, k), lerp(bp[1], purple.y, k), purple.br * shrink, t, 4.1);
+    drawOrb(PAL.purple, purple.x, purple.y, purple.r * 1.35 * easeOutBack(k), t, 7.7, 0, 0, { aura: true, streaks: k > 0.5, amp: 0.12 });
+  } else if (phase === 'purple' && purple) {
+    const fade = purple.host ? 1 : clamp(1 - (tMs - purple.lostAt) / 2500, 0.2, 1);
+    ctx.globalAlpha = fade;
+    drawOrb(PAL.purple, purple.x, purple.y, purple.r * (1 + 0.04 * Math.sin(t * 9)), t, 7.7, purple.vx, purple.vy, { aura: true, streaks: true, amp: 0.1, glowR: 2.8, glowA: 0.65 });
+    ctx.globalAlpha = 1;
+  }
+
+  // projectile + erased path
+  if (proj) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (proj.path.length > 1) {
+      ctx.beginPath(); ctx.moveTo(proj.path[0][0], proj.path[0][1]);
+      for (const p of proj.path) ctx.lineTo(p[0], p[1]);
+      ctx.strokeStyle = `rgba(150,60,255,${0.32 * proj.beam})`; ctx.lineWidth = proj.r * 1.8; ctx.stroke();
+      ctx.strokeStyle = `rgba(230,170,255,${0.35 * proj.beam})`; ctx.lineWidth = proj.r * 0.8; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,255,${0.5 * proj.beam})`; ctx.lineWidth = Math.max(2, proj.r * 0.18); ctx.stroke();
+    }
+    ctx.restore();
+    if (!proj.gone) drawOrb(PAL.purple, proj.x, proj.y, proj.r, t, 7.7, proj.vx / S, proj.vy / S, { aura: true, streaks: true, amp: 0.13, glowR: 2.6, glowA: 0.7 });
+  }
+
+  // rings, voids, particles
+  ctx.save();
+  for (const r of rings) {
+    const k = r.life / r.max;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = rgba(r.c, 0.8 * (1 - k)); ctx.lineWidth = Math.max(1, r.w * (1 - k));
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  for (const v of voids) {
+    const k = v.life / v.max, s = k < 0.2 ? easeOutBack(k / 0.2) : 1 - Math.pow((k - 0.2) / 0.8, 2);
+    ctx.fillStyle = '#000'; ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = Math.max(2, v.r * 0.07);
+    ctx.beginPath(); ctx.arc(v.x, v.y, Math.max(0, v.r * s), 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (const p of particles) {
+    const a = 1 - p.life / p.max;
+    if (p.kind === 'spark') {
+      ctx.strokeStyle = rgba(p.c, a); ctx.lineWidth = p.size * a + 0.5;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035); ctx.stroke();
+    } else {
+      ctx.fillStyle = rgba(p.c, a); ctx.beginPath(); ctx.arc(p.x, p.y, p.size * a + 0.3, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  if (flash.a > 0.01) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = rgba(flash.c, flash.a); ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/* ---------- touch mode: orbs you drag with fingers or the mouse ---------- */
+const pointers = new Map();   // pointerId → {tr, x, y, ox, oy, x0, y0, downAt}
+function touchTrack(color, fx, fy) {
+  const tr = newTrack(color);
+  tr.homeF = [fx, fy]; tr.home = [fx * W, fy * H]; tr.rest = [...tr.home]; tr.anchor = [...tr.home];
+  tr.pointing = true; tr.held = null; tr.r = S * 0.075; tr.sf = tr.r / 0.42;
+  return tr;
+}
+function touchUpdate(tMs) {
+  const t = tMs / 1000;
+  for (const tr of tracks) {
+    tr.lastSeen = tMs; tr.seen = true; tr.r = S * 0.075; tr.sf = tr.r / 0.42;
+    let p;
+    const q = tr.held != null ? pointers.get(tr.held) : null;
+    if (q) p = [q.x + q.ox, q.y + q.oy];
+    else {
+      if (phase === 'fusing' && purple) tr.rest = [purple.x, purple.y];
+      p = [tr.rest[0], tr.rest[1] + Math.sin(t * 2.2 + tr.id * 1.7) * S * 0.006];
+    }
+    tr.anchor = p;
+    tr.hist.push([tMs, p[0], p[1]]);
+    while (tr.hist.length > 2 && tMs - tr.hist[0][0] > 110) tr.hist.shift();
+    const h0 = tr.hist[0], dtw = (tMs - h0[0]) / 1000;
+    tr.vel = dtw > 0.02 ? [(p[0] - h0[1]) / dtw / S, (p[1] - h0[2]) / dtw / S] : [0, 0];
+    tr.speed = Math.hypot(tr.vel[0], tr.vel[1]);
+    if (tr.speed > 0.3) tr.dir = [tr.vel[0] / tr.speed, tr.vel[1] / tr.speed];
+  }
+}
+function onDown(e) {
+  if (ac && ac.state === 'suspended') ac.resume();
+  if (mode === 'video') { manualFire(); return; }
+  if (mode !== 'touch') return;
+  const at = [e.clientX, e.clientY];
+  let tr = null;
+  if (phase === 'purple' && purple) tr = purple.host || tracks[0];
+  else if (phase === 'split') tr = tracks.filter(t => t.held == null).sort((a, b) => dist(a.anchor, at) - dist(b.anchor, at))[0];
+  if (!tr || tr.held != null) return;
+  // a tap away from the purple orb shoots toward the tap
+  if (phase === 'purple' && dist(tr.anchor, at) > tr.r * 2.2 && tracks.every(t => t.held == null)) {
+    pointers.set(e.pointerId, { tap: true });
+    fire(at[0] - purple.x, at[1] - purple.y, 0);
+    return;
+  }
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  pointers.set(e.pointerId, { tr, x: at[0], y: at[1], ox: tr.anchor[0] - at[0], oy: tr.anchor[1] - at[1], x0: at[0], y0: at[1], downAt: performance.now() });
+  tr.held = e.pointerId; tr.hist = [];
+  if (phase === 'purple') purple.host = tr;
+}
+function onMove(e) {
+  const q = pointers.get(e.pointerId);
+  if (q && !q.tap) { q.x = e.clientX; q.y = e.clientY; }
+}
+function onUp(e) {
+  const q = pointers.get(e.pointerId);
+  if (!q) return;
+  pointers.delete(e.pointerId);
+  if (q.tap) return;
+  const tr = q.tr;
+  if (tr.held !== e.pointerId) return;
+  tr.held = null; tr.rest = [clamp(tr.anchor[0], 0, W), clamp(tr.anchor[1], 0, H)];
+  if (phase === 'purple' && purple && purple.host === tr) {
+    if (tr.speed > FIRE_SPEED * 0.45) fire(tr.vel[0], tr.vel[1], tr.speed);
+    else if (performance.now() - q.downAt < 260 && Math.hypot(q.x - q.x0, q.y - q.y0) < 12) fire(0, -1, 0);
+  }
+}
+canvas.addEventListener('pointerdown', onDown);
+canvas.addEventListener('pointermove', onMove);
+canvas.addEventListener('pointerup', onUp);
+canvas.addEventListener('pointercancel', onUp);
+
+/* starry backdrop for touch mode */
+const stars = Array.from({ length: 90 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + 0.3, Math.random() * TAU]);
+function drawBackdrop(t) {
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.65);
+  g.addColorStop(0, '#1b1132'); g.addColorStop(0.6, '#0b0716'); g.addColorStop(1, '#040208');
+  ctx.fillStyle = g; ctx.fillRect(-60, -60, W + 120, H + 120);
+  ctx.fillStyle = '#fff';
+  for (const [x, y, r, ph] of stars) {
+    ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + ph));
+    ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- HUD ---------- */
+const stepEls = [...document.querySelectorAll('.step')];
+const hintEl = $('#hint');
+let lastHint = null;
+function hud(tMs) {
+  const powered = tracks.filter(tr => tr.power > 0.6).length;
+  let k = 1, hint = '';
+  if (phase === 'split') {
+    k = powered >= 2 ? 2 : 1;
+    if (mode === 'touch') hint = powered >= 2 ? '구슬을 끌어서 다른 구슬에 부딪히세요 · 두 손가락으로 하나씩 잡아도 돼요' : '';
+    else if (!tracks.length) hint = tMs - Math.max(lastHandSeen, startedAt) > 800 ? '영상에서 손을 찾는 중…' : '';
+    else if (powered === 0) hint = '검지를 편 손에 구슬이 붙어요';
+    else if (powered === 1) hint = '다른 손도 검지를 펴면 반대 색 구슬이 붙어요';
+    else hint = '두 손끝이 닿으면 합체!';
+  } else if (phase === 'fusing') k = 2;
+  else if (phase === 'purple') {
+    k = 3;
+    hint = mode === 'touch' ? '보라 구슬을 끌다가 휙 던지세요 · 빈 곳을 탭하면 그쪽으로 발사'
+      : (purple && purple.host ? '손을 휙 던지면 발사 · 화면 탭으로도 발사' : '손이 다시 보이길 기다리는 중…');
+  } else if (phase === 'fired') k = 3;
+  stepEls.forEach(el => el.classList.toggle('on', +el.dataset.k === k));
+  if (hint !== lastHint) { hintEl.textContent = hint; hintEl.hidden = !hint; lastHint = hint; }
+}
+
+/* ---------- main loop ---------- */
+let lastFrame = 0;
+function resetScene() {
+  phase = 'split'; phaseT = performance.now(); purple = null; proj = null;
+  particles = []; rings = []; voids = []; flash.a = 0; shake = 0;
+}
+function loop() {
+  if (!running) return;
+  requestAnimationFrame(loop);
+  const tMs = performance.now();
+  const dt = clamp((tMs - (lastFrame || tMs)) / 1000, 0, 0.05); lastFrame = tMs;
+  if (mode === 'video') {
+    updateMap();
+    // detect on every new video frame, then draw that same frame → the overlay never lags the hand
+    if (landmarker && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+      if (video.currentTime + 0.3 < lastVideoTime) { resetScene(); tracks = []; }   // looped back to the start
+      lastVideoTime = video.currentTime;
+      const ts = Math.max(tMs, lastDetectTs + 1); lastDetectTs = ts;
+      try {
+        const a = performance.now();
+        const res = landmarker.detectForVideo(video, ts);
+        detMs = detMs * 0.8 + (performance.now() - a) * 0.2;
+        processHands(res, tMs);
+      } catch (e) { console.warn(e); }
+    }
+  } else touchUpdate(tMs);
+  update(dt, tMs);
+  draw(tMs);
+  hud(tMs);
+}
+
+/* ---------- screens ---------- */
+const statusEl = $('#status');
+function setStatus(msg, err) { statusEl.textContent = msg; statusEl.classList.toggle('err', !!err); }
+function showStage(m) {
+  mode = m;
+  $('#intro').hidden = true; $('#steps').hidden = false; $('#dock').hidden = false;
+  document.querySelectorAll('#dock [data-for="video"]').forEach(b => { b.hidden = m !== 'video'; });
+  startedAt = performance.now(); lastHint = null;
+  if (!running) { running = true; lastFrame = 0; requestAnimationFrame(loop); }
+  try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {}
+}
+function goHome() {
+  running = false; mode = 'intro';
+  video.pause(); if (videoURL) { URL.revokeObjectURL(videoURL); videoURL = null; video.removeAttribute('src'); video.load(); }
+  tracks = []; pointers.clear(); resetScene();
+  $('#intro').hidden = false; $('#steps').hidden = true; $('#dock').hidden = true; $('#hint').hidden = true;
+  setStatus('처음 손 인식을 쓸 때 인식 엔진(약 17MB)을 한 번 내려받아요.');
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#07050d'; ctx.fillRect(0, 0, W, H);
+}
+function ensureAudio() {
+  if (!ac) initAudio(); else if (ac.state === 'suspended') ac.resume();
+}
+
+$('#goTouch').addEventListener('click', () => {
+  ensureAudio();
+  resetScene();
+  tracks = [touchTrack('red', 0.28, 0.56), touchTrack('blue', 0.72, 0.56)];
+  showStage('touch');
+});
+
+/* ---------- hand tracking engine (files bundled with this page) ---------- */
+async function fetchBytes(url, onProgress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url.split('/').pop()} 응답 ${r.status}`);
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const reader = r.body.getReader(), chunks = []; let n = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; onProgress(n / total); }
+  const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out;
+}
+function fromBase64(bytes) {   // the model ships as base64 text because artifacts only serve web file types
+  const bin = atob(new TextDecoder().decode(bytes).trim());
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function ensureModel() {
+  if (modelPromise) return modelPromise;
+  modelPromise = (async () => {
+    setStatus('손 인식 엔진 내려받는 중… 0%');
+    const [vision, model] = await Promise.all([
+      import(`${MP_CDN}/vision_bundle.mjs`),
+      fetchBytes(new URL('hand_landmarker.b64.txt', location.href).href, p => setStatus(`손 인식 엔진 내려받는 중… ${Math.min(99, Math.round(p * 100))}%`)).then(fromBase64),
+    ]);
+    setStatus('손 인식 엔진 준비 중…');
+    const fileset = { wasmLoaderPath: `${MP_CDN}/wasm/vision_wasm_internal.js`, wasmBinaryPath: new URL('vision_wasm_internal.wasm', location.href).href };
+    const make = delegate => vision.HandLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetBuffer: model.slice(), delegate },
+      runningMode: 'VIDEO', numHands: 2,
+      minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
+    });
+    try { landmarker = await make(params.get('cpu') ? 'CPU' : 'GPU'); }
+    catch (e) { console.warn('GPU delegate failed, using CPU', e); landmarker = await make('CPU'); }
+    return landmarker;
+  })();
+  modelPromise.catch(() => { modelPromise = null; });
+  return modelPromise;
+}
+
+const capBtn = $('#goCap'), pickBtn = $('#goPick');
+async function startVideo(file) {
+  if (!file) return;
+  ensureAudio();
+  capBtn.disabled = pickBtn.disabled = true;
+  try {
+    await ensureModel();
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    videoURL = URL.createObjectURL(file);
+    video.src = videoURL; video.muted = true; video.loop = true;
+    video.playbackRate = $('#bSlow').getAttribute('aria-pressed') === 'true' ? 0.5 : 1;
+    await video.play();
+    tracks = []; resetScene(); lastVideoTime = -1;
+    showStage('video');
+  } catch (e) {
+    console.error(e);
+    const msg = e && e.name === 'NotSupportedError' ? '이 영상 형식은 재생할 수 없어요. mp4나 mov 영상을 골라 주세요.'
+      : `손 인식을 시작하지 못했어요 (${e && e.message ? e.message : e}). 터치 모드는 그대로 쓸 수 있어요.`;
+    if (mode === 'video') goHome();
+    setStatus(msg, true);
+  } finally { capBtn.disabled = pickBtn.disabled = false; }
+}
+capBtn.addEventListener('click', () => $('#fileCap').click());
+pickBtn.addEventListener('click', () => $('#filePick').click());
+for (const id of ['#fileCap', '#filePick']) $(id).addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; startVideo(f); });
+
+/* ---------- dock ---------- */
+const toggle = (btn, on) => { btn.setAttribute('aria-pressed', String(on)); return on; };
+$('#bNew').addEventListener('click', () => $('#filePick').click());
+$('#bMirror').addEventListener('click', e => { mirror = toggle(e.currentTarget, !mirror); tracks = []; });
+$('#bSlow').addEventListener('click', e => { const on = toggle(e.currentTarget, e.currentTarget.getAttribute('aria-pressed') !== 'true'); video.playbackRate = on ? 0.5 : 1; });
+const bBones = $('#bBones'); toggle(bBones, showBones);
+bBones.addEventListener('click', () => { showBones = toggle(bBones, !showBones); });
+$('#bSound').addEventListener('click', e => { soundOn = toggle(e.currentTarget, !soundOn); });
+$('#bHome').addEventListener('click', goHome);
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && mode !== 'intro') {
+    e.preventDefault();
+    if (phase === 'purple' && purple) { const h = purple.host; fire(h ? h.dir[0] : 0, h ? h.dir[1] : -1, 0); }
+  }
+});
+
+if (params.has('debug')) window.__test = { state: () => ({ mode, phase, tracks: tracks.map(t => ({ color: t.color, power: +t.power.toFixed(2), speed: +t.speed.toFixed(2) })), detMs: +detMs.toFixed(1) }) };
+
+resize();
+</script>
