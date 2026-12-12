@@ -38,8 +38,7 @@ function featCtx(end) {
     st: battleStats(battle.ev, battle.L),
     up: mine.filter(id => last[id] && last[id].hp > 0),
     bf: mine.reduce((t, id) => t + ((end.bf && end.bf[id]) || 0), 0),
-    clashWon: battle.ev.some(e => e.t === 'clashWin' && mine.includes(e.w)), // (V66) a clash is settled later, by clashWin
-    hard: (mode.tags || []).includes(DIFF.hard.name)
+    clashWon: battle.ev.some(e => e.t === 'clashWin' && mine.includes(e.w)) // (V66) a clash is settled later, by clashWin
   };
 }
 function checkFeats(end) {

@@ -1281,6 +1281,12 @@ function simulate(seed, light, lineup, opts) {
   }
 
   const anyDomain = () => all.some(f => alive(f) && f.dom > 0);
+  // (V5.3) opening my own: the enemy most likely to answer (the strongest domain first, as domain() asks) and my odds if it does
+  const domRisk = me => {
+    if (!canDomain(me)) return null;
+    const L = enemiesOf(me).filter(canAnswer).sort((a, b) => domStr(b) - domStr(a))[0];
+    return L ? { p: Math.round(100 * clashOdds(me, L, domCostOf(me), domCostOf(L))), vs: L.id } : null;
+  };
   const canDomain = me => !O.noDomain && !!CHAR[me.id].domain && turn >= TUNE.domFrom && me.ce >= domCostOf(me) && domWait(me) === 0 && !anyDomain() && enemiesOf(me).length > 0;
   const can = (me, mv) => !MOVES[mv].off && me.ce >= costOf(me, MOVES[mv].cost); // off: the balance report switches a move off to see what it was worth
   const minHeal = me => (me.id === 'yuta' ? TUNE.yutaHeal[0] : TUNE.rctHeal[0]);
@@ -1626,7 +1632,7 @@ function simulate(seed, light, lineup, opts) {
       case 'megumi':
         add('nocare', me.nocareCd === 0 && can(me, 'nocare'), cd('nocare', me.nocareCd));
         add('pcbang', canPcbang(me), cd('pcbang', me.pcbangCd));
-        add('gaslight', canGaslight(me), me.summons.length ? '대하율이 싸우는 중' : me.gaslightUsed ? '이미 씀' : me.hp > TUNE.gaslightAt ? '체력 ' + TUNE.gaslightAt + ' 이하' : pay('gaslight'));
+        add('gaslight', canGaslight(me), me.summons.length ? '최홍림이 싸우는 중' : me.gaslightUsed ? '이미 씀' : me.hp > TUNE.gaslightAt ? '체력 ' + TUNE.gaslightAt + ' 이하' : pay('gaslight'));
         break;
       case 'hyungjin':
         add('quiz', can(me, 'quiz'), pay('quiz')); add('book', can(me, 'book'), pay('book'));
@@ -1654,7 +1660,7 @@ function simulate(seed, light, lineup, opts) {
         add('prodigy', canProdigy(me), cd('prodigy', me.prodigyCd));
         break;
     }
-    if (CHAR[me.id].domain) add('domain', canDomain(me), me.dom > 0 ? '영역 전개 중' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : domWait(me) > 0 ? domWait(me) + '턴 후' : anyDomain() ? '다른 영역 전개 중' : me.ce < domCostOf(me) ? '주력 부족' : '펼칠 상대 없음', { cost: domCostOf(me) });
+    if (CHAR[me.id].domain) add('domain', canDomain(me), me.dom > 0 ? '영역 전개 중' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : domWait(me) > 0 ? domWait(me) + '턴 후' : anyDomain() ? '다른 영역 전개 중' : me.ce < domCostOf(me) ? '주력 부족' : '펼칠 상대 없음', Object.assign({ cost: domCostOf(me) }, domRisk(me)));
     if (me.rctMax > 0) add('rct', canHealAny(me), me.rct >= me.rctMax ? '횟수 소진' : me.ce < rctCostOf(me) ? '주력 부족' : wet(me) ? '젖어서 회복 불가' : '체력 가득');
     add('rest', canRest(me), me.restCd > 0 ? me.restCd + '턴 후' : wet(me) ? '젖어서 회복 불가' : '지금은 쉴 수 없음', { cost: 0 });
     if (TUNE.ampOn && me.id !== 'toji') add('amp', true, '', { cost: 0 });

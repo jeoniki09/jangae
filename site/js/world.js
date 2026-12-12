@@ -15,6 +15,15 @@ function capLight(m) {
   return m;
 }
 const toon = (color, extra) => capLight(new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: GRAD }, extra || {})));
+// (V5.3) the fighters' own surfaces: a thin cool edge light where they turn away from the camera (a cel-shaded rim), so a body
+// reads against any floor — added before the cap, so it never lifts a model into the glow
+const RIM_GLSL = 'float rimF = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0); gl_FragColor.rgb += vec3(0.42, 0.48, 0.66) * (smoothstep(0.62, 0.8, rimF) * 0.3);\n';
+function capRim(m) {
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <tonemapping_fragment>', RIM_GLSL + CAP_GLSL); };
+  m.customProgramCacheKey = () => 'caprim';
+  return m;
+}
+const toonRim = (color, extra) => capRim(new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: GRAD }, extra || {})));
 const OUTL = new THREE.MeshBasicMaterial({ color: 0x05060a, side: THREE.BackSide });
 
 // sky: a gradient dome

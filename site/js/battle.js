@@ -88,7 +88,7 @@ async function startBattle(L, opts, seed, picks) {
 /* ---------- the player's turn: a hand of talismans ---------- */
 // one brush glyph per technique, written on its talisman
 // (V79) the big letter on a talisman: the first letter of its Korean name (no kanji)
-const SK_K = { simple: '간', ignore: '무' }; // (V87) the answer to an enemy domain
+const SK_K = { simple: '간', ignore: '무', domain: '영' }; // (V87) the answer to an enemy domain; (V5.3) 영역전개's own letter
 const skK = mv => { if (SK_K[mv]) return SK_K[mv]; const n = META[mv] ? String(META[mv].ko || META[mv].kr).replace(/[^가-힣A-Za-z0-9]/g, '') : ''; return n ? n[0] : '부'; };
 const BASIC_MV = new Set(['strike', 'claw', 'slash', 'blunt', 'hammer', 'fist', 'mstrike', 'paw', 'rod', 'gfist', 'jfist', 'pen', 'dribble', 'stick', 'tap', 'bag', 'butt', 'jab', 'liftG', 'liftJ']);
 const UTIL_MV = new Set(['rct', 'rest', 'amp', 'ampOff']);
@@ -120,7 +120,7 @@ function mvLabel(o, me) {
 function mvNote(o, me) {
   const M = MOVES[o.mv];
   if (o.mv === 'rct') { const r = me === 'yuta' ? TUNE.yutaHeal : TUNE.rctHeal; return '회복 ' + r[0] + '–' + r[1]; }
-  if (o.mv === 'domain') return o.p != null ? '승률 ' + o.p + '%' : DOMAIN_KR[CHAR[me].domain]; // (V89) answering a domain: the odds of 즉시 판정
+  if (o.mv === 'domain') return o.p == null ? DOMAIN_KR[CHAR[me].domain] : (o.vs ? '대결 승률 ' : '승률 ') + o.p + '%'; // (V89) answering a domain: the odds of 즉시 판정; (V5.3) opening mine: the odds if the enemy answers
   if (o.mv === 'simple') return '피해 −' + Math.round((1 - TUNE.simpleDmg) * 100) + '%';
   if (o.mv === 'ignore') return '그냥 받기';
   if (o.mv === 'claw') return '고정 ' + M.min; // (V66) 하율

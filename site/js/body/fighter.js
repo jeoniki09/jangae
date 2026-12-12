@@ -47,7 +47,7 @@ class Fighter {
     this.ringOn = 0;
     if (this.s.prop) this.setProp(this.s.prop);
   }
-  mat(c, extra) { const m = toon(c, extra); this.mats.push(m); return m; }
+  mat(c, extra) { const m = toonRim(c, extra); this.mats.push(m); return m; } // (V5.3) with the rim light
   G(name, parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); this.j[name] = g; return g; }
   get pos() { return this.root.position; }
   chestPos(out) { return this.j.chest.getWorldPosition(out || new V3()).add(new V3(0, 0.16 * this.B.h, 0)); }

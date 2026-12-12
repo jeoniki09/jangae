@@ -94,7 +94,7 @@ function envCards(box, cur, onPick) {
 const previewEnv = id => (id === 'random' || id === 'cycle' ? 'school' : id);
 
 /* ---------- 대전: my team (I choose every move) against an AI team ---------- */
-let playDiff = store.get('playDiff', 'normal'), playEnv = fixEnv(store.get('quickEnv2', 'random'));
+let playEnv = fixEnv(store.get('quickEnv2', 'random')); // (V5.3) one difficulty only: 보통 (쉬움·어려움 removed)
 const PLAY_LABELS = ['내 팀', '상대'];
 const play = makeTeams($('pTeams'), $('pGrid'), PLAY_LABELS, store.get('playTeams', [['gojo'], ['yuta']]), st => {
   store.set('playTeams', st.T);
@@ -108,23 +108,11 @@ function renderPlay() {
   play.render();
   $('pGo').disabled = !play.ok();
   $('pHint').textContent = play.ok() ? lineupHint(play.T, PLAY_LABELS) + ' · 팀마다 ' + TEAM_MAX + '명까지' : '위에서 팀을 누르고 캐릭터를 골라요. 팀마다 1~' + TEAM_MAX + '명이에요.';
-  $('pDiff').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === playDiff)));
   envCards($('pEnv'), playEnv, id => { playEnv = id; store.set('quickEnv2', id); setTheme(previewEnv(id)); renderPlay(); });
 }
-$('pDiff').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { playDiff = b.dataset.v; store.set('playDiff', playDiff); renderPlay(); }));
 $('pRandom').addEventListener('click', () => play.random());
-// the foe's numbers move with the difficulty; they ride along in the saved fight, so a replay is the same fight
-function diffOpts(foes) {
-  const d = DIFF[playDiff] || DIFF.normal;
-  if (d === DIFF.normal) return null;
-  const o = { atk: {}, hp: {} };
-  for (const f of foes) { o.atk[f] = d.atk; o.hp[f] = d.hp; }
-  if (d.err) o.aiErr = { team: 1, p: d.err }; // 쉬움: the enemy presses a careless button now and then
-  if (d.sharp) o.aiSharp = 1;                 // 어려움: and here it never wavers
-  return o;
-}
 $('pGo').addEventListener('click', () => {
   if (!play.ok()) return;
   const L = play.lineup();
-  launch(L, mahoOpts(diffOpts(L[1])), { kind: 'play', title: '대전', back: 'play', env: playEnv, manual: true, tags: playDiff === 'normal' ? [] : [DIFF[playDiff].name] });
+  launch(L, mahoOpts(null), { kind: 'play', title: '대전', back: 'play', env: playEnv, manual: true, tags: [] });
 });

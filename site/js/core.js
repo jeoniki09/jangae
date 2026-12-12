@@ -89,7 +89,24 @@ scene.updateMatrixWorld = function (force) { skipHidden = true; try { return _up
 const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 500);
 camera.position.set(0, 3, 11);
 
-let composer = null, bloom = null, impactPass = null;
+let composer = null, bloom = null, impactPass = null, gradePass = null;
+/* (V5.3) the grade: the last touch on every frame (after the glow, so it lights nothing up) — a little more colour and contrast,
+   shadows leaning cool and highlights warm, and the corners settling into the dark */
+const GRADE_SHADER = {
+  uniforms: { tDiffuse: { value: null }, aspect: { value: 1 }, sat: { value: 1.1 }, con: { value: 1.06 }, vig: { value: 0.22 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: [
+    'uniform sampler2D tDiffuse; uniform float aspect, sat, con, vig; varying vec2 vUv;',
+    'void main(){',
+    '  vec4 t = texture2D(tDiffuse, vUv); vec3 c = t.rgb;',
+    '  float l = dot(c, vec3(.299, .587, .114));',
+    '  c = mix(vec3(l), c, sat);',
+    '  c = (c - .5) * con + .5;',
+    '  c += vec3(-.010, .002, .022) * (1. - smoothstep(0., .45, l)) + vec3(.018, .010, -.012) * smoothstep(.55, 1., l);',
+    '  float r = length((vUv - .5) * vec2(aspect, 1.)); c *= 1. - vig * smoothstep(.42, 1.05, r);',
+    '  gl_FragColor = vec4(clamp(c, 0., 1.), t.a);',
+    '}'].join('\n')
+};
 /* the impact pass: for the big moments only (it switches itself off the rest of the time)
    blur pulls the picture toward a point (negative: away), chroma splits the colours along the same rays,
    inv turns the frame to a negative, cut slides one side of a line along it: the world being cut */
@@ -116,12 +133,24 @@ const IMPACT_SHADER = {
 function setupBloom() {
   if (!GL_OK || !THREE.EffectComposer || !THREE.RenderPass || !THREE.UnrealBloomPass) return;
   try {
-    composer = new THREE.EffectComposer(renderer);
+    // (V5.3) the frame is drawn into a multisampled buffer (WebGL2), so edges stay smooth with the glow on: the renderer's own
+    // antialiasing only reaches the screen, which the glow pass never draws the scene into (V85 found the edges jagged)
+    let rt;
+    if (renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget) {
+      const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
+      rt = new THREE.WebGLMultisampleRenderTarget(Math.max(1, sz.x), Math.max(1, sz.y), { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat });
+      rt.samples = 4;
+    }
+    composer = new THREE.EffectComposer(renderer, rt);
+    if (rt) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(window.innerWidth || 1, window.innerHeight || 1); }
     composer.addPass(new THREE.RenderPass(scene, camera));
     bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.8, 0.4, 0.9);
     composer.addPass(bloom);
-    if (THREE.ShaderPass) { impactPass = new THREE.ShaderPass(IMPACT_SHADER); impactPass.enabled = false; composer.addPass(impactPass); }
-  } catch (err) { composer = null; bloom = null; impactPass = null; }
+    if (THREE.ShaderPass) {
+      gradePass = new THREE.ShaderPass(GRADE_SHADER); gradePass.uniforms.aspect.value = (window.innerWidth || 1) / (window.innerHeight || 1); composer.addPass(gradePass);
+      impactPass = new THREE.ShaderPass(IMPACT_SHADER); impactPass.enabled = false; composer.addPass(impactPass);
+    }
+  } catch (err) { composer = null; bloom = null; impactPass = null; gradePass = null; }
 }
 // (V63) 최적화 모드 lets go of the glow pass and all its buffers (setupBloom makes them again when it is turned off);
 // started in 최적화 모드, they are never made at all
@@ -130,8 +159,9 @@ function dropBloom() {
     if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); }
     if (bloom && bloom.dispose) bloom.dispose();
     if (impactPass && impactPass.material) impactPass.material.dispose();
+    if (gradePass && gradePass.material) gradePass.material.dispose();
   } catch (err) { /* already gone with the context */ }
-  composer = null; bloom = null; impactPass = null;
+  composer = null; bloom = null; impactPass = null; gradePass = null;
   if (typeof IMPACTS !== 'undefined') IMPACTS.length = 0;
 }
 if (!LITE) setupBloom();
@@ -195,6 +225,7 @@ function resize() {
     if (composer.setPixelRatio) composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(w, h);
     if (bloom) bloom.setSize(Math.round(w * renderer.getPixelRatio() * 0.5), Math.round(h * renderer.getPixelRatio() * 0.5)); // bloom at half resolution
+    if (gradePass) gradePass.uniforms.aspect.value = w / h;
   }
 }
 window.addEventListener('resize', () => resize());
