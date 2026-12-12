@@ -1,0 +1,304 @@
+<!-- 장애대전 3D. The code map is README.md beside this page; every file is published as it is (no build step). -->
+<title>장애대전 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Yuji+Boku&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<div id="game">
+  <canvas id="stage" aria-label="3D 화면"></canvas>
+  <div id="nums" aria-hidden="true"></div>
+  <div id="lbTop" class="lb" aria-hidden="true"></div>
+  <div id="lbBot" class="lb" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+  <div id="featToast" class="feat-toast" aria-live="polite"></div>
+  <div id="wipe" aria-hidden="true"></div>
+  <div id="lines" aria-hidden="true"></div>
+
+  <!-- ============ the fight ============ -->
+  <header class="hud" id="hud" hidden>
+    <div class="side l" id="hudL"></div>
+    <div class="mid"><span class="vs">VS</span><span class="turn" id="turn">1턴</span><span class="where" id="where"></span></div>
+    <div class="side r" id="hudR"></div>
+    <div class="clashbar" id="clashBar" hidden><span class="cb-s a"></span><span class="cb-k"><b>영역 대결</b><small></small></span><span class="cb-s b"></span><span class="cb-g" aria-hidden="true"><i class="cb-fa"></i><i class="cb-m"></i></span></div>
+  </header>
+  <div id="clashSplash" hidden aria-hidden="true">
+    <div class="cs-band">
+      <div class="cs-h a"><span class="cs-pic pic"></span><span class="cs-tx"><i></i><b></b><small></small></span></div>
+      <div class="cs-h b"><span class="cs-pic pic"></span><span class="cs-tx"><i></i><b></b><small></small></span></div>
+      <svg class="cs-seam" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="56" y1="-4" x2="44" y2="104" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+    <div class="cs-m"><span class="cs-k">VS</span><span class="cs-t">영역 대결</span></div>
+    <div class="cs-r"></div>
+  </div>
+  <div id="callout" aria-hidden="true"><span class="ck"></span><span class="ckr"></span></div>
+  <div id="cutin" hidden aria-hidden="true">
+    <div class="band"><div class="cimg pic"></div><div class="ctext"><span class="cj"></span><span class="ckr"></span></div></div>
+  </div>
+  <div id="vs" hidden aria-hidden="true">
+    <div class="vs-side l"><div class="vs-pic pic"></div><div class="vs-nm"><b></b><small></small></div></div>
+    <div class="vs-side r"><div class="vs-pic pic"></div><div class="vs-nm"><b></b><small></small></div></div>
+    <span class="vs-k">VS</span><span class="vs-where"></span>
+  </div>
+  <footer class="dock" id="dock" hidden>
+    <p class="cap" id="cap" aria-live="polite"><span class="who"></span><span class="cbody"><b class="ttl"></b><span class="txt"></span></span></p>
+    <div class="skills" id="skills" hidden>
+      <div class="sk-head">
+        <span class="av sk-face" id="skFace"></span>
+        <div class="sk-who"><b id="skWho">상대의 차례</b><span id="skSub"></span></div>
+      </div>
+      <div class="sk-deck"><div class="sk-row" id="skRow"></div><div class="sk-ut" id="skUt"></div></div>
+    </div>
+    <div class="ctrl">
+      <span class="btitle" id="bTitle"></span>
+      <button type="button" id="bSpeed" class="cb" aria-label="재생 속도">1×</button>
+      <button type="button" id="bPause" class="cb" aria-pressed="false">멈춤</button>
+      <button type="button" id="bSkip" class="cb">결과로</button>
+      <button type="button" id="bSound" class="cb snd" aria-pressed="true">소리 켬</button>
+      <button type="button" id="bMenu" class="cb">나가기</button>
+    </div>
+  </footer>
+  <section class="result" id="result" hidden aria-labelledby="rsTitle">
+    <div class="rs-in">
+      <div class="rs-seal" aria-hidden="true"><span class="rs-k" id="rsK">승</span></div>
+      <div class="rs-txt">
+        <h2 id="rsTitle">승리</h2>
+        <p class="rs-name"><span class="rs-face av" id="rsFace"></span><span id="rsName"></span></p>
+        <p class="rs-stats" id="rsStats"></p>
+        <p class="rs-note" id="rsNote" hidden></p>
+      </div>
+      <div class="rs-board" id="rsBoard" aria-label="전투 기록"></div>
+      <div class="rs-btns">
+        <button type="button" class="btn main" id="bAgain">한 판 더</button>
+        <button type="button" class="btn main" id="bTour" hidden>토너먼트로</button>
+        <button type="button" class="btn ghost" id="bSave">명장면 저장</button>
+        <button type="button" class="btn ghost simN" id="bSim">1000판</button>
+        <button type="button" class="btn ghost" id="bBack">메뉴로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ menus: the 3D stage shows through each screen's window ============ -->
+  <section class="view home" id="vHome" aria-labelledby="homeTitle">
+    <div class="hole">
+      <p class="ver" id="homeVer">V87</p>
+      <div class="home-t">
+        <p class="brush" lang="ja" aria-hidden="true">障礙大戰<span class="seal">立體</span></p>
+        <h1 id="homeTitle">장애대전</h1>
+        <p class="sub" id="homeSub">기술 부적을 골라 싸우는 3D 주술 배틀 · 11명</p>
+      </div>
+    </div>
+    <div class="panel">
+      <nav class="menu" aria-label="메인 메뉴">
+        <button class="mm main" type="button" data-go="play">
+          <span class="mm-k" lang="ja" aria-hidden="true">戰</span>
+          <span class="mm-t"><b>대전</b><span id="heroSub">내 캐릭터로 직접 싸워요</span></span>
+        </button>
+        <button class="mm" type="button" data-go="ai">
+          <span class="mm-k" lang="ja" aria-hidden="true">観</span>
+          <span class="mm-t"><b>AI 매칭</b><span>AI끼리 싸움 · 2:1 · <span class="simN">1000판</span> · 토너먼트</span></span>
+        </button>
+        <button class="mm" type="button" data-go="dex">
+          <span class="mm-k" lang="ja" aria-hidden="true">録</span>
+          <span class="mm-t"><b>도감</b><span>캐릭터 소개 · 승률 분석 · 기록 · 업적</span></span>
+        </button>
+        <button class="mm slim" type="button" data-go="upd">
+          <span class="mm-k" lang="ja" aria-hidden="true">新</span>
+          <span class="mm-t"><b>업데이트</b><span id="updSub">버전마다 바뀐 점</span></span>
+        </button>
+      </nav>
+      <div class="foot">
+        <button class="pill adm" id="admHome" type="button" aria-pressed="false">관리자 모드</button>
+        <button class="pill snd" id="sndHome" type="button" aria-pressed="true">소리 켬</button>
+        <button class="pill" id="liteHome" type="button" aria-pressed="false" title="느린 기기용: 장식 없는 최적화 무대에서 싸우고, 캐릭터 외곽선을 끄고, 화면 해상도·빛 효과·파티클·캐릭터 움직임을 줄이고, 1000판 시뮬레이션을 100판으로">최적화 모드 끔</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="vPlay" hidden aria-labelledby="pTitle">
+    <div class="hole"></div>
+    <div class="panel">
+      <header class="abar"><button class="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 id="pTitle">대전</h2><p>내 팀은 내가, 상대는 AI가 움직여요</p></div></header>
+      <div class="scroll">
+        <div class="teams2" id="pTeams"></div>
+        <section class="card"><div class="ch"><h3>캐릭터</h3><p class="hint" id="pHint"></p></div><div class="roster" id="pGrid"></div></section>
+        <section class="card"><div class="ch"><h3>상대 난이도</h3></div><div class="seg" id="pDiff" role="group" aria-label="난이도"><button type="button" data-v="easy">쉬움</button><button type="button" data-v="normal">보통</button><button type="button" data-v="hard">어려움</button></div></section>
+        <section class="card"><div class="ch"><h3>무대</h3><p class="hint lite-only">최적화 모드에서는 최적화 무대에서 싸워요.</p></div><div class="envs" id="pEnv"></div></section>
+      </div>
+      <div class="actions"><button class="btn ghost" id="pRandom" type="button">무작위</button><button class="btn main" id="pGo" type="button">대전 시작</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="vAi" hidden aria-labelledby="aTitle">
+    <div class="hole"></div>
+    <div class="panel">
+      <header class="abar"><button class="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 id="aTitle">AI 매칭</h2><p>AI끼리 싸우는 걸 보거나 1000판을 돌려요</p></div></header>
+      <div class="scroll">
+        <div class="seg sizes" id="aSize" role="group" aria-label="인원"><button type="button" data-v="1:1">1:1</button><button type="button" data-v="2:1">2:1</button><button type="button" data-v="2:2">2:2</button><button type="button" data-v="3:2">3:2</button><button type="button" data-v="3:3">3:3</button></div>
+        <div class="teams2" id="aTeams"></div>
+        <section class="card"><div class="ch"><h3>캐릭터</h3><p class="hint" id="aHint"></p></div><div class="roster" id="aGrid"></div></section>
+        <section class="card"><div class="ch"><h3>무대</h3><p class="hint lite-only">최적화 모드에서는 최적화 무대에서 싸워요.</p></div><div class="envs" id="aEnv"></div></section>
+        <details class="card more" id="aMore">
+          <summary><h3>규칙 바꾸기</h3><span class="hint" id="aRuleNote">기본 규칙</span></summary>
+          <div class="toggles" id="aRules"></div>
+          <div class="row"><span class="lab">선공</span><div class="seg" id="aFirst" role="group" aria-label="선공"></div></div>
+          <h4 class="sub-h">특수 규칙</h4><div class="muts" id="aMuts"></div>
+          <h4 class="sub-h">극단적인 능력</h4><p class="hint">켠 캐릭터는 처음부터 한계를 넘은 상태로 싸워요.</p><div class="toggles" id="aAwake"></div>
+        </details>
+        <button class="tour-link" id="aTour" type="button"><span class="mk" aria-hidden="true">컵</span><span><b>토너먼트</b><small>여덟 명이 AI로 우승을 다퉈요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="actions"><button class="btn ghost simN" id="aSim" type="button">1000판</button><button class="btn main" id="aGo" type="button">관전 시작</button></div>
+    </div>
+  </section>
+
+  <section class="view small" id="vTour" hidden aria-labelledby="tTitle">
+    <div class="hole"></div>
+    <div class="panel">
+      <header class="abar"><button class="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 id="tTitle">토너먼트</h2><p>여덟 명이 우승을 다퉈요</p></div></header>
+      <div class="scroll">
+        <div class="champ" id="tChamp" hidden></div>
+        <section class="card"><div class="ch"><h3 id="tStage">8강</h3><p class="hint" id="tHint"></p></div><div class="bracket" id="tBracket"></div></section>
+      </div>
+      <div class="actions"><button class="btn ghost" id="tNew" type="button">새 대진</button><button class="btn ghost" id="tFast" type="button">결과만 보기</button><button class="btn main" id="tWatch" type="button">다음 경기 관전</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="vDex" hidden aria-labelledby="dTitle">
+    <div class="hole"><div class="model-ctl" id="mCtl"></div></div>
+    <div class="panel">
+      <div class="grab" id="dGrab" role="slider" tabindex="0" aria-orientation="vertical" aria-label="도감 창 크기 — 위로 끌면 커지고 아래로 끌면 작아져요" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <header class="abar"><button class="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 id="dTitle">도감</h2><p id="dSub">캐릭터 소개와 술식, 상성</p></div></header>
+      <div class="tabs" role="tablist" aria-label="도감">
+        <button class="tab" type="button" role="tab" data-tab="char">캐릭터</button><button class="tab" type="button" role="tab" data-tab="rate">승률</button><button class="tab" type="button" role="tab" data-tab="rec">기록</button>
+      </div>
+      <div class="scroll" id="chScroll">
+        <div class="pane" data-pane="char">
+          <div class="char-tabs" id="chTabs" role="tablist" aria-label="캐릭터"></div>
+          <div class="char-hero" id="chHero"></div>
+          <div class="char-body" id="chBody"></div>
+        </div>
+        <div class="pane" data-pane="rate" hidden>
+          <section class="card"><div class="ch"><h3>종합 순위</h3><p class="hint" id="rateNote"></p></div><ol class="rank" id="rateRank"></ol></section>
+          <section class="card"><div class="ch"><h3>두 캐릭터 비교</h3><p class="hint">위아래 줄에서 한 명씩 골라요.</p></div>
+            <div class="cmp-pick" id="cmpA"></div><div class="cmp-pick" id="cmpB"></div><div class="cmp-head" id="cmpHead"></div><div class="cmp-rows" id="cmpRows"></div>
+            <div class="actions in"><button class="btn ghost simN" id="cmpSim" type="button">1000판</button><button class="btn main" id="cmpGo" type="button">이 대진 관전</button></div></section>
+          <section class="card"><div class="ch"><h3>1:1 승률표</h3><p class="hint">가로줄 캐릭터가 세로줄 캐릭터를 이길 확률이에요.</p></div><div class="mat-wrap"><table class="mat" id="rateMat"></table></div>
+            <div class="recalc"><button class="btn ghost small" id="rateRun" type="button">이 기기에서 다시 계산</button><div class="prog" id="rateProg" hidden><i></i></div></div></section>
+        </div>
+        <div class="pane" data-pane="rec" hidden>
+          <section class="card"><div class="ch"><h3>내 기록</h3><p class="hint">이 브라우저에서 끝까지 본 전투만 세요.</p></div><div class="rec-sum" id="recSum"></div><ul class="rec-list" id="recList"></ul><button class="btn ghost small" id="recClear" type="button">기록 지우기</button></section>
+          <section class="card"><div class="ch"><h3>업적</h3><p class="hint" id="featNote"></p></div><div class="feats" id="featList"></div></section>
+          <section class="card"><div class="ch"><h3>명장면</h3><p class="hint">전투가 끝난 화면에서 「명장면 저장」을 누르면 여기 남아요.</p></div><ul class="saves" id="svScenes"></ul></section>
+          <section class="card"><div class="ch"><h3>최근 전투</h3><p class="hint">끝까지 본 전투 12개가 남아요. 같은 싸움을 3D로 다시 봐요.</p></div><ul class="saves" id="svRecent"></ul></section>
+          <p class="fine">모두 이 브라우저에만 저장돼요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view small" id="vUpd" hidden aria-labelledby="uTitle">
+    <div class="hole"></div>
+    <div class="panel">
+      <header class="abar"><button class="back" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2 id="uTitle">업데이트</h2><p>버전마다 무엇이 바뀌었는지 보여 줘요</p></div></header>
+      <div class="scroll">
+        <section class="card"><div class="upd-stats" id="uStats"></div><div class="ch"><h3>키워드</h3></div><div class="upd-keys" id="uKeys" role="group" aria-label="키워드로 모아 보기"></div><p class="upd-desc" id="uDesc" aria-live="polite"></p></section>
+        <div class="upd-tl" id="uList"></div>
+        <p class="fine">기록이 남아 있지 않은 버전은 빠져 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sim" hidden role="dialog" aria-modal="true" aria-labelledby="simTitle">
+    <div class="sheet-in">
+      <header><h3 id="simTitle">1000판 시뮬레이션</h3><button class="x" id="simClose" type="button" aria-label="닫기">✕</button></header>
+      <p class="sim-vs" id="simVs"></p>
+      <div class="split" id="split"><i id="splitA"></i><i id="splitB"></i></div>
+      <div class="split-l"><span id="simA"></span><span id="simB"></span></div>
+      <p class="verdict" id="verdict"></p>
+      <dl class="facts" id="facts"></dl>
+      <h4>결정타</h4>
+      <ol class="fins" id="finList"></ol>
+      <div class="actions in"><button class="btn ghost" id="simAgain" type="button">다시 돌리기</button><button class="btn main" id="simFight" type="button">이 대진으로 전투</button></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admTitle">
+    <div class="sheet-in adm-in" id="admForm">
+      <header><h3 id="admTitle">관리자 모드</h3><button class="x" id="admClose" type="button" aria-label="닫기">✕</button></header>
+      <p class="adm-p">코드를 넣고 확인을 누르면 미출시 캐릭터를 쓸 수 있어요. 저장되지 않아서 다시 켜면 처음부터 넣어야 해요.</p>
+      <div class="adm-code" id="admCode">
+        <input id="admIn" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="코드" aria-label="관리자 코드">
+      </div>
+      <p class="adm-msg" id="admMsg" role="status" aria-live="polite"></p>
+      <div class="actions in"><button class="btn ghost" id="admCancel" type="button">취소</button><button class="btn main" id="admOk" type="button">확인</button></div>
+    </div>
+  </section>
+
+  <div class="overlay" id="nogl" hidden><p>이 기기에서는 3D 화면(WebGL)을 켤 수 없어요. 다른 브라우저나 기기에서 열어 주세요.</p></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/words.js"></script>
+<script src="js/data/pre.js"></script>
+<script src="js/data/faces.js"></script>
+<script src="js/core.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/arenas.js"></script>
+<script src="js/world.js"></script>
+<script src="js/body/kit.js"></script>
+<script src="js/body/poses.js"></script>
+<script src="js/body/looks.js"></script>
+<script src="js/body/motion.js"></script>
+<script src="js/body/face.js"></script>
+<script src="js/body/hair.js"></script>
+<script src="js/body/props.js"></script>
+<script src="js/body/fighter.js"></script>
+<script src="js/body/fighter_human.js"></script>
+<script src="js/body/fighter_panda.js"></script>
+<script src="js/body/fighter_spirits.js"></script>
+<script src="js/beasts.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/chips.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/moves/kit.js"></script>
+<script src="js/moves/gag.js"></script>
+<script src="js/moves/gojo.js"></script>
+<script src="js/moves/sukuna.js"></script>
+<script src="js/moves/yuta.js"></script>
+<script src="js/moves/nanami.js"></script>
+<script src="js/moves/nobara.js"></script>
+<script src="js/moves/toji.js"></script>
+<script src="js/moves/panda.js"></script>
+<script src="js/moves/megumi.js"></script>
+<script src="js/moves/kashimo.js"></script>
+<script src="js/moves/geto.js"></script>
+<script src="js/moves/jogo.js"></script>
+<script src="js/moves/hyungjin.js"></script>
+<script src="js/moves/hochang.js"></script>
+<script src="js/moves/koyun.js"></script>
+<script src="js/moves/jaegyu.js"></script>
+<script src="js/moves/hongchan.js"></script>
+<script src="js/moves/chaeho.js"></script>
+<script src="js/moves/area.js"></script>
+<script src="js/moves/dispatch.js"></script>
+<script src="js/events.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/app/main.js"></script>
+<script src="js/app/pick.js"></script>
+<script src="js/app/custom.js"></script>
+<script src="js/app/tour.js"></script>
+<script src="js/app/records.js"></script>
+<script src="js/app/feats.js"></script>
+<script src="js/app/chars.js"></script>
+<script src="js/app/sim.js"></script>
+<script src="js/app/updates.js"></script>
+<script src="js/app/boot.js"></script>

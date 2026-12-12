@@ -1,0 +1,16 @@
+goal A=46
+goal O=1
+ko A=70
+ko O=23
+pushes o1 a2 A=3
+pushes o1 a3 A=5
+pushes o2 a3 A=5
+pushes o2 a4 A=12
+pushes o3 a4 A=6
+pushes o3 a5 A=9
+pushes o4 a5 A=13
+pushes o5 a4 O=8
+pushes o5 a5 A=203
+pushes o5 a5 O=277
+time A=210
+time O=284

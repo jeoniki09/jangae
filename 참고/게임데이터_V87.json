@@ -1,0 +1,4341 @@
+{
+ "ids": [
+  "gojo",
+  "yuta",
+  "nanami",
+  "nobara",
+  "toji",
+  "megumi",
+  "panda",
+  "kashimo",
+  "koyun",
+  "jaegyu",
+  "geto",
+  "jogo",
+  "hyungjin",
+  "hochang",
+  "hongchan",
+  "chaeho",
+  "sukuna"
+ ],
+ "released": [
+  "gojo",
+  "yuta",
+  "nanami",
+  "nobara",
+  "toji",
+  "panda",
+  "kashimo",
+  "jaegyu"
+ ],
+ "fighters": {
+  "gojo": {
+   "id": "gojo",
+   "name": "한길",
+   "short": "한길",
+   "fxName": "한길",
+   "grade": "특급",
+   "gradeN": 0,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1500,
+    "ceStart": 160,
+    "ceMax": 180,
+    "rctMax": 4,
+    "domain": "void",
+    "domStr": 4
+   },
+   "basic": "strike",
+   "rct": "황금 사과",
+   "domain": "void",
+   "slots": [
+    {
+     "mv": "strike",
+     "ko": "곡괭이질",
+     "card": null,
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 85,
+     "max": 105,
+     "bf": true
+    },
+    {
+     "mv": "blue",
+     "ko": "용암 양동이",
+     "card": "용암",
+     "hint": "허둥대게",
+     "cost": 25,
+     "min": 110,
+     "max": 140,
+     "block": 0.4
+    },
+    {
+     "mv": "red",
+     "ko": "피스톤 펀치",
+     "card": "피스톤",
+     "hint": "밀어 날리기",
+     "cost": 35,
+     "min": 145,
+     "max": 180,
+     "block": 0.3
+    },
+    {
+     "mv": "purple",
+     "ko": "다이아 검",
+     "card": null,
+     "hint": "큰 한 방",
+     "cost": 40,
+     "min": 265,
+     "max": 320,
+     "block": 0.2
+    },
+    {
+     "mv": "selfPurple",
+     "ko": "폭탄 블록",
+     "card": "폭탄 블록",
+     "hint": "자폭 위험",
+     "cost": 60,
+     "min": 310,
+     "max": 370,
+     "block": 0.1
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 2.744,
+    "kill": 150,
+    "stop": 1,
+    "burn": 0.49,
+    "heal": 0.98,
+    "rest": 0.84,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 300,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "최강. 막을 수도 피할 수도 없는 공격에 방패와 크리에이티브 모드, 다이아 검. 블록 게임 하나로 세상에서 제일 센 애.",
+   "gradeCap": 0
+  },
+  "yuta": {
+   "id": "yuta",
+   "name": "홍림",
+   "short": "홍림",
+   "fxName": "홍림",
+   "grade": "특급",
+   "gradeN": 0,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1500,
+    "ceStart": 180,
+    "ceMax": 200,
+    "rctMax": 4,
+    "domain": "swords",
+    "domStr": 3
+   },
+   "basic": "slash",
+   "rct": "우유 한 잔",
+   "domain": "swords",
+   "slots": [
+    {
+     "mv": "slash",
+     "ko": "정강이 차기",
+     "card": "정강이",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 120,
+     "max": 150,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "speech",
+     "ko": "내려다보지 마",
+     "card": "고함",
+     "hint": "움직임 봉인",
+     "cost": 20,
+     "min": 115,
+     "max": 140,
+     "block": 0.4
+    },
+    {
+     "mv": "rika",
+     "ko": "점프 어퍼컷",
+     "card": "어퍼컷",
+     "hint": "띄우기",
+     "cost": 40,
+     "min": 225,
+     "max": 275,
+     "block": 0.3
+    },
+    {
+     "mv": "beam",
+     "ko": "163의 분노",
+     "card": null,
+     "hint": "거인 전용",
+     "cost": 50,
+     "min": 260,
+     "max": 315,
+     "block": 0.2
+    },
+    {
+     "mv": "copy",
+     "ko": "따라 하기",
+     "card": null,
+     "hint": "기술 따라 하기",
+     "cost": 35,
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 0.98,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1.4,
+    "rest": 0.84,
+    "dom": 1,
+    "clash": 0.7,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "ally": 1,
+    "bind": 0.8
+   },
+   "tagline": "우유 원샷으로 거인이 되는 특급. 163의 분노와 따라 하기, 싸울수록 넓어지는 미세한 틈새.",
+   "gradeCap": 0
+  },
+  "nanami": {
+   "id": "nanami",
+   "name": "야동",
+   "short": "야동",
+   "fxName": "야동",
+   "grade": "특급",
+   "gradeN": 0,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1500,
+    "ceStart": 150,
+    "ceMax": 170,
+    "rctMax": 0,
+    "domain": "toilet",
+    "domStr": 3
+   },
+   "basic": "blunt",
+   "rct": "반전술식",
+   "domain": "toilet",
+   "slots": [
+    {
+     "mv": "blunt",
+     "ko": "립스틱 바르기",
+     "card": "립스틱",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 85,
+     "max": 110,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "heel",
+     "ko": "하이힐 찍기",
+     "card": "하이힐",
+     "hint": "정지 35%",
+     "cost": 15,
+     "min": 135,
+     "max": 165,
+     "block": 0.4
+    },
+    {
+     "mv": "kiss",
+     "ko": "뽀뽀 세례",
+     "card": "뽀뽀 세례",
+     "hint": "흡수 50%",
+     "cost": 40,
+     "min": 180,
+     "max": 220,
+     "block": 0.3
+    },
+    {
+     "mv": "twirl",
+     "ko": "드레스 회오리",
+     "card": "회오리",
+     "hint": "전체 · 정지 35%",
+     "cost": 35,
+     "min": 165,
+     "max": 210,
+     "block": 0.2
+    },
+    {
+     "mv": "monster",
+     "ko": "여장괴물 강림",
+     "card": "여장괴물",
+     "hint": "피해 감소 무시",
+     "cost": 50,
+     "min": 330,
+     "max": 390,
+     "block": 0.1
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.2,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.6,
+    "dom": 1.2,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "여자가 되고 싶어 시작한 여장이 5턴마다 점점 진해져, 30턴에는 완전한 여장괴물이 돼요. 영역 「오줌받아라」.",
+   "gradeCap": 0
+  },
+  "nobara": {
+   "id": "nobara",
+   "name": "제웅",
+   "short": "제웅",
+   "fxName": "제웅",
+   "grade": "2급",
+   "gradeN": 2,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 0,
+    "domain": "hell",
+    "domStr": 2
+   },
+   "basic": "butt",
+   "rct": "반전술식",
+   "domain": "hell",
+   "slots": [
+    {
+     "mv": "butt",
+     "ko": "광대 박치기",
+     "card": "박치기",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 70,
+     "max": 95,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "poke",
+     "ko": "뾰족 광대 찌르기",
+     "card": "광대 찌르기",
+     "hint": "방어 무시",
+     "cost": 10,
+     "min": 115,
+     "max": 130,
+     "block": 0.4
+    },
+    {
+     "mv": "drill",
+     "ko": "광대 드릴",
+     "card": "광대 드릴",
+     "hint": "방어력 −15%",
+     "cost": 25,
+     "min": 140,
+     "max": 160,
+     "block": 0.3
+    },
+    {
+     "mv": "rise",
+     "ko": "광대 승천",
+     "card": "광대 승천",
+     "hint": "정지 35%",
+     "cost": 45,
+     "min": 165,
+     "max": 200,
+     "block": 0.2
+    },
+    {
+     "mv": "missile",
+     "ko": "광대 미사일",
+     "card": "광대 미사일",
+     "hint": "큰 한 방",
+     "cost": 60,
+     "min": 230,
+     "max": 270,
+     "block": 0.1
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.2,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.6,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1.4,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "뾰족한 광대. 때리면 찔리고, 드릴과 미사일로 파고들어요. 영역 「광대지옥」에서는 때린 만큼 자기가 아파요.",
+   "gradeCap": 270
+  },
+  "toji": {
+   "id": "toji",
+   "name": "대도",
+   "short": "대도",
+   "fxName": "대도",
+   "grade": "1급",
+   "gradeN": 1,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1250,
+    "ceStart": 0,
+    "ceMax": 0,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "fist",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "fist",
+     "ko": "돌진",
+     "card": null,
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 80,
+     "max": 105,
+     "block": 0.5
+    },
+    {
+     "mv": "soul",
+     "ko": "돈 훔치기",
+     "card": null,
+     "hint": "피해 경감 무시",
+     "cost": 0,
+     "min": 115,
+     "max": 140,
+     "block": 0.4
+    },
+    {
+     "mv": "spear",
+     "ko": "이어폰 훔치기",
+     "card": "이어폰",
+     "hint": "기술 봉인",
+     "cost": 0,
+     "min": 135,
+     "max": 170
+    },
+    {
+     "mv": "cloud",
+     "ko": "학폭 보내기",
+     "card": "학폭",
+     "hint": "방패·경감 무시",
+     "cost": 0,
+     "min": 175,
+     "max": 210,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1,
+    "kill": 150,
+    "stop": 1,
+    "burn": 0.98,
+    "heal": 1,
+    "rest": 0.15,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "breach": 40
+   },
+   "tagline": "주력이 없는 몸. 도둑의 빠른 발과 도구로 뭐든 털어 가요.",
+   "gradeCap": 280
+  },
+  "megumi": {
+   "id": "megumi",
+   "name": "익배",
+   "short": "익배",
+   "fxName": "익배",
+   "grade": "3급",
+   "gradeN": 3,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 0,
+    "domain": "garden",
+    "domStr": 1
+   },
+   "basic": "mstrike",
+   "rct": "반전술식",
+   "domain": "garden",
+   "slots": [
+    {
+     "mv": "mstrike",
+     "ko": "아으",
+     "card": null,
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 65,
+     "max": 90,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "nocare",
+     "ko": "안궁금해",
+     "card": null,
+     "hint": "허둥대게",
+     "cost": 15,
+     "min": 90,
+     "max": 120,
+     "block": 0.4
+    },
+    {
+     "mv": "pcbang",
+     "ko": "스카ㄱㄱ",
+     "card": null,
+     "hint": "1턴 정지",
+     "cost": 45,
+     "min": 110,
+     "max": 150,
+     "block": 0.3
+    },
+    {
+     "mv": "gaslight",
+     "ko": "가스라이팅",
+     "card": "가스라이팅",
+     "hint": "7턴 대타",
+     "cost": 35,
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.96,
+    "kill": 150,
+    "stop": 0.98,
+    "burn": 0.49,
+    "heal": 1,
+    "rest": 0.588,
+    "dom": 1.96,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "gaslight": 210
+   },
+   "tagline": "“아으.” 안궁금해와 스카ㄱㄱ로 상대를 휘두르고, 가스라이팅으로 홍씨 가문의 최홍림을 불러 대신 싸우게 해요.",
+   "gradeCap": 260
+  },
+  "panda": {
+   "id": "panda",
+   "name": "조바오",
+   "short": "조바오",
+   "fxName": "조바오",
+   "grade": "2급",
+   "gradeN": 2,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 90,
+    "ceMax": 110,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "paw",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "paw",
+     "ko": "드럼통 던지기",
+     "card": "통 던지기",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 65,
+     "max": 95,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "belly",
+     "ko": "드럼통 가두기",
+     "card": "통 가두기",
+     "hint": "정지 35%",
+     "cost": 15,
+     "min": 95,
+     "max": 125,
+     "block": 0.4
+    },
+    {
+     "mv": "gorilla",
+     "ko": "폭식 모드",
+     "card": null,
+     "hint": "변신 + 던지기",
+     "cost": 25,
+     "min": 0,
+     "max": 0
+    },
+    {
+     "mv": "drum",
+     "ko": "드럼통 폭탄",
+     "card": "통 폭탄",
+     "hint": "방어 관통",
+     "cost": 40,
+     "min": 160,
+     "max": 200,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1,
+    "kill": 150,
+    "stop": 0.98,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.6,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "gorilla": 88.2
+   },
+   "tagline": "뱃살로 버티고 폭식 모드로 부숴요. 팀전에서는 체력이 절반 넘게 남았을 때 동료 대신 맞고, 때릴 때마다 먹어서 회복해요.",
+   "gradeCap": 270
+  },
+  "kashimo": {
+   "id": "kashimo",
+   "name": "예성",
+   "short": "예성",
+   "fxName": "예성",
+   "grade": "1급",
+   "gradeN": 1,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 1250,
+    "ceStart": 130,
+    "ceMax": 150,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "rod",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "rod",
+     "ko": "기름 손 펀치",
+     "card": "기름 손",
+     "hint": null,
+     "cost": 0,
+     "min": 60,
+     "max": 85,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "bolt",
+     "ko": "여드름 짜기",
+     "card": "짜기",
+     "hint": null,
+     "cost": 35,
+     "min": 60,
+     "max": 90,
+     "block": 0.4
+    },
+    {
+     "mv": "wave",
+     "ko": "피지 폭풍",
+     "card": "피지 폭풍",
+     "hint": null,
+     "cost": 25,
+     "min": 105,
+     "max": 150,
+     "block": 0.3
+    },
+    {
+     "mv": "thunder",
+     "ko": "고름 레이저",
+     "card": "고름 레이저",
+     "hint": null,
+     "cost": 35,
+     "min": 165,
+     "max": 210,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.42,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "charge": 2.744,
+    "amberHp": 325,
+    "amberFin": 595
+   },
+   "tagline": "기름 손으로 여드름을 옮기고 짜서 터뜨려요. 체력이 30% 아래로 떨어지면 사춘기 대폭발이 저절로 터져, 목숨과 맞바꾼 8턴 동안 폭주해요.",
+   "gradeCap": 280
+  },
+  "koyun": {
+   "id": "koyun",
+   "name": "코윤",
+   "short": "코윤",
+   "fxName": "코윤",
+   "grade": "4급",
+   "gradeN": 4,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "jab",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "jab",
+     "ko": "왼손 잽",
+     "card": null,
+     "hint": null,
+     "cost": 0,
+     "min": 60,
+     "max": 80,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "poison",
+     "ko": "독 바르기",
+     "card": null,
+     "hint": null,
+     "cost": 15,
+     "min": 80,
+     "max": 105,
+     "block": 0.4
+    },
+    {
+     "mv": "seize",
+     "ko": "재산몰수",
+     "card": null,
+     "hint": null,
+     "cost": 25,
+     "min": 90,
+     "max": 120,
+     "block": 0.3
+    },
+    {
+     "mv": "lefthook",
+     "ko": "좌파 레프트",
+     "card": null,
+     "hint": null,
+     "cost": 35,
+     "min": 135,
+     "max": 170,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.7,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "poison": 1
+   },
+   "tagline": "왼손 하나로 싸우는 좌파. 독을 쌓고 재산을 몰수하고, 날아오는 기술을 읽어서 취소한 뒤 왼손으로 받아쳐요.",
+   "gradeCap": 250
+  },
+  "jaegyu": {
+   "id": "jaegyu",
+   "name": "재규",
+   "short": "재규",
+   "fxName": "재규",
+   "grade": "3급",
+   "gradeN": 3,
+   "unreleased": false,
+   "inRoster": true,
+   "char": {
+    "hp": 650,
+    "ceStart": 50,
+    "ceMax": 70,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "liftG",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "liftG",
+     "ko": "리프팅",
+     "card": null,
+     "hint": null,
+     "cost": 0,
+     "min": 40,
+     "max": 65,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "passG",
+     "ko": "삑사리 패스",
+     "card": null,
+     "hint": null,
+     "cost": 10,
+     "min": 60,
+     "max": 90,
+     "block": 0.4
+    },
+    {
+     "mv": "dribG",
+     "ko": "어어? 드리블",
+     "card": null,
+     "hint": null,
+     "cost": 15,
+     "min": 80,
+     "max": 115,
+     "block": 0.3
+    },
+    {
+     "mv": "shootG",
+     "ko": "소녀 슛",
+     "card": null,
+     "hint": null,
+     "cost": 25,
+     "min": 100,
+     "max": 145,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [
+    {
+     "mv": "liftJ",
+     "ko": "리프팅",
+     "card": null,
+     "hint": null,
+     "cost": 0,
+     "min": 45,
+     "max": 90,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "passJ",
+     "ko": "완벽한 패스",
+     "card": null,
+     "hint": null,
+     "cost": 15,
+     "min": 90,
+     "max": 120,
+     "block": 0.4
+    },
+    {
+     "mv": "dribJ",
+     "ko": "슈슈슉 드리블",
+     "card": null,
+     "hint": null,
+     "cost": 20,
+     "min": 115,
+     "max": 150,
+     "block": 0.3
+    },
+    {
+     "mv": "shootJ",
+     "ko": "콜파머 슛",
+     "card": null,
+     "hint": null,
+     "cost": 35,
+     "min": 150,
+     "max": 190,
+     "block": 0.2
+    }
+   ],
+   "ai": {
+    "ce": 0.8,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.6,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "축구하는 두 사람, 규언과 재원이 공격하고 한 대 맞으면 교체하며 싸워요. 규언은 AURA가 오르락내리락, 재원은 그냥 잘해요. 둘 다 쓰러져야 져요.",
+   "gradeCap": 260
+  },
+  "geto": {
+   "id": "geto",
+   "name": "동연",
+   "short": "동연",
+   "fxName": "동연",
+   "grade": "4급",
+   "gradeN": 4,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 90,
+    "ceMax": 110,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "gfist",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "gfist",
+     "ko": "뱃살 펀치",
+     "card": null,
+     "hint": null,
+     "cost": 0,
+     "min": 40,
+     "max": 70,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "curse",
+     "ko": "토해 내기",
+     "card": null,
+     "hint": null,
+     "cost": 35,
+     "min": 80,
+     "max": 105,
+     "block": 0.4
+    },
+    {
+     "mv": "horde",
+     "ko": "폭풍 구토",
+     "card": null,
+     "hint": null,
+     "cost": 40,
+     "min": 45,
+     "max": 80,
+     "block": 0.3
+    },
+    {
+     "mv": "uzumaki",
+     "ko": "역류",
+     "card": "역류",
+     "hint": null,
+     "cost": 25,
+     "min": 130,
+     "max": 170,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.4,
+    "kill": 576.24,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 1.2,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "bite": 1.4,
+    "stock": 6
+   },
+   "tagline": "조바오 상위 호환. 아무거나 삼켜 뒀다가 토해 내 싸워요. 「역류」로 한꺼번에 뿜어요.",
+   "gradeCap": 250
+  },
+  "jogo": {
+   "id": "jogo",
+   "name": "주환",
+   "short": "주환",
+   "fxName": "주환",
+   "grade": "4급",
+   "gradeN": 4,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 90,
+    "ceMax": 110,
+    "rctMax": 2,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "jfist",
+   "rct": "프로틴 원샷",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "jfist",
+     "ko": "근육 펀치",
+     "card": "근육 펀치",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 45,
+     "max": 65,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "insects",
+     "ko": "드롭킥",
+     "card": "드롭킥",
+     "hint": "근육통 남김",
+     "cost": 5,
+     "min": 80,
+     "max": 105,
+     "block": 0.4
+    },
+    {
+     "mv": "erupt",
+     "ko": "바닥 내려찍기",
+     "card": "내려찍기",
+     "hint": "근육통 · 띄우기",
+     "cost": 35,
+     "min": 105,
+     "max": 140,
+     "block": 0.3
+    },
+    {
+     "mv": "meteor",
+     "ko": "바벨 낙하",
+     "card": "바벨",
+     "hint": "큰 한 방 · 근육통",
+     "cost": 30,
+     "min": 145,
+     "max": 180,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 2.744,
+    "kill": 210,
+    "stop": 1.96,
+    "burn": 1,
+    "heal": 1,
+    "rest": 1.646,
+    "dom": 1.4,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "scald": 0.7
+   },
+   "tagline": "근육으로 다 해결해요. 드롭킥과 바닥 내려찍기로 근육통을 남기고, 바벨 낙하로 끝내요.",
+   "gradeCap": 250
+  },
+  "hyungjin": {
+   "id": "hyungjin",
+   "name": "형진",
+   "short": "형진",
+   "fxName": "형진",
+   "grade": "3급",
+   "gradeN": 3,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "pen",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "pen",
+     "ko": "샤프 찌르기",
+     "card": "샤프",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 55,
+     "max": 80,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "quiz",
+     "ko": "쪽지 시험",
+     "card": "쪽지 시험",
+     "hint": "허둥대게",
+     "cost": 25,
+     "min": 80,
+     "max": 110,
+     "block": 0.4
+    },
+    {
+     "mv": "book",
+     "ko": "문제집 내려치기",
+     "card": "문제집",
+     "hint": "묵직한 한 방",
+     "cost": 35,
+     "min": 105,
+     "max": 140,
+     "block": 0.3
+    },
+    {
+     "mv": "exam",
+     "ko": "수능 한 방",
+     "card": "수능",
+     "hint": "큰 한 방",
+     "cost": 50,
+     "min": 140,
+     "max": 175,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 0.686,
+    "kill": 210,
+    "stop": 1,
+    "burn": 1.372,
+    "heal": 1,
+    "rest": 1.152,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "study": 11.76
+   },
+   "tagline": "싸우면서도 공부해요. 공부 단계가 쌓일수록 공격과 방어가 같이 올라, 뒤로 갈수록 무서워져요.",
+   "gradeCap": 260
+  },
+  "hochang": {
+   "id": "hochang",
+   "name": "호창",
+   "short": "호창",
+   "fxName": "호창",
+   "grade": "3급",
+   "gradeN": 3,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 90,
+    "ceMax": 110,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "dribble",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "dribble",
+     "ko": "드리블 돌파",
+     "card": "드리블",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 60,
+     "max": 80,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "cross",
+     "ko": "크로스오버",
+     "card": "크로스",
+     "hint": "정지 55%",
+     "cost": 35,
+     "min": 90,
+     "max": 110,
+     "block": 0.4
+    },
+    {
+     "mv": "three",
+     "ko": "3점슛",
+     "card": null,
+     "hint": "클린슛 ×1.6",
+     "cost": 30,
+     "min": 115,
+     "max": 135,
+     "block": 0.3
+    },
+    {
+     "mv": "dunk",
+     "ko": "덩크",
+     "card": null,
+     "hint": "큰 한 방",
+     "cost": 25,
+     "min": 165,
+     "max": 180,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.372,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.823,
+    "dom": 1,
+    "clash": 0.9,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "드리블과 크로스오버로 흔들고 3점슛과 덩크로 끝내요. 블록슛으로 막아요.",
+   "gradeCap": 260
+  },
+  "hongchan": {
+   "id": "hongchan",
+   "name": "홍찬",
+   "short": "홍찬",
+   "fxName": "홍찬",
+   "grade": "4급",
+   "gradeN": 4,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "stick",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "stick",
+     "ko": "셀카봉",
+     "card": "셀카봉",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 55,
+     "max": 80,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "flash",
+     "ko": "플래시 셀카",
+     "card": "플래시",
+     "hint": "정지 45%",
+     "cost": 25,
+     "min": 85,
+     "max": 105,
+     "block": 0.4
+    },
+    {
+     "mv": "mirror",
+     "ko": "거울 셀카",
+     "card": "거울",
+     "hint": "공격 반사",
+     "cost": 10,
+     "min": 0,
+     "max": 0
+    },
+    {
+     "mv": "shot",
+     "ko": "인생샷",
+     "card": null,
+     "hint": "큰 한 방",
+     "cost": 35,
+     "min": 140,
+     "max": 180,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 0.686,
+    "kill": 210,
+    "stop": 1,
+    "burn": 1,
+    "heal": 1,
+    "rest": 0.6,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 30,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "mirror": 0.98
+   },
+   "tagline": "셀카에 진심. 플래시로 눈을 멀게 하고, 거울로 공격을 되돌리고, 인생샷 한 장으로 끝내요.",
+   "gradeCap": 250
+  },
+  "chaeho": {
+   "id": "chaeho",
+   "name": "채호",
+   "short": "채호",
+   "fxName": "채호",
+   "grade": "4급",
+   "gradeN": 4,
+   "unreleased": true,
+   "inRoster": true,
+   "char": {
+    "hp": 1000,
+    "ceStart": 80,
+    "ceMax": 100,
+    "rctMax": 1,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "tap",
+   "rct": "이게 왜 되지?",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "tap",
+     "ko": "대충 툭",
+     "card": null,
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 55,
+     "max": 80,
+     "block": 0.5,
+     "bf": true
+    },
+    {
+     "mv": "copycat",
+     "ko": "따라 하기",
+     "card": "따라 하기",
+     "hint": "따라 하기",
+     "cost": 15,
+     "min": 80,
+     "max": 105,
+     "block": 0.4
+    },
+    {
+     "mv": "first",
+     "ko": "공부 안 해도 1등",
+     "card": "1등",
+     "hint": "허둥대게",
+     "cost": 25,
+     "min": 105,
+     "max": 140,
+     "block": 0.3
+    },
+    {
+     "mv": "prodigy",
+     "ko": "재능 폭발",
+     "card": "재능 폭발",
+     "hint": "큰 한 방",
+     "cost": 35,
+     "min": 140,
+     "max": 180,
+     "block": 0.2
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 0.343,
+    "kill": 150,
+    "stop": 1,
+    "burn": 0.7,
+    "heal": 1,
+    "rest": 0.588,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90
+   },
+   "tagline": "노력 없이 뭐든 잘하는 재능충. 공격도 방어도 가끔 재능이 터져요.",
+   "gradeCap": 250
+  },
+  "sukuna": {
+   "id": "sukuna",
+   "short": "하율",
+   "fxName": "하율",
+   "gradeN": 0,
+   "unreleased": false,
+   "inRoster": false,
+   "char": {
+    "hp": 10000,
+    "ceStart": 0,
+    "ceMax": 0,
+    "rctMax": 0,
+    "domain": null,
+    "domStr": 0
+   },
+   "basic": "claw",
+   "rct": "반전술식",
+   "domain": null,
+   "slots": [
+    {
+     "mv": "claw",
+     "ko": "겨드랑이 펀치",
+     "card": "겨드랑이",
+     "hint": "기본 공격",
+     "cost": 0,
+     "min": 200,
+     "max": 200
+    }
+   ],
+   "slotsAlt": [],
+   "ai": {
+    "ce": 1.96,
+    "kill": 150,
+    "stop": 1,
+    "burn": 1,
+    "heal": 0.98,
+    "rest": 0.823,
+    "dom": 1,
+    "clash": 0.3,
+    "simple": 1,
+    "noise": 30,
+    "ampPen": 42,
+    "ampKeep": 0.5,
+    "mirrorBreak": 90,
+    "tool": 1
+   }
+  }
+ },
+ "allMoves": {
+  "strike": {
+   "mv": "strike",
+   "ko": "곡괭이질",
+   "card": null,
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 85,
+   "max": 105,
+   "bf": true
+  },
+  "blue": {
+   "mv": "blue",
+   "ko": "용암 양동이",
+   "card": "용암",
+   "hint": "허둥대게",
+   "cost": 25,
+   "min": 110,
+   "max": 140,
+   "block": 0.4
+  },
+  "red": {
+   "mv": "red",
+   "ko": "피스톤 펀치",
+   "card": "피스톤",
+   "hint": "밀어 날리기",
+   "cost": 35,
+   "min": 145,
+   "max": 180,
+   "block": 0.3
+  },
+  "purple": {
+   "mv": "purple",
+   "ko": "다이아 검",
+   "card": null,
+   "hint": "큰 한 방",
+   "cost": 40,
+   "min": 265,
+   "max": 320,
+   "block": 0.2
+  },
+  "selfPurple": {
+   "mv": "selfPurple",
+   "ko": "폭탄 블록",
+   "card": "폭탄 블록",
+   "hint": "자폭 위험",
+   "cost": 60,
+   "min": 310,
+   "max": 370,
+   "block": 0.1
+  },
+  "claw": {
+   "mv": "claw",
+   "ko": "겨드랑이 펀치",
+   "card": "겨드랑이",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 200,
+   "max": 200
+  },
+  "dismantle": {
+   "mv": "dismantle",
+   "ko": "방귀",
+   "card": null,
+   "hint": "싸고 빠름",
+   "cost": 20,
+   "min": 165,
+   "max": 220,
+   "block": 0.4
+  },
+  "cleave": {
+   "mv": "cleave",
+   "ko": "발냄새",
+   "card": null,
+   "hint": "강한 냄새",
+   "cost": 35,
+   "min": 205,
+   "max": 265,
+   "block": 0.3
+  },
+  "fuga": {
+   "mv": "fuga",
+   "ko": "양말 투척",
+   "card": "양말 투척",
+   "hint": "불붙은 양말",
+   "cost": 60,
+   "min": 300,
+   "max": 355,
+   "block": 0.3
+  },
+  "world": {
+   "mv": "world",
+   "ko": "한 달 안 씻은 몸",
+   "card": "한 달 몸",
+   "hint": "방어 무시",
+   "cost": 60,
+   "min": 380,
+   "max": 435,
+   "block": 0.2
+  },
+  "tool": {
+   "mv": "tool",
+   "ko": "코딱지",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 35,
+   "max": 65
+  },
+  "angying": {
+   "mv": "angying",
+   "ko": "앙잉",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 50,
+   "max": 70,
+   "block": 0.5
+  },
+  "slash": {
+   "mv": "slash",
+   "ko": "정강이 차기",
+   "card": "정강이",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 120,
+   "max": 150,
+   "block": 0.5,
+   "bf": true
+  },
+  "speech": {
+   "mv": "speech",
+   "ko": "내려다보지 마",
+   "card": "고함",
+   "hint": "움직임 봉인",
+   "cost": 20,
+   "min": 115,
+   "max": 140,
+   "block": 0.4
+  },
+  "rika": {
+   "mv": "rika",
+   "ko": "점프 어퍼컷",
+   "card": "어퍼컷",
+   "hint": "띄우기",
+   "cost": 40,
+   "min": 225,
+   "max": 275,
+   "block": 0.3
+  },
+  "beam": {
+   "mv": "beam",
+   "ko": "163의 분노",
+   "card": null,
+   "hint": "거인 전용",
+   "cost": 50,
+   "min": 260,
+   "max": 315,
+   "block": 0.2
+  },
+  "copy": {
+   "mv": "copy",
+   "ko": "따라 하기",
+   "card": null,
+   "hint": "기술 따라 하기",
+   "cost": 35,
+   "min": 0,
+   "max": 0
+  },
+  "blunt": {
+   "mv": "blunt",
+   "ko": "립스틱 바르기",
+   "card": "립스틱",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 85,
+   "max": 110,
+   "block": 0.5,
+   "bf": true
+  },
+  "ratio": {
+   "mv": "ratio",
+   "ko": "여장하기",
+   "card": "여장",
+   "hint": "급소 노리기",
+   "cost": 25,
+   "min": 55,
+   "max": 85,
+   "block": 0.4,
+   "bf": true
+  },
+  "collapse": {
+   "mv": "collapse",
+   "ko": "러시아형 부르기",
+   "card": "러시아 형",
+   "hint": "전체 공격",
+   "cost": 40,
+   "min": 95,
+   "max": 130,
+   "block": 0.3
+  },
+  "rope": {
+   "mv": "rope",
+   "ko": "손키스",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 50,
+   "max": 75,
+   "bf": true
+  },
+  "bag": {
+   "mv": "bag",
+   "ko": "핸드백 후리기",
+   "card": "핸드백",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 85,
+   "max": 110,
+   "block": 0.5,
+   "bf": true
+  },
+  "heel": {
+   "mv": "heel",
+   "ko": "하이힐 찍기",
+   "card": "하이힐",
+   "hint": "정지 35%",
+   "cost": 15,
+   "min": 135,
+   "max": 165,
+   "block": 0.4
+  },
+  "kiss": {
+   "mv": "kiss",
+   "ko": "뽀뽀 세례",
+   "card": "뽀뽀 세례",
+   "hint": "흡수 50%",
+   "cost": 40,
+   "min": 180,
+   "max": 220,
+   "block": 0.3
+  },
+  "twirl": {
+   "mv": "twirl",
+   "ko": "드레스 회오리",
+   "card": "회오리",
+   "hint": "전체 · 정지 35%",
+   "cost": 35,
+   "min": 165,
+   "max": 210,
+   "block": 0.2
+  },
+  "monster": {
+   "mv": "monster",
+   "ko": "여장괴물 강림",
+   "card": "여장괴물",
+   "hint": "피해 감소 무시",
+   "cost": 50,
+   "min": 330,
+   "max": 390,
+   "block": 0.1
+  },
+  "butt": {
+   "mv": "butt",
+   "ko": "광대 박치기",
+   "card": "박치기",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 70,
+   "max": 95,
+   "block": 0.5,
+   "bf": true
+  },
+  "poke": {
+   "mv": "poke",
+   "ko": "뾰족 광대 찌르기",
+   "card": "광대 찌르기",
+   "hint": "방어 무시",
+   "cost": 10,
+   "min": 115,
+   "max": 130,
+   "block": 0.4
+  },
+  "drill": {
+   "mv": "drill",
+   "ko": "광대 드릴",
+   "card": "광대 드릴",
+   "hint": "방어력 −15%",
+   "cost": 25,
+   "min": 140,
+   "max": 160,
+   "block": 0.3
+  },
+  "rise": {
+   "mv": "rise",
+   "ko": "광대 승천",
+   "card": "광대 승천",
+   "hint": "정지 35%",
+   "cost": 45,
+   "min": 165,
+   "max": 200,
+   "block": 0.2
+  },
+  "missile": {
+   "mv": "missile",
+   "ko": "광대 미사일",
+   "card": "광대 미사일",
+   "hint": "큰 한 방",
+   "cost": 60,
+   "min": 230,
+   "max": 270,
+   "block": 0.1
+  },
+  "hammer": {
+   "mv": "hammer",
+   "ko": "광대뼈 치기",
+   "card": "광대뼈",
+   "hint": "자국 1개",
+   "cost": 0,
+   "min": 50,
+   "max": 75,
+   "block": 0.5,
+   "bf": true
+  },
+  "nail": {
+   "mv": "nail",
+   "ko": "광대 연타",
+   "card": null,
+   "hint": "자국 3개",
+   "cost": 20,
+   "min": 75,
+   "max": 105,
+   "block": 0.4
+  },
+  "hairpin": {
+   "mv": "hairpin",
+   "ko": "광대 폭발",
+   "card": null,
+   "hint": "자국 전부 폭발",
+   "cost": 30,
+   "min": 35,
+   "max": 50
+  },
+  "resonance": {
+   "mv": "resonance",
+   "ko": "광대 승천",
+   "card": null,
+   "hint": "방어 무시",
+   "cost": 45,
+   "min": 125,
+   "max": 170
+  },
+  "fist": {
+   "mv": "fist",
+   "ko": "돌진",
+   "card": null,
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 80,
+   "max": 105,
+   "block": 0.5
+  },
+  "cloud": {
+   "mv": "cloud",
+   "ko": "학폭 보내기",
+   "card": "학폭",
+   "hint": "방패·경감 무시",
+   "cost": 0,
+   "min": 175,
+   "max": 210,
+   "block": 0.2
+  },
+  "soul": {
+   "mv": "soul",
+   "ko": "돈 훔치기",
+   "card": null,
+   "hint": "피해 경감 무시",
+   "cost": 0,
+   "min": 115,
+   "max": 140,
+   "block": 0.4
+  },
+  "spear": {
+   "mv": "spear",
+   "ko": "이어폰 훔치기",
+   "card": "이어폰",
+   "hint": "기술 봉인",
+   "cost": 0,
+   "min": 135,
+   "max": 170
+  },
+  "mstrike": {
+   "mv": "mstrike",
+   "ko": "아으",
+   "card": null,
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 65,
+   "max": 90,
+   "block": 0.5,
+   "bf": true
+  },
+  "nocare": {
+   "mv": "nocare",
+   "ko": "안궁금해",
+   "card": null,
+   "hint": "허둥대게",
+   "cost": 15,
+   "min": 90,
+   "max": 120,
+   "block": 0.4
+  },
+  "pcbang": {
+   "mv": "pcbang",
+   "ko": "스카ㄱㄱ",
+   "card": null,
+   "hint": "1턴 정지",
+   "cost": 45,
+   "min": 110,
+   "max": 150,
+   "block": 0.3
+  },
+  "gaslight": {
+   "mv": "gaslight",
+   "ko": "가스라이팅",
+   "card": "가스라이팅",
+   "hint": "7턴 대타",
+   "cost": 35,
+   "min": 0,
+   "max": 0
+  },
+  "mahoraga": {
+   "mv": "mahoraga",
+   "ko": "앙잉",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 120,
+   "max": 160,
+   "block": 0.5
+  },
+  "paw": {
+   "mv": "paw",
+   "ko": "드럼통 던지기",
+   "card": "통 던지기",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 65,
+   "max": 95,
+   "block": 0.5,
+   "bf": true
+  },
+  "belly": {
+   "mv": "belly",
+   "ko": "드럼통 가두기",
+   "card": "통 가두기",
+   "hint": "정지 35%",
+   "cost": 15,
+   "min": 95,
+   "max": 125,
+   "block": 0.4
+  },
+  "gorilla": {
+   "mv": "gorilla",
+   "ko": "폭식 모드",
+   "card": null,
+   "hint": "변신 + 던지기",
+   "cost": 25,
+   "min": 0,
+   "max": 0
+  },
+  "drum": {
+   "mv": "drum",
+   "ko": "드럼통 폭탄",
+   "card": "통 폭탄",
+   "hint": "방어 관통",
+   "cost": 40,
+   "min": 160,
+   "max": 200,
+   "block": 0.2
+  },
+  "rod": {
+   "mv": "rod",
+   "ko": "기름 손 펀치",
+   "card": "기름 손",
+   "hint": null,
+   "cost": 0,
+   "min": 60,
+   "max": 85,
+   "block": 0.5,
+   "bf": true
+  },
+  "bolt": {
+   "mv": "bolt",
+   "ko": "여드름 짜기",
+   "card": "짜기",
+   "hint": null,
+   "cost": 35,
+   "min": 60,
+   "max": 90,
+   "block": 0.4
+  },
+  "amber": {
+   "mv": "amber",
+   "ko": "사춘기 대폭발",
+   "card": "대폭발",
+   "hint": null,
+   "cost": 0,
+   "min": 0,
+   "max": 0
+  },
+  "thunder": {
+   "mv": "thunder",
+   "ko": "고름 레이저",
+   "card": "고름 레이저",
+   "hint": null,
+   "cost": 35,
+   "min": 165,
+   "max": 210,
+   "block": 0.2
+  },
+  "wave": {
+   "mv": "wave",
+   "ko": "피지 폭풍",
+   "card": "피지 폭풍",
+   "hint": null,
+   "cost": 25,
+   "min": 105,
+   "max": 150,
+   "block": 0.3
+  },
+  "gfist": {
+   "mv": "gfist",
+   "ko": "뱃살 펀치",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 40,
+   "max": 70,
+   "block": 0.5,
+   "bf": true
+  },
+  "curse": {
+   "mv": "curse",
+   "ko": "토해 내기",
+   "card": null,
+   "hint": null,
+   "cost": 35,
+   "min": 80,
+   "max": 105,
+   "block": 0.4
+  },
+  "bite": {
+   "mv": "bite",
+   "ko": "덩어리",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 25,
+   "max": 40,
+   "block": 0.4
+  },
+  "horde": {
+   "mv": "horde",
+   "ko": "폭풍 구토",
+   "card": null,
+   "hint": null,
+   "cost": 40,
+   "min": 45,
+   "max": 80,
+   "block": 0.3
+  },
+  "uzumaki": {
+   "mv": "uzumaki",
+   "ko": "역류",
+   "card": "역류",
+   "hint": null,
+   "cost": 25,
+   "min": 130,
+   "max": 170,
+   "block": 0.2
+  },
+  "jfist": {
+   "mv": "jfist",
+   "ko": "근육 펀치",
+   "card": "근육 펀치",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 45,
+   "max": 65,
+   "block": 0.5,
+   "bf": true
+  },
+  "insects": {
+   "mv": "insects",
+   "ko": "드롭킥",
+   "card": "드롭킥",
+   "hint": "근육통 남김",
+   "cost": 5,
+   "min": 80,
+   "max": 105,
+   "block": 0.4
+  },
+  "erupt": {
+   "mv": "erupt",
+   "ko": "바닥 내려찍기",
+   "card": "내려찍기",
+   "hint": "근육통 · 띄우기",
+   "cost": 35,
+   "min": 105,
+   "max": 140,
+   "block": 0.3
+  },
+  "meteor": {
+   "mv": "meteor",
+   "ko": "바벨 낙하",
+   "card": "바벨",
+   "hint": "큰 한 방 · 근육통",
+   "cost": 30,
+   "min": 145,
+   "max": 180,
+   "block": 0.2
+  },
+  "pen": {
+   "mv": "pen",
+   "ko": "샤프 찌르기",
+   "card": "샤프",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 55,
+   "max": 80,
+   "block": 0.5,
+   "bf": true
+  },
+  "quiz": {
+   "mv": "quiz",
+   "ko": "쪽지 시험",
+   "card": "쪽지 시험",
+   "hint": "허둥대게",
+   "cost": 25,
+   "min": 80,
+   "max": 110,
+   "block": 0.4
+  },
+  "book": {
+   "mv": "book",
+   "ko": "문제집 내려치기",
+   "card": "문제집",
+   "hint": "묵직한 한 방",
+   "cost": 35,
+   "min": 105,
+   "max": 140,
+   "block": 0.3
+  },
+  "exam": {
+   "mv": "exam",
+   "ko": "수능 한 방",
+   "card": "수능",
+   "hint": "큰 한 방",
+   "cost": 50,
+   "min": 140,
+   "max": 175,
+   "block": 0.2
+  },
+  "dribble": {
+   "mv": "dribble",
+   "ko": "드리블 돌파",
+   "card": "드리블",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 60,
+   "max": 80,
+   "block": 0.5,
+   "bf": true
+  },
+  "cross": {
+   "mv": "cross",
+   "ko": "크로스오버",
+   "card": "크로스",
+   "hint": "정지 55%",
+   "cost": 35,
+   "min": 90,
+   "max": 110,
+   "block": 0.4
+  },
+  "three": {
+   "mv": "three",
+   "ko": "3점슛",
+   "card": null,
+   "hint": "클린슛 ×1.6",
+   "cost": 30,
+   "min": 115,
+   "max": 135,
+   "block": 0.3
+  },
+  "dunk": {
+   "mv": "dunk",
+   "ko": "덩크",
+   "card": null,
+   "hint": "큰 한 방",
+   "cost": 25,
+   "min": 165,
+   "max": 180,
+   "block": 0.2
+  },
+  "stick": {
+   "mv": "stick",
+   "ko": "셀카봉",
+   "card": "셀카봉",
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 55,
+   "max": 80,
+   "block": 0.5,
+   "bf": true
+  },
+  "flash": {
+   "mv": "flash",
+   "ko": "플래시 셀카",
+   "card": "플래시",
+   "hint": "정지 45%",
+   "cost": 25,
+   "min": 85,
+   "max": 105,
+   "block": 0.4
+  },
+  "mirror": {
+   "mv": "mirror",
+   "ko": "거울 셀카",
+   "card": "거울",
+   "hint": "공격 반사",
+   "cost": 10,
+   "min": 0,
+   "max": 0
+  },
+  "shot": {
+   "mv": "shot",
+   "ko": "인생샷",
+   "card": null,
+   "hint": "큰 한 방",
+   "cost": 35,
+   "min": 140,
+   "max": 180,
+   "block": 0.2
+  },
+  "tap": {
+   "mv": "tap",
+   "ko": "대충 툭",
+   "card": null,
+   "hint": "기본 공격",
+   "cost": 0,
+   "min": 55,
+   "max": 80,
+   "block": 0.5,
+   "bf": true
+  },
+  "copycat": {
+   "mv": "copycat",
+   "ko": "따라 하기",
+   "card": "따라 하기",
+   "hint": "따라 하기",
+   "cost": 15,
+   "min": 80,
+   "max": 105,
+   "block": 0.4
+  },
+  "first": {
+   "mv": "first",
+   "ko": "공부 안 해도 1등",
+   "card": "1등",
+   "hint": "허둥대게",
+   "cost": 25,
+   "min": 105,
+   "max": 140,
+   "block": 0.3
+  },
+  "prodigy": {
+   "mv": "prodigy",
+   "ko": "재능 폭발",
+   "card": "재능 폭발",
+   "hint": "큰 한 방",
+   "cost": 35,
+   "min": 140,
+   "max": 180,
+   "block": 0.2
+  },
+  "jab": {
+   "mv": "jab",
+   "ko": "왼손 잽",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 60,
+   "max": 80,
+   "block": 0.5,
+   "bf": true
+  },
+  "poison": {
+   "mv": "poison",
+   "ko": "독 바르기",
+   "card": null,
+   "hint": null,
+   "cost": 15,
+   "min": 80,
+   "max": 105,
+   "block": 0.4
+  },
+  "seize": {
+   "mv": "seize",
+   "ko": "재산몰수",
+   "card": null,
+   "hint": null,
+   "cost": 25,
+   "min": 90,
+   "max": 120,
+   "block": 0.3
+  },
+  "lefthook": {
+   "mv": "lefthook",
+   "ko": "좌파 레프트",
+   "card": null,
+   "hint": null,
+   "cost": 35,
+   "min": 135,
+   "max": 170,
+   "block": 0.2
+  },
+  "counter": {
+   "mv": "counter",
+   "ko": "왼손 반격",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 75,
+   "max": 95
+  },
+  "liftG": {
+   "mv": "liftG",
+   "ko": "리프팅",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 40,
+   "max": 65,
+   "block": 0.5,
+   "bf": true
+  },
+  "liftJ": {
+   "mv": "liftJ",
+   "ko": "리프팅",
+   "card": null,
+   "hint": null,
+   "cost": 0,
+   "min": 45,
+   "max": 90,
+   "block": 0.5,
+   "bf": true
+  },
+  "passG": {
+   "mv": "passG",
+   "ko": "삑사리 패스",
+   "card": null,
+   "hint": null,
+   "cost": 10,
+   "min": 60,
+   "max": 90,
+   "block": 0.4
+  },
+  "passJ": {
+   "mv": "passJ",
+   "ko": "완벽한 패스",
+   "card": null,
+   "hint": null,
+   "cost": 15,
+   "min": 90,
+   "max": 120,
+   "block": 0.4
+  },
+  "dribG": {
+   "mv": "dribG",
+   "ko": "어어? 드리블",
+   "card": null,
+   "hint": null,
+   "cost": 15,
+   "min": 80,
+   "max": 115,
+   "block": 0.3
+  },
+  "dribJ": {
+   "mv": "dribJ",
+   "ko": "슈슈슉 드리블",
+   "card": null,
+   "hint": null,
+   "cost": 20,
+   "min": 115,
+   "max": 150,
+   "block": 0.3
+  },
+  "shootG": {
+   "mv": "shootG",
+   "ko": "소녀 슛",
+   "card": null,
+   "hint": null,
+   "cost": 25,
+   "min": 100,
+   "max": 145,
+   "block": 0.2
+  },
+  "shootJ": {
+   "mv": "shootJ",
+   "ko": "콜파머 슛",
+   "card": null,
+   "hint": null,
+   "cost": 35,
+   "min": 150,
+   "max": 190,
+   "block": 0.2
+  }
+ },
+ "TUNE": {
+  "regen": 15,
+  "regenLow": 12,
+  "evoMax": 5,
+  "evoEvery": 4,
+  "evoAtk": 0.05,
+  "evoDef": 0.05,
+  "evoWorldAt": 4,
+  "evoRegenAt": 4,
+  "evoRegen": 20,
+  "evoCeRegen": 10,
+  "bfBase": 0.2,
+  "bfMult": 2.5,
+  "bfCe": 15,
+  "bfStun": 0.2,
+  "purpleGraze": 0.33,
+  "purpleCd": 3,
+  "fugaCd": 3,
+  "worldCd": 3,
+  "selfHitChance": 0.33,
+  "selfHitRatio": 0.5,
+  "rctMax": 3,
+  "rctHeal": [
+   200,
+   250
+  ],
+  "restHeal": [
+   150,
+   200
+  ],
+  "restCd": 3,
+  "domCost": 50,
+  "domCostLow": 40,
+  "domFrom": 10,
+  "domCdAfter": 5,
+  "domCdSp": 0,
+  "domTurns": 5,
+  "simpleTurns": 4,
+  "domDmgK": 1.25,
+  "domBuffTurns": 5,
+  "domBuffDmg": 1.15,
+  "clashAnswer": 0.85,
+  "clashTurns": 5,
+  "clashWin": 0,
+  "clashGoal": 100,
+  "clashPush": [
+   30,
+   25,
+   20,
+   15,
+   10
+  ],
+  "clashRand": 15,
+  "clashUp": 25,
+  "clashUpCost": 20,
+  "clashWinTurns": 4,
+  "clashUpK": 0.2,
+  "swordAtk": 0,
+  "swordSelfDef": 0.45,
+  "swordSelfAtk": 0.15,
+  "peeAtk": 0.15,
+  "peeDef": 0.15,
+  "peeMax": 5,
+  "hellBack": 0.25,
+  "gardenCost": 2,
+  "toiletDmg": [
+   250,
+   310
+  ],
+  "hellHits": 3,
+  "hellDmg": [
+   80,
+   100
+  ],
+  "teamTurns": true,
+  "spShare": true,
+  "defCap": 0.9,
+  "voidStun": 5,
+  "voidDmg": [
+   230,
+   290
+  ],
+  "shrineHits": 5,
+  "shrineDmg": [
+   85,
+   115
+  ],
+  "shrineDrain": 30,
+  "clashBurn": 1,
+  "clashFirst": 0.7,
+  "clashCost": 50,
+  "blueBurn": 0,
+  "gojoBurn": 0.35,
+  "toolUses": 3,
+  "toolStun": 0.25,
+  "toolBreak": 0.05,
+  "worldProc": 0.05,
+  "sixEyesCut": 0.15,
+  "sixEyesRate": 0.5,
+  "infinityGuard": 0.65,
+  "spShield": 0.5,
+  "spSix": 1,
+  "eyesLostAt": 400,
+  "gapAt": [
+   10,
+   25,
+   45
+  ],
+  "gapMax": 3,
+  "gapP": [
+   0.2,
+   0.5,
+   0.9
+  ],
+  "yutaHeal": [
+   200,
+   250
+  ],
+  "speechBind": 0.9,
+  "speechTurns": 2,
+  "speechSelf": 10,
+  "speechCd": 2,
+  "beamCd": 3,
+  "copyMult": 1.5,
+  "copyMax": 300,
+  "copyPer": 99,
+  "rikaFrom": 6,
+  "rikaTurns": 4,
+  "rikaCd": 5,
+  "rikaDmg": 1.3,
+  "rikaDef": 0.3,
+  "rikaCe": 100,
+  "rikaStrikeCe": 5,
+  "swordHits": 3,
+  "swordDmg": [
+   90,
+   125
+  ],
+  "swordDef": 0,
+  "nanamiBf": 0.3,
+  "nanamiBfZone": 0.3,
+  "ratioCrit": 0.65,
+  "ratioMult": 1.5,
+  "collapseCd": 2,
+  "collapseStun": 0.55,
+  "aoeStunK": 0.5,
+  "overtimeAt": 8,
+  "overtimeDmg": 1.1,
+  "overtimeRegen": 0,
+  "makeoverAt": 0.35,
+  "ropeUses": 3,
+  "ampOn": false,
+  "ampCut": 0.9,
+  "ampOffDmg": 0.5,
+  "simpleCost": 30,
+  "simpleDmg": 0.25,
+  "dressEvery": 5,
+  "dressMax": 6,
+  "dressAtk": 0.08,
+  "dressDef": 0.07,
+  "dressHeal": 40,
+  "heelStun": 0.35,
+  "kissDrain": 0.5,
+  "kissCd": 3,
+  "twirlStun": 0.35,
+  "twirlCd": 2,
+  "monsterAt": 2,
+  "monsterCd": 2,
+  "thorns": 0.1,
+  "drillCut": 0.15,
+  "drillTurns": 2,
+  "riseStun": 0.35,
+  "missileCd": 3,
+  "nailHit": 3,
+  "resNail": 35,
+  "resCd": 4,
+  "luckyBase": 0,
+  "luckyStep": 0.1,
+  "luckyCe": 10,
+  "resStun": 0.3,
+  "cloudCd": 2,
+  "soulCd": 1,
+  "spearCd": 3,
+  "spearBurn": 1,
+  "spearBreach": 1,
+  "toolPierce": 1,
+  "biteStudy": 0,
+  "biteSwat": 0,
+  "examSure": 1,
+  "photoSwat": 0.5,
+  "toolMirror": 0,
+  "getoJogo": 2,
+  "giantFree": 0,
+  "hrEvade": 0.25,
+  "hrCombo": 0,
+  "tiredAt": 15,
+  "tiredDmg": 0,
+  "shikiMax": 1,
+  "shikiHit": 0.65,
+  "nocareBurn": 1,
+  "pcbangStun": 1,
+  "pcbangCd": 2,
+  "nocareCd": 2,
+  "gaslightTurns": 7,
+  "gaslightAt": 500,
+  "pcroomTurns": 2,
+  "pcroomCut": 0.6,
+  "gardenHits": 3,
+  "gardenDmg": [
+   65,
+   95
+  ],
+  "gardenBurn": 0,
+  "gutsCe": 20,
+  "gutsHp": 100,
+  "nailMax": 5,
+  "gradeAtk": 0,
+  "gradeDef": 0,
+  "tankAt": 0.5,
+  "pandaEat": 0.08,
+  "pandaEatMax": 75,
+  "gorillaTurns": 4,
+  "gorillaDmg": 1.4,
+  "gorillaCd": 2,
+  "drumCd": 2,
+  "bellyStun": 0.35,
+  "bellyCd": 1,
+  "chargeMax": 3,
+  "boltPer": 35,
+  "boltStunAt": 3,
+  "boltStunP": 0.5,
+  "amberHeal": 100,
+  "amberActs": 2,
+  "amberTurns": 8,
+  "amberAt": 0.3,
+  "amberRate": 0.5,
+  "thunderCd": 2,
+  "waveCd": 1,
+  "lizP": 0.1,
+  "lizMult": 2,
+  "getoStart": 5,
+  "getoMax": 8,
+  "getoEvery": 2,
+  "getoShield": 0.2,
+  "getoCut": 0.6,
+  "uzuMin": 2,
+  "uzuPer": 45,
+  "uzumakiCd": 3,
+  "hordeCd": 2,
+  "outMax": 2,
+  "outTurns": 3,
+  "scaldTurns": 3,
+  "scaldDmg": 25,
+  "scaldMax": 5,
+  "insectAdd": 2,
+  "eruptStun": 0.25,
+  "meteorCd": 2,
+  "volcanoHits": 3,
+  "volcanoDmg": [
+   75,
+   100
+  ],
+  "scaldDom": 5,
+  "studyStart": 0,
+  "studyMax": 100,
+  "studyAtk": 0.03,
+  "studyDef": 0.006,
+  "studySkill": [
+   7,
+   11
+  ],
+  "quizBurn": 0.5,
+  "examCd": 4,
+  "crossStun": 0.55,
+  "threeCrit": 0.8,
+  "threeMult": 1.6,
+  "dunkCd": 1,
+  "courtHits": 3,
+  "courtDmg": [
+   70,
+   90
+  ],
+  "courtSwat": 2,
+  "swatP": 0.7,
+  "swatCut": 0.6,
+  "mirrorTeam": 1,
+  "mirrorAllyK": 0.5,
+  "flashStun": 0.45,
+  "mirrorPoke": 1,
+  "mirrorTurns": 3,
+  "mirrorCd": 2,
+  "mirrorCut": 0.8,
+  "mirrorBack": 1,
+  "mirrorBackBasic": 0.3,
+  "mirrorCe": 15,
+  "shotCd": 1,
+  "talentP": 0.5,
+  "talentLate": 0,
+  "talentMult": 2,
+  "copycatMult": 1.6,
+  "firstBurn": 0.4,
+  "prodigyCd": 3,
+  "talentDefP": 0.45,
+  "talentDefCut": 0.5,
+  "jogoArmor": 0,
+  "nobaraArmor": 0.2,
+  "nanamiArmor0": 0.12,
+  "nanamiArmor": 0.25,
+  "chaehoCalm": 0,
+  "calmAt": 0.5,
+  "getoFeed": 40,
+  "studyRegen": 0,
+  "tojiDrain": 0.25,
+  "hochangFast": 45,
+  "filterAt": 600,
+  "filterHeal": 500,
+  "jogoPower": 0.55,
+  "jogoDefK": 1.5,
+  "aoeSplit": [
+   1,
+   0.65,
+   0.55
+  ],
+  "secondCe": 0,
+  "brainEvery": 3,
+  "poisonAdd": 2,
+  "poisonMax": 6,
+  "poisonDmg": 10,
+  "seizeCe": 30,
+  "seizePoison": 1,
+  "hookPer": 0.1,
+  "hookCd": 2,
+  "auraUpP": 0.65,
+  "auraStep": 100,
+  "auraK": 0.001,
+  "auraMin": -500,
+  "auraInf": 500,
+  "auraInfAtk": 5,
+  "auraInfDef": 0.75,
+  "hypeP": 0.1,
+  "hypeAtk": 0.2,
+  "hypeDef": 0.2,
+  "hypeTurns": 2,
+  "benchCe": 15,
+  "benchHeal": 50,
+  "passAura": 30,
+  "dribGBurn": 0.3,
+  "shootStun": 0.3,
+  "shootCd": 2,
+  "duoHp": 650,
+  "duoCe": {
+   "g": [
+    50,
+    70
+   ],
+   "j": [
+    60,
+    80
+   ]
+  }
+ },
+ "DIFF": {
+  "easy": {
+   "name": "쉬움",
+   "atk": 0.95,
+   "hp": 0.95,
+   "err": 0.25
+  },
+  "normal": {
+   "name": "보통",
+   "atk": 1,
+   "hp": 1
+  },
+  "hard": {
+   "name": "어려움",
+   "atk": 1.06,
+   "hp": 1.06,
+   "sharp": true
+  }
+ },
+ "SLOT_CAP": {
+  "1": [
+   110,
+   140,
+   170,
+   210,
+   280
+  ],
+  "2": [
+   100,
+   130,
+   160,
+   200,
+   270
+  ],
+  "3": [
+   90,
+   120,
+   150,
+   190,
+   260
+  ],
+  "4": [
+   80,
+   110,
+   140,
+   180,
+   250
+  ]
+ },
+ "DOM_CAP": 375,
+ "RCT_COST": 20,
+ "BLOCK_BY_SLOT": [
+  0.5,
+  0.4,
+  0.3,
+  0.2,
+  0.1
+ ],
+ "GRADE_N": {
+  "gojo": 0,
+  "sukuna": 0,
+  "yuta": 0,
+  "nanami": 0,
+  "kashimo": 1,
+  "toji": 1,
+  "panda": 2,
+  "nobara": 2,
+  "megumi": 3,
+  "jaegyu": 3,
+  "hochang": 3,
+  "koyun": 4,
+  "hyungjin": 3,
+  "jogo": 4,
+  "geto": 4,
+  "chaeho": 4,
+  "hongchan": 4
+ },
+ "SHIKI": {
+  "mahoraga": {
+   "cost": 30,
+   "hp": 500,
+   "mv": "mahoraga",
+   "upkeep": 0,
+   "threat": 5
+  }
+ },
+ "DOMAIN": {
+  "gojo": "void",
+  "yuta": "swords",
+  "megumi": "garden",
+  "nanami": "toilet",
+  "nobara": "hell"
+ },
+ "DOMAIN_NAME": {
+  "void": [
+   "鐵砧獄",
+   "「모루 지옥」"
+  ],
+  "shrine": [
+   "塵芥場",
+   "「쓰레기장」"
+  ],
+  "swords": [
+   "小人國",
+   "「소인국」"
+  ],
+  "garden": [
+   "徹夜",
+   "「밤샘 피시방」"
+  ],
+  "volcano": [
+   "筋肉道場",
+   "「헬스장」"
+  ],
+  "court": [
+   "籠球場",
+   "「농구 코트」"
+  ],
+  "toilet": [
+   "放尿",
+   "「오줌받아라」"
+  ],
+  "hell": [
+   "顴骨地獄",
+   "「광대지옥」"
+  ]
+ },
+ "DOMAIN_COL": {
+  "void": 13225172,
+  "shrine": 9413406,
+  "swords": 12884991,
+  "garden": 1693892,
+  "volcano": 16760938,
+  "court": 16751930,
+  "toilet": 15914042,
+  "hell": 16726830
+ },
+ "PACE": 0.68,
+ "ENVS": [
+  {
+   "id": "school",
+   "name": "주술고전",
+   "sub": "밤의 안뜰"
+  },
+  {
+   "id": "shibuya",
+   "name": "시부야",
+   "sub": "10월 31일 밤"
+  },
+  {
+   "id": "colony",
+   "name": "사멸회유",
+   "sub": "결계 속 콜로니"
+  },
+  {
+   "id": "shinjuku",
+   "name": "신주쿠",
+   "sub": "최후의 결전"
+  },
+  {
+   "id": "torii",
+   "name": "천 개의 도리이",
+   "sub": "노을 진 참배길"
+  },
+  {
+   "id": "rooftop",
+   "name": "빌딩 옥상",
+   "sub": "네온 아래 한밤"
+  },
+  {
+   "id": "bamboo",
+   "name": "대나무 숲",
+   "sub": "달빛과 반딧불"
+  },
+  {
+   "id": "snow",
+   "name": "설원",
+   "sub": "눈보라 치는 산"
+  }
+ ],
+ "LITE_ENV": {
+  "id": "lite",
+  "name": "최적화 무대",
+  "sub": "장식 없는 가벼운 무대",
+  "k": "최"
+ },
+ "SP_AURA": {
+  "gojo": [
+   9430015,
+   5082111,
+   16777215
+  ],
+  "yuta": [
+   12884991,
+   10906879,
+   16777215
+  ],
+  "nanami": [
+   16743080,
+   16765152,
+   16777215
+  ]
+ },
+ "SP_AURA_RATE": 26,
+ "AURA_COL": {
+  "gojo": [
+   9430015,
+   5082111
+  ],
+  "sukuna": [
+   9413406,
+   13162592
+  ],
+  "yuta": [
+   12884991,
+   10906879
+  ],
+  "nanami": [
+   16106776,
+   16769658
+  ],
+  "nobara": [
+   16759178,
+   16742959
+  ],
+  "toji": [
+   10809279,
+   3523690
+  ],
+  "megumi": [
+   1685700,
+   10217710
+  ],
+  "panda": [
+   16736162,
+   16757713
+  ],
+  "kashimo": [
+   16739194,
+   16773552
+  ],
+  "geto": [
+   12745266,
+   12174442
+  ],
+  "jogo": [
+   16738847,
+   16760938
+  ],
+  "hyungjin": [
+   5217758,
+   11852021
+  ],
+  "hochang": [
+   8046915,
+   16751930
+  ],
+  "hongchan": [
+   14703320,
+   16777215
+  ],
+  "chaeho": [
+   2080671,
+   16769658
+  ],
+  "koyun": [
+   12720219,
+   10178047
+  ],
+  "jaegyu": [
+   2381782,
+   11059455
+  ]
+ },
+ "FEATS": [
+  {
+   "id": "hangil",
+   "name": "한길잡기",
+   "d": "특급 없이, 한길 혼자인 팀 이기기"
+  },
+  {
+   "id": "streak10",
+   "name": "10연승",
+   "d": "직접 대전에서 10번 연속 이기기"
+  },
+  {
+   "id": "comeback",
+   "name": "역전승",
+   "d": "체력이 크게 밀리다가 이기기"
+  },
+  {
+   "id": "perfect",
+   "name": "완벽한 승리",
+   "d": "모두 체력 80% 이상 남기고 이기기"
+  },
+  {
+   "id": "clutch",
+   "name": "기사회생",
+   "d": "남은 체력 10% 이하로 이기기"
+  },
+  {
+   "id": "underdog",
+   "name": "약자의 반란",
+   "d": "1:1에서 등급이 더 높은 상대 이기기"
+  },
+  {
+   "id": "ko3",
+   "name": "싹쓸이",
+   "d": "한 캐릭터가 한 판에 3명 쓰러뜨리기"
+  },
+  {
+   "id": "bf3",
+   "name": "크리티컬 장인",
+   "d": "한 판에 우리 팀이 크리티컬 3번"
+  }
+ ],
+ "ADMIN_CODE": "HONG163",
+ "UPDATES_N": 52,
+ "homeVer": "V87",
+ "codex": {
+  "gojo": {
+   "eyebrow": "건축왕",
+   "name": "한길",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "최강",
+       "meta": "막기·회피 불가 · 적의 공격력 증가를 그대로",
+       "text": "한길의 공격은 무엇으로도 막거나 피할 수 없어요. 방패·회피·블록슛·대충 막기·덩어리 방패·거울·브레인 악셀이 모두 안 통해요(방어력은 그대로 적용돼요). 그리고 적 가운데 공격력 증가가 가장 높은 쪽만큼 한길의 공격력도 올라요. 상대가 공격력 +30%라면 한길도 +30%를 더 얻어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "방패",
+       "meta": "막기 50/40/30/20/10% · 못 막아도 방어력 +35%",
+       "text": "날아오는 공격을 방패로 막아 피해를 0으로 만들어요. 막을 확률은 상대 기술의 칸에 따라 평타 50%, 능력1 40%, 능력2 30%, 능력3 20%, 능력4 10%예요. 못 막은 공격에도 방어력 +35%가 적용돼요.",
+       "sub": [
+        "다른 특급(홍림·야동)의 공격에는 막을 확률도 방어력도 절반이에요.",
+        "영역의 공격은 막지 못해요.",
+        "기본 공격만 쓸 수 있는 동안에는 방패가 꺼져요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "크리에이티브 모드 ◇",
+       "meta": "주력 절반 · 방어력 +15% · 체력 400 이하면 꺼짐",
+       "text": "재료가 무한이라 기술·영역·황금 사과에 드는 주력이 50% 줄고, 방어력이 15% 더 올라요(방패와 합쳐 +50%, 다른 특급에게는 절반). 체력이 400 이하로 떨어지면 서바이벌 모드가 되어 이 효과가 모두 사라져요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "허둥지둥",
+       "meta": "기술에 맞으면 35% · 다음 행동은 기본 공격만",
+       "text": "한길의 기술(능력1~4)에 맞은 상대는 35% 확률로 허둥대서 다음 행동에 기본 공격만 할 수 있어요. 대도에게는 안 통해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "영역전개",
+     "items": [
+      {
+       "name": "「모루 지옥」",
+       "meta": "주력 50 (크리에이티브 25) · 피해 290–365 · 열린 동안 적 정지",
+       "text": "하늘에서 모루가 쏟아져 적 모두를 깔아뭉개요. 영역이 열린 동안(5턴, 간이영역에 막히면 4턴, 영역 대결에서 이기면 4턴) 맞은 적은 아무것도 못 해요. 조바오·사춘기 대폭발 중인 예성도 멈춰요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "곡괭이질",
+       "meta": "평타 · 피해 85–105",
+       "text": "곡괭이로 캐듯이 때려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "용암 양동이",
+       "meta": "능력1 · 주력 25 (크리에이티브 15) · 피해 110–140",
+       "text": "상대 발밑에 용암을 쏟아요. 가장 싸게 쓸 수 있는 기술이에요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "피스톤 펀치",
+       "meta": "능력2 · 주력 35 (크리에이티브 20) · 피해 145–180",
+       "text": "블록에서 피스톤이 튀어나와 상대를 밀어 날려요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "다이아 검",
+       "meta": "능력3 · 주력 40 (크리에이티브 20) · 피해 265–320 · 3턴 쉼",
+       "text": "강력한 한 방. 쓰고 나면 다이아 검과 폭탄 블록 모두 3턴 동안 못 써요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "폭탄 블록",
+       "meta": "능력4 · 주력 60 (크리에이티브 30) · 피해 310–370 · 3턴 쉼",
+       "text": "상대 코앞에서 터뜨려요. 대신 33% 확률로 한길도 준 피해의 절반을 입어요. 다이아 검과 쉬는 턴을 같이 써요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "황금 사과",
+       "meta": "반전술식 · 주력 20 (크리에이티브 10) · 회복 200–250 · 한 판에 4번",
+       "text": "황금 사과를 베어 물어 체력을 회복해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "건축왕 한길 패시브 최강막기·회피 불가 · 적의 공격력 증가를 그대로한길의 공격은 무엇으로도 막거나 피할 수 없어요. 방패·회피·블록슛·대충 막기·덩어리 방패·거울·브레인 악셀이 모두 안 통해요(방어력은 그대로 적용돼요).그리고 적 가운데 공격력 증가가 가장 높은 쪽만큼 한길의 공격력도 올라요. 상대가 공격력 +30%라면 한길도 +30%를 더 얻어요. 방패막기 50/40/30/20/10% · 못 막아도 방어력 +35%날아오는 공격을 방패로 막아 피해를 0으로 만들어요. 막을 확률은 상대 기술의 칸에 따라 평타 50%, 능력1 40%, 능력2 30%, 능력3 20%, 능력4 10%예요. 못 막은 공격에도 방어력 +35%가 적용돼요.다른 특급(홍림·야동)의 공격에는 막을 확률도 방어력도 절반이에요.영역의 공격은 막지 못해요.기본 공격만 쓸 수 있는 동안에는 방패가 꺼져요. 크리에이티브 모드 ◇주력 절반 · 방어력 +15% · 체력 400 이하면 꺼짐재료가 무한이라 기술·영역·황금 사과에 드는 주력이 50% 줄고, 방어력이 15% 더 올라요(방패와 합쳐 +50%, 다른 특급에게는 절반). 체력이 400 이하로 떨어지면 서바이벌 모드가 되어 이 효과가 모두 사라져요. 허둥지둥기술에 맞으면 35% · 다음 행동은 기본 공격만한길의 기술(능력1~4)에 맞은 상대는 35% 확률로 허둥대서 다음 행동에 기본 공격만 할 수 있어요. 대도에게는 안 통해요. 영역전개 「모루 지옥」주력 50 (크리에이티브 25) · 피해 290–365 · 열린 동안 적 정지하늘에서 모루가 쏟아져 적 모두를 깔아뭉개요. 영역이 열린 동안(5턴, 간이영역에 막히면 4턴, 영역 대결에서 이기면 4턴) 맞은 적은 아무것도 못 해요. 조바오·사춘기 대폭발 중인 예성도 멈춰요. 능력 곡괭이질평타 · 피해 85–105곡괭이로 캐듯이 때려요. 크리티컬이 터질 수 있어요. 용암 양동이능력1 · 주력 25 (크리에이티브 15) · 피해 110–140상대 발밑에 용암을 쏟아요. 가장 싸게 쓸 수 있는 기술이에요. 피스톤 펀치능력2 · 주력 35 (크리에이티브 20) · 피해 145–180블록에서 피스톤이 튀어나와 상대를 밀어 날려요. 다이아 검능력3 · 주력 40 (크리에이티브 20) · 피해 265–320 · 3턴 쉼강력한 한 방. 쓰고 나면 다이아 검과 폭탄 블록 모두 3턴 동안 못 써요. 폭탄 블록능력4 · 주력 60 (크리에이티브 30) · 피해 310–370 · 3턴 쉼상대 코앞에서 터뜨려요. 대신 33% 확률로 한길도 준 피해의 절반을 입어요. 다이아 검과 쉬는 턴을 같이 써요. 황금 사과반전술식 · 주력 20 (크리에이티브 10) · 회복 200–250 · 한 판에 4번황금 사과를 베어 물어 체력을 회복해요."
+  },
+  "yuta": {
+   "eyebrow": "163",
+   "name": "홍림",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "우유 원샷",
+       "meta": "7턴부터 · 4턴 · 끝나고 5턴 뒤 다시",
+       "text": "게임이 6턴 지나면 홍림의 턴에 저절로 우유를 원샷하고 거인이 돼요. 거인인 4턴 동안:",
+       "sub": [
+        "공격력 +30%, 방어력 +30%",
+        "마시는 순간 주력 +100, 기본 공격할 때마다 주력 +5",
+        "163의 분노를 쓸 수 있어요.",
+        "거인이어도 정지에는 걸려요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "미세한 틈새",
+       "meta": "10턴 20% · 25턴 50% · 45턴 90%",
+       "text": "싸움이 길어질수록 상대의 빈틈이 보여요. 게임이 10턴부터 20%, 25턴부터 50%, 45턴부터 90% 확률로 홍림의 공격이 틈새를 찔러, 상대의 방어력·방패·회피를 모두 무시해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "큰 놈 사냥",
+       "meta": "거인이 아닐 때 · 추가타 50–70",
+       "text": "거인이 아닐 때 자기 턴에 공격하면, 그 뒤에 “앙잉..” 하며 같은 상대를 한 번 더 때려요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "영역전개",
+     "items": [
+      {
+       "name": "「소인국」",
+       "meta": "주력 50 · 밟기 3번 × 115–155 · 홍림 공격력 +15% · 방어력 +45%",
+       "text": "모두가 작아진 나라에서 적 모두를 3번씩 밟아요. 영역이 열린 동안 홍림 혼자 거대해져서 공격력 +15%(영역 보너스와 따로), 방어력 +45%예요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "정강이 차기",
+       "meta": "평타 · 피해 120–150",
+       "text": "키가 닿는 곳을 노려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "「내려다보지 마」",
+       "meta": "능력1 · 주력 20 · 피해 115–140 · 2턴 쉼",
+       "text": "고함을 질러 때리고, 90% 확률로 상대를 2턴 동안 눌러 놔요(그동안 기본 공격과 반전술식만 가능). 너무 크게 소리쳐서 홍림도 체력이 10 줄어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "점프 어퍼컷",
+       "meta": "능력2 · 주력 40 · 피해 225–275",
+       "text": "용수철처럼 뛰어올라 턱을 쳐요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "163의 분노",
+       "meta": "능력3 · 거인 전용 · 주력 50 · 피해 260–315 · 3턴 쉼",
+       "text": "거인이 된 채로 쌓인 분노를 실어 땅을 밟아요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "따라 하기",
+       "meta": "능력4 · 주력 35 · 피해 1.5배 · 최대 300",
+       "text": "상대가 방금 쓴 기술을 그대로 따라 해서 1.5배 피해로 돌려줘요(최대 300). 거인이 아니어도 언제든 쓸 수 있어요. 따라 할 기술이 있어야 해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "우유 한 잔",
+       "meta": "반전술식 · 주력 20 · 회복 200–250 · 한 판에 4번",
+       "text": "우유를 마셔 자신이나 아군 중 가장 다친 쪽을 회복해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "163 홍림 패시브 우유 원샷7턴부터 · 4턴 · 끝나고 5턴 뒤 다시게임이 6턴 지나면 홍림의 턴에 저절로 우유를 원샷하고 거인이 돼요. 거인인 4턴 동안:공격력 +30%, 방어력 +30%마시는 순간 주력 +100, 기본 공격할 때마다 주력 +5163의 분노를 쓸 수 있어요.거인이어도 정지에는 걸려요. 미세한 틈새10턴 20% · 25턴 50% · 45턴 90%싸움이 길어질수록 상대의 빈틈이 보여요. 게임이 10턴부터 20%, 25턴부터 50%, 45턴부터 90% 확률로 홍림의 공격이 틈새를 찔러, 상대의 방어력·방패·회피를 모두 무시해요. 큰 놈 사냥거인이 아닐 때 · 추가타 50–70거인이 아닐 때 자기 턴에 공격하면, 그 뒤에 “앙잉..” 하며 같은 상대를 한 번 더 때려요. 영역전개 「소인국」주력 50 · 밟기 3번 × 115–155 · 홍림 공격력 +15% · 방어력 +45%모두가 작아진 나라에서 적 모두를 3번씩 밟아요. 영역이 열린 동안 홍림 혼자 거대해져서 공격력 +15%(영역 보너스와 따로), 방어력 +45%예요. 능력 정강이 차기평타 · 피해 120–150키가 닿는 곳을 노려요. 크리티컬이 터질 수 있어요. 「내려다보지 마」능력1 · 주력 20 · 피해 115–140 · 2턴 쉼고함을 질러 때리고, 90% 확률로 상대를 2턴 동안 눌러 놔요(그동안 기본 공격과 반전술식만 가능). 너무 크게 소리쳐서 홍림도 체력이 10 줄어요. 점프 어퍼컷능력2 · 주력 40 · 피해 225–275용수철처럼 뛰어올라 턱을 쳐요. 163의 분노능력3 · 거인 전용 · 주력 50 · 피해 260–315 · 3턴 쉼거인이 된 채로 쌓인 분노를 실어 땅을 밟아요. 따라 하기능력4 · 주력 35 · 피해 1.5배 · 최대 300상대가 방금 쓴 기술을 그대로 따라 해서 1.5배 피해로 돌려줘요(최대 300). 거인이 아니어도 언제든 쓸 수 있어요. 따라 할 기술이 있어야 해요. 우유 한 잔반전술식 · 주력 20 · 회복 200–250 · 한 판에 4번우유를 마셔 자신이나 아군 중 가장 다친 쪽을 회복해요."
+  },
+  "nanami": {
+   "eyebrow": "여장괴물",
+   "name": "야동",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "여장",
+       "meta": "5턴마다 1단계 · 단계마다 공격력 +8% · 방어력 +7%",
+       "text": "여자가 되고 싶어서 여장을 하다가 점점 여장괴물로 변해요. 게임이 5턴 지날 때마다 한 단계씩 바뀌고(팀전에서는 야동 자신의 속도로: 2:2는 10턴, 3:3은 15턴마다), 단계마다 공격력 +8%, 방어력 +7%예요.",
+       "sub": [
+        "1단계 — 블러셔와 립스틱",
+        "2단계 — 긴 가발과 리본. 여장괴물 강림을 쓸 수 있어요.",
+        "3단계 — 드레스",
+        "4~5단계 — 몸이 점점 커지고 눈이 번뜩여요.",
+        "6단계 — 뿔이 돋은 완전한 여장괴물. 자기 턴마다 체력 +40."
+       ],
+       "ur": false
+      },
+      {
+       "name": "치명적인 매력",
+       "meta": "크리티컬 30%",
+       "text": "립스틱 바르기가 크리티컬로 아주 잘 터져요(30%, 보통은 20%).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "영역전개",
+     "items": [
+      {
+       "name": "「오줌받아라」",
+       "meta": "주력 50 · 피해 315–390 · 젖음 최대 5겹",
+       "text": "사방이 공중화장실로 바뀌고 적 모두에게 오줌이 쏟아져요. 영역이 열린 동안 야동은 공격할 때마다 상대를 한 겹씩 적셔요.",
+       "sub": [
+        "젖음 한 겹마다 공격력 −15%, 방어력 −15% (최대 5겹, −75%)",
+        "젖은 상대는 어떤 회복도 못 해요(반전술식·자연회복·흡수 모두).",
+        "영역이 닫히면 마르면서 모두 사라져요."
+       ],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "립스틱 바르기",
+       "meta": "평타 · 피해 85–110",
+       "text": "립스틱을 쓱 바르고 “음파” 한 번, 그 손으로 뺨을 쳐요. 크리티컬이 아주 잘 터져요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "하이힐 찍기",
+       "meta": "능력1 · 주력 15 · 피해 135–165 · 정지 35%",
+       "text": "하이힐 굽으로 발등을 찍어요. 35% 확률로 상대가 1턴 멈춰요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "뽀뽀 세례",
+       "meta": "능력2 · 주력 40 · 피해 180–220 · 흡수 50% · 3턴 쉼",
+       "text": "뽀뽀를 퍼부어요. 들어간 피해의 50%만큼 체력을 회복해요. 쓰고 나면 3턴 동안 못 써요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "드레스 회오리",
+       "meta": "능력3 · 주력 35 · 적 모두 165–210 · 정지 35% · 2턴 쉼",
+       "text": "드레스 자락을 펄럭이며 빙글빙글 돌아 적 모두를 휘감아요. 맞은 적은 35% 확률로 1턴 멈춰요. 여러 명을 한꺼번에 치면 피해가 나뉘는 만큼 멈출 확률도 줄어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "여장괴물 강림",
+       "meta": "능력4 · 여장 2단계부터 · 주력 50 · 피해 330–390 · 2턴 쉼",
+       "text": "여장괴물이 되어 덮쳐요. 방패에 막힐 수는 있지만, 상대의 방어력은 모두 무시해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "여장괴물 야동 패시브 여장5턴마다 1단계 · 단계마다 공격력 +8% · 방어력 +7%여자가 되고 싶어서 여장을 하다가 점점 여장괴물로 변해요. 게임이 5턴 지날 때마다 한 단계씩 바뀌고(팀전에서는 야동 자신의 속도로: 2:2는 10턴, 3:3은 15턴마다), 단계마다 공격력 +8%, 방어력 +7%예요.1단계 — 블러셔와 립스틱2단계 — 긴 가발과 리본. 여장괴물 강림을 쓸 수 있어요.3단계 — 드레스4~5단계 — 몸이 점점 커지고 눈이 번뜩여요.6단계 — 뿔이 돋은 완전한 여장괴물. 자기 턴마다 체력 +40. 치명적인 매력크리티컬 30%립스틱 바르기가 크리티컬로 아주 잘 터져요(30%, 보통은 20%). 영역전개 「오줌받아라」주력 50 · 피해 315–390 · 젖음 최대 5겹사방이 공중화장실로 바뀌고 적 모두에게 오줌이 쏟아져요. 영역이 열린 동안 야동은 공격할 때마다 상대를 한 겹씩 적셔요.젖음 한 겹마다 공격력 −15%, 방어력 −15% (최대 5겹, −75%)젖은 상대는 어떤 회복도 못 해요(반전술식·자연회복·흡수 모두).영역이 닫히면 마르면서 모두 사라져요. 능력 립스틱 바르기평타 · 피해 85–110립스틱을 쓱 바르고 “음파” 한 번, 그 손으로 뺨을 쳐요. 크리티컬이 아주 잘 터져요. 하이힐 찍기능력1 · 주력 15 · 피해 135–165 · 정지 35%하이힐 굽으로 발등을 찍어요. 35% 확률로 상대가 1턴 멈춰요. 뽀뽀 세례능력2 · 주력 40 · 피해 180–220 · 흡수 50% · 3턴 쉼뽀뽀를 퍼부어요. 들어간 피해의 50%만큼 체력을 회복해요. 쓰고 나면 3턴 동안 못 써요. 드레스 회오리능력3 · 주력 35 · 적 모두 165–210 · 정지 35% · 2턴 쉼드레스 자락을 펄럭이며 빙글빙글 돌아 적 모두를 휘감아요. 맞은 적은 35% 확률로 1턴 멈춰요. 여러 명을 한꺼번에 치면 피해가 나뉘는 만큼 멈출 확률도 줄어요. 여장괴물 강림능력4 · 여장 2단계부터 · 주력 50 · 피해 330–390 · 2턴 쉼여장괴물이 되어 덮쳐요. 방패에 막힐 수는 있지만, 상대의 방어력은 모두 무시해요."
+  },
+  "nobara": {
+   "eyebrow": "뾰족 광대",
+   "name": "제웅",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "뾰족한 광대",
+       "meta": "때린 쪽이 준 피해의 10%를 입음",
+       "text": "바늘처럼 뾰족한 광대뼈 때문에, 제웅 한 명을 노려 때린 상대는 준 피해의 10%를 자기도 입어요(광역기는 빼고). 이 반사로는 쓰러지지 않아요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "단단한 광대",
+       "meta": "방어력 +20% · 한 판에 1번 버팀",
+       "text": "단단한 광대가 쿠션이 돼서 방어력이 20% 올라요. 쓰러질 만큼 맞아도 한 번은 체력 100으로 버티고, 주력 +20.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "영역전개",
+     "items": [
+      {
+       "name": "「광대지옥」",
+       "meta": "주력 40 · 광대 3번 × 100–125 · 반사 25%",
+       "text": "바닥에서 거대한 광대뼈들이 솟아 적 모두를 3번 찔러요. 영역이 열린 동안 적은 공격할 때마다 준 피해의 25%를 자기가 입어요(광역기도요. 이 반사로는 쓰러지지 않아요).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "광대 박치기",
+       "meta": "평타 · 피해 70–95",
+       "text": "뾰족한 광대뼈로 들이받아요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "뾰족 광대 찌르기",
+       "meta": "능력1 · 주력 10 · 피해 115–130 · 방어력 무시",
+       "text": "바늘처럼 뾰족해진 광대로 찔러요. 상대 자신의 방어력을 무시해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "광대 드릴",
+       "meta": "능력2 · 주력 25 · 피해 140–160 · 상대 방어력 −15% 2턴",
+       "text": "드릴처럼 돌아가는 광대로 파고들어요. 맞은 상대는 자기 턴 2번이 지날 때까지 방어력 −15%예요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "광대 승천",
+       "meta": "능력3 · 주력 45 · 피해 165–200 · 정지 35%",
+       "text": "커다랗게 부푼 광대를 앞세워 날아올라 올려쳐요. 35% 확률로 1턴 멈추게 해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "광대 미사일",
+       "meta": "능력4 · 주력 60 · 피해 230–270 · 3턴 쉼",
+       "text": "뾰족한 광대들을 미사일처럼 쏟아부어요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "뾰족 광대 제웅 패시브 뾰족한 광대때린 쪽이 준 피해의 10%를 입음바늘처럼 뾰족한 광대뼈 때문에, 제웅 한 명을 노려 때린 상대는 준 피해의 10%를 자기도 입어요(광역기는 빼고). 이 반사로는 쓰러지지 않아요. 단단한 광대방어력 +20% · 한 판에 1번 버팀단단한 광대가 쿠션이 돼서 방어력이 20% 올라요. 쓰러질 만큼 맞아도 한 번은 체력 100으로 버티고, 주력 +20. 영역전개 「광대지옥」주력 40 · 광대 3번 × 100–125 · 반사 25%바닥에서 거대한 광대뼈들이 솟아 적 모두를 3번 찔러요. 영역이 열린 동안 적은 공격할 때마다 준 피해의 25%를 자기가 입어요(광역기도요. 이 반사로는 쓰러지지 않아요). 능력 광대 박치기평타 · 피해 70–95뾰족한 광대뼈로 들이받아요. 크리티컬이 터질 수 있어요. 뾰족 광대 찌르기능력1 · 주력 10 · 피해 115–130 · 방어력 무시바늘처럼 뾰족해진 광대로 찔러요. 상대 자신의 방어력을 무시해요. 광대 드릴능력2 · 주력 25 · 피해 140–160 · 상대 방어력 −15% 2턴드릴처럼 돌아가는 광대로 파고들어요. 맞은 상대는 자기 턴 2번이 지날 때까지 방어력 −15%예요. 광대 승천능력3 · 주력 45 · 피해 165–200 · 정지 35%커다랗게 부푼 광대를 앞세워 날아올라 올려쳐요. 35% 확률로 1턴 멈추게 해요. 광대 미사일능력4 · 주력 60 · 피해 230–270 · 3턴 쉼뾰족한 광대들을 미사일처럼 쏟아부어요."
+  },
+  "toji": {
+   "eyebrow": "대도둑",
+   "name": "대도",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "도둑 체질",
+       "meta": "주력 없음 · 회피 25%",
+       "text": "주력이 아예 없어요. 그래서 반전술식·영역·크리티컬은 못 쓰고, 기술은 주력 대신 쉬는 턴으로 써요.",
+       "sub": [
+        "모든 공격을 25% 확률로 완전히 피해요. 한길의 공격, 영역을 펼친 쪽의 공격, 형진의 수능 한 방은 못 피해요.",
+        "「기본 공격만」 효과에 걸리지 않아요.",
+        "영역의 피해와 효과는 그대로 받아요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "훔친 간식",
+       "meta": "준 피해의 25% 회복",
+       "text": "때릴 때마다 상대 주머니에서 간식을 털어 먹어요. 준 피해의 25%만큼 체력을 회복해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "돌진",
+       "meta": "평타 · 피해 80–105",
+       "text": "순식간에 달려들어 들이받아요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "돈 훔치기",
+       "meta": "능력1 · 피해 115–140 · 1턴 쉼",
+       "text": "스치듯 지나가며 주머니를 털어요. 방패와 방어력을 뚫어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "이어폰 훔치기",
+       "meta": "능력2 · 피해 135–170 · 3턴 쉼",
+       "text": "귀에서 이어폰을 빼 가요. 방어력을 뚫고, 상대는 다음 행동 1번 동안 기술을 못 써요. 방패까지 훔쳐서 바로 다음 공격도 방패를 뚫어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "학폭 보내기",
+       "meta": "능력3 · 피해 175–210 · 2턴 쉼",
+       "text": "일진들을 불러 대신 패 줘요. 방패와 방어력을 뚫어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "(p.note)",
+       "text": "세 가지 훔치기 기술은 쓸 때마다 5% 확률로 들통나서 그 판에 다시 못 써요. 채호가 재능으로 대충 막을 수도 없고, 홍찬의 거울에도 비치지 않아요."
+      }
+     ]
+    }
+   ],
+   "raw": "대도둑 대도 패시브 도둑 체질주력 없음 · 회피 25%주력이 아예 없어요. 그래서 반전술식·영역·크리티컬은 못 쓰고, 기술은 주력 대신 쉬는 턴으로 써요.모든 공격을 25% 확률로 완전히 피해요. 한길의 공격, 영역을 펼친 쪽의 공격, 형진의 수능 한 방은 못 피해요.「기본 공격만」 효과에 걸리지 않아요.영역의 피해와 효과는 그대로 받아요. 훔친 간식준 피해의 25% 회복때릴 때마다 상대 주머니에서 간식을 털어 먹어요. 준 피해의 25%만큼 체력을 회복해요. 능력 돌진평타 · 피해 80–105순식간에 달려들어 들이받아요. 돈 훔치기능력1 · 피해 115–140 · 1턴 쉼스치듯 지나가며 주머니를 털어요. 방패와 방어력을 뚫어요. 이어폰 훔치기능력2 · 피해 135–170 · 3턴 쉼귀에서 이어폰을 빼 가요. 방어력을 뚫고, 상대는 다음 행동 1번 동안 기술을 못 써요. 방패까지 훔쳐서 바로 다음 공격도 방패를 뚫어요. 학폭 보내기능력3 · 피해 175–210 · 2턴 쉼일진들을 불러 대신 패 줘요. 방패와 방어력을 뚫어요. 세 가지 훔치기 기술은 쓸 때마다 5% 확률로 들통나서 그 판에 다시 못 써요. 채호가 재능으로 대충 막을 수도 없고, 홍찬의 거울에도 비치지 않아요."
+  },
+  "megumi": {
+   "eyebrow": "세뇌",
+   "name": "익배",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "PC방",
+       "meta": "정지·기본 공격만·고함에 걸리면 · 2턴 · 방어력 +60%",
+       "text": "멈추거나, 술식 소진이나 고함에 걸리면 정신을 놓고 PC방으로 도망가요. 그 뒤 자기 턴 2번이 끝날 때까지 방어력 +60%예요(영역의 피해에는 안 통해요).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "영역전개",
+     "items": [
+      {
+       "name": "「밤샘 피시방」",
+       "meta": "주력 40 · 3번 × 80–120 · 적 주력 2배",
+       "text": "사방이 24시 PC방으로 바뀌어요. 적 모두에게 키보드·에너지 음료·컵라면이 3번 날아들고, 영역이 열린 동안 밤을 새운 적은 기술·반전술식·영역에 드는 주력이 2배가 돼요. 최홍림이 나와 있으면 두 번씩 공격해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "아으",
+       "meta": "평타 · 피해 65–90",
+       "text": "“아으.” 귀찮다는 듯 손바닥으로 때려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "안궁금해",
+       "meta": "능력1 · 주력 15 · 피해 90–120 · 2턴 쉼",
+       "text": "“안궁금해.” 한마디가 날아가 때려요. 맞은 상대는 다음 행동 1번 동안 기본 공격만 써요(대도에게는 안 통해요).",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "스카ㄱㄱ",
+       "meta": "능력2 · 주력 45 · 피해 110–150 · 정지 1턴 · 2턴 쉼",
+       "text": "스터디카페에 가자며 PC방으로 데려가요. 맞은 상대는 다음 턴을 통째로 날려요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "가스라이팅",
+       "meta": "능력3 · 주력 35 · 체력 500 이하 · 한 판에 1번 · 7턴",
+       "text": "“네가 대신 싸워 준다며.” 홍씨 가문의 최홍림(체력 500)을 불러 7턴 동안 대신 싸우게 해요.",
+       "sub": [
+        "최홍림은 홍림의 절반만 한 꼬마예요. “앙잉!” 하고 때리는 공격 하나만 쓰는데 아파요(120–160).",
+        "그동안 익배는 뒤로 빠져 행동하지 않고 주력도 차지 않아요.",
+        "익배를 노린 공격은 영역과 광역기까지 모두 최홍림이 받아요.",
+        "최홍림이 쓰러지거나 시간이 다 되면 익배가 다시 나와요."
+       ],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "세뇌 익배 패시브 PC방정지·기본 공격만·고함에 걸리면 · 2턴 · 방어력 +60%멈추거나, 술식 소진이나 고함에 걸리면 정신을 놓고 PC방으로 도망가요. 그 뒤 자기 턴 2번이 끝날 때까지 방어력 +60%예요(영역의 피해에는 안 통해요). 영역전개 「밤샘 피시방」주력 40 · 3번 × 80–120 · 적 주력 2배사방이 24시 PC방으로 바뀌어요. 적 모두에게 키보드·에너지 음료·컵라면이 3번 날아들고, 영역이 열린 동안 밤을 새운 적은 기술·반전술식·영역에 드는 주력이 2배가 돼요. 최홍림이 나와 있으면 두 번씩 공격해요. 능력 아으평타 · 피해 65–90“아으.” 귀찮다는 듯 손바닥으로 때려요. 크리티컬이 터질 수 있어요. 안궁금해능력1 · 주력 15 · 피해 90–120 · 2턴 쉼“안궁금해.” 한마디가 날아가 때려요. 맞은 상대는 다음 행동 1번 동안 기본 공격만 써요(대도에게는 안 통해요). 스카ㄱㄱ능력2 · 주력 45 · 피해 110–150 · 정지 1턴 · 2턴 쉼스터디카페에 가자며 PC방으로 데려가요. 맞은 상대는 다음 턴을 통째로 날려요. 가스라이팅능력3 · 주력 35 · 체력 500 이하 · 한 판에 1번 · 7턴“네가 대신 싸워 준다며.” 홍씨 가문의 최홍림(체력 500)을 불러 7턴 동안 대신 싸우게 해요.최홍림은 홍림의 절반만 한 꼬마예요. “앙잉!” 하고 때리는 공격 하나만 쓰는데 아파요(120–160).그동안 익배는 뒤로 빠져 행동하지 않고 주력도 차지 않아요.익배를 노린 공격은 영역과 광역기까지 모두 최홍림이 받아요.최홍림이 쓰러지거나 시간이 다 되면 익배가 다시 나와요."
+  },
+  "panda": {
+   "eyebrow": "비만",
+   "name": "조바오",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "탱커",
+       "meta": "팀전 · 체력 50% 넘게 남았을 때 대신 맞음 · 행동 불가에 안 걸림",
+       "text": "팀전에서 조바오의 체력이 50% 넘게 남아 있는 동안, 적이 한 명을 노리는 공격은 모두 조바오가 대신 맞아요(광역기와 영역은 그대로 모두에게 맞아요). 그리고 정지·기본 공격만·고함 같은 효과에 걸리지 않아요. 영역의 효과(모루 지옥의 정지 등)만은 받아요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "먹방",
+       "meta": "때리면 상대 남은 체력의 8% 회복 · 최대 75",
+       "text": "때린 것까지 먹어 치워요. 공격이 맞을 때마다 맞은 상대의 남은 체력 8%만큼 체력을 회복해요(한 번에 최대 75). 상대 체력이 많이 남아 있을수록 많이 차요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "드럼통 던지기",
+       "meta": "평타 · 피해 65–95",
+       "text": "어디선가 꺼낸 드럼통을 던져요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "드럼통 가두기",
+       "meta": "능력1 · 주력 15 · 피해 95–125 · 1턴 쉼",
+       "text": "드럼통을 씌워 가둬요. 갇힌 상대는 35% 확률로 1턴 멈춰요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "폭식 모드",
+       "meta": "능력2 · 주력 25 · 5턴 · 공격력 +40% · 끝나고 2턴 쉼",
+       "text": "보이는 걸 다 먹어 치우고 바로 드럼통을 던져요. 이번 턴을 포함해 5턴 동안 공격력 +40%, 드럼통 폭탄을 쓸 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "드럼통 폭탄",
+       "meta": "능력3 · 폭식 모드 전용 · 주력 40 · 피해 160–200 · 2턴 쉼",
+       "text": "불붙인 드럼통을 던져 터뜨려요. 폭발이라 상대의 방어력을 모두 무시해요(방패에 아예 막힐 수는 있어요).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "비만 조바오 패시브 탱커팀전 · 체력 50% 넘게 남았을 때 대신 맞음 · 행동 불가에 안 걸림팀전에서 조바오의 체력이 50% 넘게 남아 있는 동안, 적이 한 명을 노리는 공격은 모두 조바오가 대신 맞아요(광역기와 영역은 그대로 모두에게 맞아요). 그리고 정지·기본 공격만·고함 같은 효과에 걸리지 않아요. 영역의 효과(모루 지옥의 정지 등)만은 받아요. 먹방때리면 상대 남은 체력의 8% 회복 · 최대 75때린 것까지 먹어 치워요. 공격이 맞을 때마다 맞은 상대의 남은 체력 8%만큼 체력을 회복해요(한 번에 최대 75). 상대 체력이 많이 남아 있을수록 많이 차요. 능력 드럼통 던지기평타 · 피해 65–95어디선가 꺼낸 드럼통을 던져요. 크리티컬이 터질 수 있어요. 드럼통 가두기능력1 · 주력 15 · 피해 95–125 · 1턴 쉼드럼통을 씌워 가둬요. 갇힌 상대는 35% 확률로 1턴 멈춰요. 폭식 모드능력2 · 주력 25 · 5턴 · 공격력 +40% · 끝나고 2턴 쉼보이는 걸 다 먹어 치우고 바로 드럼통을 던져요. 이번 턴을 포함해 5턴 동안 공격력 +40%, 드럼통 폭탄을 쓸 수 있어요. 드럼통 폭탄능력3 · 폭식 모드 전용 · 주력 40 · 피해 160–200 · 2턴 쉼불붙인 드럼통을 던져 터뜨려요. 폭발이라 상대의 방어력을 모두 무시해요(방패에 아예 막힐 수는 있어요)."
+  },
+  "kashimo": {
+   "eyebrow": "사춘기",
+   "name": "예성",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "사춘기 대폭발",
+       "meta": "체력 30% 이하에서 저절로 · 한 판에 1번 · 8턴 · 끝나면 쓰러짐",
+       "text": "체력이 30% 이하로 떨어지면 온몸의 여드름이 한꺼번에 터지며 호르몬이 폭주해요. 체력 +100, 걸려 있던 정지·기본 공격만·고함이 풀리고, 8턴 동안: 8턴이 끝나면 몸이 버티지 못하고 쓰러져요.",
+       "sub": [
+        "한 턴에 2번 행동해요.",
+        "기술에 드는 주력이 50% 줄어요.",
+        "정지·기본 공격만·고함에 걸리지 않아요(영역의 효과는 받아요).",
+        "피지 폭풍과 고름 레이저를 쓸 수 있어요.",
+        "특급이 되는 건 아니라서, 1급의 데미지 제한은 그대로예요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "여드름",
+       "meta": "한 몸에 최대 3개",
+       "text": "기름 손 펀치·고름 레이저·피지 폭풍에 맞으면 여드름이 1개씩 생겨요. 여드름 짜기로 한꺼번에 터뜨려요. 예성이 쓰러지면 모두 사라져요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "예성이 리즈시절",
+       "meta": "자기 턴마다 10% · 그 턴 공격력 +100%",
+       "text": "자기 턴마다 10% 확률로 리즈시절로 돌아가요. 그 턴의 공격은 공격력 +100%예요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "기름 손 펀치",
+       "meta": "평타 · 피해 60–85 · 여드름 1",
+       "text": "번들거리는 손으로 때려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "여드름 짜기",
+       "meta": "능력1 · 주력 35 · 피해 60–90 + 여드름당 35",
+       "text": "상대 몸의 여드름을 모두 짜서 터뜨려요. 3개 이상을 한 번에 짜면 50% 확률로 상대가 아파서 1턴 멈춰요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "피지 폭풍",
+       "meta": "능력2 · 대폭발 전용 · 주력 25 · 적 모두 105–150 · 1턴 쉼",
+       "text": "피지를 폭풍처럼 뿜어 적 모두를 치고, 각자에게 여드름 1개를 남겨요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "고름 레이저",
+       "meta": "능력3 · 대폭발 전용 · 주력 35 · 피해 165–210 · 2턴 쉼",
+       "text": "짜낸 고름이 레이저처럼 꿰뚫어요. 맞으면 여드름 1개.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "사춘기 예성 패시브 사춘기 대폭발체력 30% 이하에서 저절로 · 한 판에 1번 · 8턴 · 끝나면 쓰러짐체력이 30% 이하로 떨어지면 온몸의 여드름이 한꺼번에 터지며 호르몬이 폭주해요. 체력 +100, 걸려 있던 정지·기본 공격만·고함이 풀리고, 8턴 동안:한 턴에 2번 행동해요.기술에 드는 주력이 50% 줄어요.정지·기본 공격만·고함에 걸리지 않아요(영역의 효과는 받아요).피지 폭풍과 고름 레이저를 쓸 수 있어요.특급이 되는 건 아니라서, 1급의 데미지 제한은 그대로예요.8턴이 끝나면 몸이 버티지 못하고 쓰러져요. 여드름한 몸에 최대 3개기름 손 펀치·고름 레이저·피지 폭풍에 맞으면 여드름이 1개씩 생겨요. 여드름 짜기로 한꺼번에 터뜨려요. 예성이 쓰러지면 모두 사라져요. 예성이 리즈시절자기 턴마다 10% · 그 턴 공격력 +100%자기 턴마다 10% 확률로 리즈시절로 돌아가요. 그 턴의 공격은 공격력 +100%예요. 능력 기름 손 펀치평타 · 피해 60–85 · 여드름 1번들거리는 손으로 때려요. 크리티컬이 터질 수 있어요. 여드름 짜기능력1 · 주력 35 · 피해 60–90 + 여드름당 35상대 몸의 여드름을 모두 짜서 터뜨려요. 3개 이상을 한 번에 짜면 50% 확률로 상대가 아파서 1턴 멈춰요. 피지 폭풍능력2 · 대폭발 전용 · 주력 25 · 적 모두 105–150 · 1턴 쉼피지를 폭풍처럼 뿜어 적 모두를 치고, 각자에게 여드름 1개를 남겨요. 고름 레이저능력3 · 대폭발 전용 · 주력 35 · 피해 165–210 · 2턴 쉼짜낸 고름이 레이저처럼 꿰뚫어요. 맞으면 여드름 1개."
+  },
+  "koyun": {
+   "eyebrow": "좌파",
+   "name": "코윤",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "브레인 악셀",
+       "meta": "적이 3번 행동하면 충전 · 기술 1번 취소 + 왼손 카운터 75–95",
+       "text": "코윤은 상대의 수를 미리 읽어요. 적이 3번 행동할 때마다 브레인 악셀이 충전돼요. 충전된 채로 코윤을 노린 기술이 오면:",
+       "sub": [
+        "그 기술은 아예 나가지 않아요(주력은 그대로 써요).",
+        "곧바로 왼손 카운터로 받아쳐요(75–95).",
+        "기본 공격, 한길의 공격, 영역을 펼친 쪽의 공격, 소환수의 공격은 읽지 못해요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "독",
+       "meta": "한 몸에 최대 6겹 · 겹당 10",
+       "text": "독 묻히기·재산몰수에 맞으면 독이 쌓여요. 독이 있는 상대는 자기 턴이 올 때마다(멈춘 턴에도) 겹당 10의 피해를 입고, 독이 한 겹씩 빠져요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "왼손 잽",
+       "meta": "평타 · 피해 60–80",
+       "text": "왼손으로 빠르게 잽을 날려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "독 묻히기",
+       "meta": "능력1 · 주력 15 · 피해 80–105 · 독 +2",
+       "text": "독을 묻힌 왼손으로 할퀴어요. 맞은 상대에게 독이 2겹 쌓여요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "재산몰수",
+       "meta": "능력2 · 주력 25 · 피해 90–120 · 상대 주력 −30 · 독 +1",
+       "text": "“이건 이제 국가 거야.” 상대의 주력을 30까지 빼앗아 자기 것으로 만들고(최대치까지), 독도 1겹 남겨요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "좌파 레프트",
+       "meta": "능력3 · 주력 35 · 피해 135–170 · 독 1겹마다 +10% · 2턴 쉼",
+       "text": "왼쪽으로 크게 휘두르는 레프트 훅. 상대 몸의 독 1겹마다 피해가 10% 커져요(4급 제한 250까지).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "좌파 코윤 패시브 브레인 악셀적이 3번 행동하면 충전 · 기술 1번 취소 + 왼손 카운터 75–95코윤은 상대의 수를 미리 읽어요. 적이 3번 행동할 때마다 브레인 악셀이 충전돼요. 충전된 채로 코윤을 노린 기술이 오면:그 기술은 아예 나가지 않아요(주력은 그대로 써요).곧바로 왼손 카운터로 받아쳐요(75–95).기본 공격, 한길의 공격, 영역을 펼친 쪽의 공격, 소환수의 공격은 읽지 못해요. 독한 몸에 최대 6겹 · 겹당 10독 묻히기·재산몰수에 맞으면 독이 쌓여요. 독이 있는 상대는 자기 턴이 올 때마다(멈춘 턴에도) 겹당 10의 피해를 입고, 독이 한 겹씩 빠져요. 능력 왼손 잽평타 · 피해 60–80왼손으로 빠르게 잽을 날려요. 크리티컬이 터질 수 있어요. 독 묻히기능력1 · 주력 15 · 피해 80–105 · 독 +2독을 묻힌 왼손으로 할퀴어요. 맞은 상대에게 독이 2겹 쌓여요. 재산몰수능력2 · 주력 25 · 피해 90–120 · 상대 주력 −30 · 독 +1“이건 이제 국가 거야.” 상대의 주력을 30까지 빼앗아 자기 것으로 만들고(최대치까지), 독도 1겹 남겨요. 좌파 레프트능력3 · 주력 35 · 피해 135–170 · 독 1겹마다 +10% · 2턴 쉼왼쪽으로 크게 휘두르는 레프트 훅. 상대 몸의 독 1겹마다 피해가 10% 커져요(4급 제한 250까지)."
+  },
+  "jaegyu": {
+   "eyebrow": "축구",
+   "name": "재규",
+   "sections": [
+    {
+     "h": "둘이서 한 명",
+     "items": [
+      {
+       "name": "규언 + 재원 두 사람",
+       "meta": "체력 각 650 · 공격하고 맞으면 교체 · 둘 다 쓰러져야 패배",
+       "text": "재규는 축구하는 두 사람, 규언(안경)과 재원이에요. 앞에 나온 사람이 공격하고, 그 자리에 남아 상대 공격을 한 번 맞은 뒤 다른 사람과 교체돼요. 그 사이 아무도 안 때리면 재규의 다음 차례에 교체돼요.",
+       "sub": [
+        "체력은 각자 650이에요. 앞사람이 쓰러지면 다른 사람이 바로 나와요.",
+        "뒤에서 쉬는 사람은 재규가 행동할 때마다 주력 +15, 체력 +50을 회복해요.",
+        "같은 기술 이름이라도 누가 쓰느냐에 따라 완전히 달라요."
+       ],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "규언 (안경 · 주력 50 / 70)",
+     "items": [
+      {
+       "name": "(소개)",
+       "text": "열정은 넘치는데 실력은 아직이에요. 공이 자꾸 엉뚱한 데로 가요. 대신 AURA를 느끼고, AURA가 쌓이면 누구보다 무서워져요."
+      },
+      {
+       "name": "AURA",
+       "meta": "패시브 · 규언 턴마다 65% +0~100 · 35% −0~100",
+       "text": "규언의 턴마다 AURA가 오르거나(65%) 떨어져요(35%). AURA 10마다 공격력·방어력 ±1%예요(가장 낮을 때 −50%).",
+       "sub": [
+        "재원의 완벽한 패스를 받으면 AURA +30.",
+        "AURA가 500을 넘으면 「AURA +무한」 — 그 판 내내 공격력 +500%, 방어력 +75%."
+       ],
+       "ur": false
+      },
+      {
+       "name": "리프팅 (0~5개)",
+       "meta": "평타 · 피해 40–65",
+       "text": "공을 몇 번 못 띄우고 떨어뜨려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "삑사리 패스",
+       "meta": "능력1 · 주력 10 · 피해 60–90",
+       "text": "엉뚱한 데로 차 버린 공이 튕겨서 상대에게 맞아요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "「어어?」 드리블",
+       "meta": "능력2 · 주력 15 · 피해 80–115 · 30% 기본 공격만",
+       "text": "공에 발이 걸려 상대에게 넘어져요. 너무 어이없어서 30% 확률로 상대는 다음 행동에 기본 공격만 해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "소녀 슛",
+       "meta": "능력3 · 주력 25 · 피해 100–145",
+       "text": "힘없이 데굴데굴 굴러가는 슛이에요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "재원 (주력 60 / 80)",
+     "items": [
+      {
+       "name": "(소개)",
+       "text": "그냥 잘해요. 표정 하나 안 바꾸고 공을 다뤄요. 처음부터 강한 쪽이고, 가끔 신이 나면 더 강해져요."
+      },
+      {
+       "name": "신남",
+       "meta": "패시브 · 재원 턴마다 10% · 2턴 · 공격력 +20% · 방어력 +20%",
+       "text": "재원의 턴마다 10% 확률로 신이 나서, 재원의 턴 2번 동안 공격력 +20%, 방어력 +20%가 돼요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "리프팅 (10~100개)",
+       "meta": "평타 · 피해 45–90",
+       "text": "공을 계속 띄우다 그대로 차 넣어요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "완벽한 패스",
+       "meta": "능력1 · 주력 15 · 피해 90–120 · 규언 AURA +30",
+       "text": "상대를 맞히고 튕긴 공이 규언에게 가서, 규언의 AURA가 +30 올라요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "슈슈슉 드리블",
+       "meta": "능력2 · 주력 20 · 피해 115–150 · 상대 방어력 무시",
+       "text": "왼쪽, 오른쪽, 왼쪽으로 제치고 들어가요. 상대 자신의 방어력을 무시해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "콜파머 슛",
+       "meta": "능력3 · 주력 35 · 피해 150–190 · 30% 1턴 정지 · 2턴 쉼",
+       "text": "침착하게 감아 차요. 30% 확률로 상대가 1턴 멈춰요. 쓰고 나면 2턴 동안 못 써요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "축구 재규 둘이서 한 명 규언 + 재원 두 사람체력 각 650 · 공격하고 맞으면 교체 · 둘 다 쓰러져야 패배재규는 축구하는 두 사람, 규언(안경)과 재원이에요. 앞에 나온 사람이 공격하고, 그 자리에 남아 상대 공격을 한 번 맞은 뒤 다른 사람과 교체돼요. 그 사이 아무도 안 때리면 재규의 다음 차례에 교체돼요.체력은 각자 650이에요. 앞사람이 쓰러지면 다른 사람이 바로 나와요.뒤에서 쉬는 사람은 재규가 행동할 때마다 주력 +15, 체력 +50을 회복해요.같은 기술 이름이라도 누가 쓰느냐에 따라 완전히 달라요. 규언안경 · 주력 50 / 70 열정은 넘치는데 실력은 아직이에요. 공이 자꾸 엉뚱한 데로 가요. 대신 AURA를 느끼고, AURA가 쌓이면 누구보다 무서워져요. AURA패시브 · 규언 턴마다 65% +0~100 · 35% −0~100규언의 턴마다 AURA가 오르거나(65%) 떨어져요(35%). AURA 10마다 공격력·방어력 ±1%예요(가장 낮을 때 −50%).재원의 완벽한 패스를 받으면 AURA +30.AURA가 500을 넘으면 「AURA +무한」 — 그 판 내내 공격력 +500%, 방어력 +75%. 리프팅 (0~5개)평타 · 피해 40–65공을 몇 번 못 띄우고 떨어뜨려요. 크리티컬이 터질 수 있어요. 삑사리 패스능력1 · 주력 10 · 피해 60–90엉뚱한 데로 차 버린 공이 튕겨서 상대에게 맞아요. 「어어?」 드리블능력2 · 주력 15 · 피해 80–115 · 30% 기본 공격만공에 발이 걸려 상대에게 넘어져요. 너무 어이없어서 30% 확률로 상대는 다음 행동에 기본 공격만 해요. 소녀 슛능력3 · 주력 25 · 피해 100–145힘없이 데굴데굴 굴러가는 슛이에요. 재원주력 60 / 80 그냥 잘해요. 표정 하나 안 바꾸고 공을 다뤄요. 처음부터 강한 쪽이고, 가끔 신이 나면 더 강해져요. 신남패시브 · 재원 턴마다 10% · 2턴 · 공격력 +20% · 방어력 +20%재원의 턴마다 10% 확률로 신이 나서, 재원의 턴 2번 동안 공격력 +20%, 방어력 +20%가 돼요. 리프팅 (10~100개)평타 · 피해 45–90공을 계속 띄우다 그대로 차 넣어요. 크리티컬이 터질 수 있어요. 완벽한 패스능력1 · 주력 15 · 피해 90–120 · 규언 AURA +30상대를 맞히고 튕긴 공이 규언에게 가서, 규언의 AURA가 +30 올라요. 슈슈슉 드리블능력2 · 주력 20 · 피해 115–150 · 상대 방어력 무시왼쪽, 오른쪽, 왼쪽으로 제치고 들어가요. 상대 자신의 방어력을 무시해요. 콜파머 슛능력3 · 주력 35 · 피해 150–190 · 30% 1턴 정지 · 2턴 쉼침착하게 감아 차요. 30% 확률로 상대가 1턴 멈춰요. 쓰고 나면 2턴 동안 못 써요."
+  },
+  "geto": {
+   "eyebrow": "상위호환",
+   "name": "동연",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "뱃속 덩어리",
+       "meta": "처음 5개 · 최대 8개 · 방패 20%",
+       "text": "아무거나 꿀꺽 삼켜서 뱃속에 덩어리로 모아 둬요. 자기 턴 2번마다 1개를 삼키고, 삼킬 때마다 체력이 40 차요. 한 명을 노린 공격이 오면 덩어리 하나가 20% 확률로 튀어나와 막아서 피해가 60% 줄어요(주환의 공격은 힘힘힘 때문에 90% 줄어요. 막은 덩어리는 사라지고, 필중이나 모든 방어를 무시하는 공격은 못 막아요).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "뱃살 펀치",
+       "meta": "평타 · 피해 40–70",
+       "text": "묵직한 뱃살을 실은 주먹. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "토해 내기",
+       "meta": "능력1 · 주력 35 · 피해 80–105 · 덩어리 1개",
+       "text": "덩어리 하나를 토해 내서 덮치게 해요. 뱉은 덩어리는 3턴 동안 곁에 남아, 동연이 행동할 때마다 따로 달려들어요(25–40, 최대 2개). 달려드는 덩어리는 형진의 공부로 줄일 수 없고, 호창의 블록슛에도 안 걸리고, 홍찬의 거울에도 비치지 않아요. 시간이 지나면 다시 주워 먹어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "폭풍 구토",
+       "meta": "능력2 · 주력 40 · 적 모두 45–80 · 덩어리 2개 · 2턴 쉼",
+       "text": "덩어리 둘을 한꺼번에 토해 적 모두를 덮쳐요. 그 둘은 뱉은 덩어리가 되어 바로 달려들기 시작해요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "「역류」",
+       "meta": "능력3 · 주력 25 · 피해 130–170 + 덩어리당 45 · 3턴 쉼",
+       "text": "뱃속 덩어리와 뱉어 놓은 덩어리를 전부 뭉쳐 뿜어요(2개 이상 필요). 쓰고 나면 뱃속이 비어 방패도 물어뜯기도 끊기니, 끝낼 수 있을 때 쓰는 마무리 기술이에요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "상위호환 동연 패시브 뱃속 덩어리처음 5개 · 최대 8개 · 방패 20%아무거나 꿀꺽 삼켜서 뱃속에 덩어리로 모아 둬요. 자기 턴 2번마다 1개를 삼키고, 삼킬 때마다 체력이 40 차요. 한 명을 노린 공격이 오면 덩어리 하나가 20% 확률로 튀어나와 막아서 피해가 60% 줄어요(주환의 공격은 힘힘힘 때문에 90% 줄어요. 막은 덩어리는 사라지고, 필중이나 모든 방어를 무시하는 공격은 못 막아요). 능력 뱃살 펀치평타 · 피해 40–70묵직한 뱃살을 실은 주먹. 크리티컬이 터질 수 있어요. 토해 내기능력1 · 주력 35 · 피해 80–105 · 덩어리 1개덩어리 하나를 토해 내서 덮치게 해요. 뱉은 덩어리는 3턴 동안 곁에 남아, 동연이 행동할 때마다 따로 달려들어요(25–40, 최대 2개). 달려드는 덩어리는 형진의 공부로 줄일 수 없고, 호창의 블록슛에도 안 걸리고, 홍찬의 거울에도 비치지 않아요. 시간이 지나면 다시 주워 먹어요. 폭풍 구토능력2 · 주력 40 · 적 모두 45–80 · 덩어리 2개 · 2턴 쉼덩어리 둘을 한꺼번에 토해 적 모두를 덮쳐요. 그 둘은 뱉은 덩어리가 되어 바로 달려들기 시작해요. 「역류」능력3 · 주력 25 · 피해 130–170 + 덩어리당 45 · 3턴 쉼뱃속 덩어리와 뱉어 놓은 덩어리를 전부 뭉쳐 뿜어요(2개 이상 필요). 쓰고 나면 뱃속이 비어 방패도 물어뜯기도 끊기니, 끝낼 수 있을 때 쓰는 마무리 기술이에요."
+  },
+  "jogo": {
+   "eyebrow": "근육",
+   "name": "주환",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "힘힘힘",
+       "meta": "공격력 +55% · 상대 방어력 1.5배",
+       "text": "누구보다 힘이 세서 공격력 +55%예요. 대신 힘만 믿고 들이받아서, 상대의 방패와 방어력이 주환에게는 1.5배로 통해요(최대 90%). 동연의 덩어리 방패는 2배예요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "근육통",
+       "meta": "3턴 · 상대 턴마다 −25",
+       "text": "드롭킥·바닥 내려찍기·바벨 낙하에 맞으면 근육통이 3턴 남아요. 근육통이 있는 상대는 자기 턴이 올 때마다 체력이 25씩 줄어요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "근육 펀치",
+       "meta": "평타 · 피해 45–65",
+       "text": "펌핑된 팔로 때려요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "드롭킥",
+       "meta": "능력1 · 주력 5 · 피해 80–105 · 근육통",
+       "text": "날아올라 두 발로 걷어차요. 주력이 거의 안 들어요. 근육통이 이미 있으면 2턴 더 늘려요(최대 5턴).",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "바닥 내려찍기",
+       "meta": "능력2 · 주력 35 · 피해 105–140 · 근육통",
+       "text": "바닥을 내려찍어 상대의 발밑을 터뜨려요. 25% 확률로 상대가 공중에 떠서 1턴 멈춰요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "바벨 낙하",
+       "meta": "능력3 · 주력 30 · 피해 145–180 · 근육통 · 2턴 쉼",
+       "text": "하늘에서 거대한 바벨을 떨어뜨려요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "프로틴 원샷",
+       "meta": "반전술식 · 주력 20 · 회복 200–250 · 한 판에 2번",
+       "text": "프로틴을 원샷해 체력을 회복해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "근육 주환 패시브 힘힘힘공격력 +55% · 상대 방어력 1.5배누구보다 힘이 세서 공격력 +55%예요. 대신 힘만 믿고 들이받아서, 상대의 방패와 방어력이 주환에게는 1.5배로 통해요(최대 90%). 동연의 덩어리 방패는 2배예요. 근육통3턴 · 상대 턴마다 −25드롭킥·바닥 내려찍기·바벨 낙하에 맞으면 근육통이 3턴 남아요. 근육통이 있는 상대는 자기 턴이 올 때마다 체력이 25씩 줄어요. 능력 근육 펀치평타 · 피해 45–65펌핑된 팔로 때려요. 크리티컬이 터질 수 있어요. 드롭킥능력1 · 주력 5 · 피해 80–105 · 근육통날아올라 두 발로 걷어차요. 주력이 거의 안 들어요. 근육통이 이미 있으면 2턴 더 늘려요(최대 5턴). 바닥 내려찍기능력2 · 주력 35 · 피해 105–140 · 근육통바닥을 내려찍어 상대의 발밑을 터뜨려요. 25% 확률로 상대가 공중에 떠서 1턴 멈춰요. 바벨 낙하능력3 · 주력 30 · 피해 145–180 · 근육통 · 2턴 쉼하늘에서 거대한 바벨을 떨어뜨려요. 프로틴 원샷반전술식 · 주력 20 · 회복 200–250 · 한 판에 2번프로틴을 원샷해 체력을 회복해요."
+  },
+  "hyungjin": {
+   "eyebrow": "공부",
+   "name": "형진",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "공부",
+       "meta": "기술마다 +7–11단계 · 최대 100 · 단계마다 공격력 +3% · 방어력 +0.6%",
+       "text": "기술을 쓸 때마다 공부 단계가 7–11 올라요(기본 공격은 빼고, 최대 100단계). 단계마다 공격력 +3%, 방어력 +0.6%(100단계에서 공격력 +300%, 방어력 +60%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "샤프 찌르기",
+       "meta": "평타 · 피해 55–80",
+       "text": "공부하던 샤프로 콕콕 찔러요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "쪽지 시험",
+       "meta": "능력1 · 주력 25 · 피해 80–110",
+       "text": "갑자기 쪽지 시험을 내요. 50% 확률로 머리가 하얘진 상대는 다음 행동 1번 동안 기본 공격만 써요. 가장 싸게 공부하는 방법이에요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "문제집 내려치기",
+       "meta": "능력2 · 주력 35 · 피해 105–140",
+       "text": "두꺼운 기출 문제집으로 내려쳐요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "수능 한 방",
+       "meta": "능력3 · 주력 50 · 피해 140–175 · 4턴 쉼",
+       "text": "공부한 모든 걸 한 번에 쏟아내요. 수능은 피할 수 없어서, 대도도 도둑 체질로 피하지 못해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "공부 형진 패시브 공부기술마다 +7–11단계 · 최대 100 · 단계마다 공격력 +3% · 방어력 +0.6%기술을 쓸 때마다 공부 단계가 7–11 올라요(기본 공격은 빼고, 최대 100단계). 단계마다 공격력 +3%, 방어력 +0.6%(100단계에서 공격력 +300%, 방어력 +60%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요. 능력 샤프 찌르기평타 · 피해 55–80공부하던 샤프로 콕콕 찔러요. 크리티컬이 터질 수 있어요. 쪽지 시험능력1 · 주력 25 · 피해 80–110갑자기 쪽지 시험을 내요. 50% 확률로 머리가 하얘진 상대는 다음 행동 1번 동안 기본 공격만 써요. 가장 싸게 공부하는 방법이에요. 문제집 내려치기능력2 · 주력 35 · 피해 105–140두꺼운 기출 문제집으로 내려쳐요. 수능 한 방능력3 · 주력 50 · 피해 140–175 · 4턴 쉼공부한 모든 걸 한 번에 쏟아내요. 수능은 피할 수 없어서, 대도도 도둑 체질로 피하지 못해요."
+  },
+  "hochang": {
+   "eyebrow": "농구",
+   "name": "호창",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "블록슛",
+       "meta": "70% · 피해 −60%",
+       "text": "한 명을 노린 공격을 70% 확률로 쳐내서 피해를 60% 줄여요. 필중이나 모든 방어를 무시하는 공격, 동연의 뱉은 덩어리가 달려드는 것, 홍찬의 플래시 셀카·인생샷(빛과 사진이라서)은 50% 확률로만 쳐낼 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "속공",
+       "meta": "드리블 돌파가 맞으면 주력 +45",
+       "text": "드리블 돌파가 맞으면 속공 흐름을 타서 주력이 45 차요. 드리블로 주력을 모아 덩크를 꽂는 흐름이에요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "드리블 돌파",
+       "meta": "평타 · 피해 60–80",
+       "text": "낮게 드리블하며 파고들어 밀쳐요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "크로스오버",
+       "meta": "능력1 · 주력 35 · 피해 90–110",
+       "text": "좌우로 흔들어 발목을 꺾어요. 55% 확률로 상대가 넘어져 1턴 멈춰요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "3점슛",
+       "meta": "능력2 · 주력 30 · 피해 115–135",
+       "text": "멀리서 높게 던져요. 80% 확률로 클린슛이 들어가 피해가 1.6배가 돼요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "덩크",
+       "meta": "능력3 · 주력 25 · 피해 165–180 · 1턴 쉼",
+       "text": "하늘 높이 뛰어올라 상대를 골대 삼아 꽂아요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "농구 호창 패시브 블록슛70% · 피해 −60%한 명을 노린 공격을 70% 확률로 쳐내서 피해를 60% 줄여요. 필중이나 모든 방어를 무시하는 공격, 동연의 뱉은 덩어리가 달려드는 것, 홍찬의 플래시 셀카·인생샷(빛과 사진이라서)은 50% 확률로만 쳐낼 수 있어요. 속공드리블 돌파가 맞으면 주력 +45드리블 돌파가 맞으면 속공 흐름을 타서 주력이 45 차요. 드리블로 주력을 모아 덩크를 꽂는 흐름이에요. 능력 드리블 돌파평타 · 피해 60–80낮게 드리블하며 파고들어 밀쳐요. 크리티컬이 터질 수 있어요. 크로스오버능력1 · 주력 35 · 피해 90–110좌우로 흔들어 발목을 꺾어요. 55% 확률로 상대가 넘어져 1턴 멈춰요. 3점슛능력2 · 주력 30 · 피해 115–135멀리서 높게 던져요. 80% 확률로 클린슛이 들어가 피해가 1.6배가 돼요. 덩크능력3 · 주력 25 · 피해 165–180 · 1턴 쉼하늘 높이 뛰어올라 상대를 골대 삼아 꽂아요."
+  },
+  "hongchan": {
+   "eyebrow": "셀카",
+   "name": "홍찬",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "보정 필터",
+       "meta": "한 판에 1번 · 체력 600 미만",
+       "text": "처음으로 체력이 600 아래로 떨어지면 셀카에 보정 필터를 씌워 체력을 500 회복해요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "셀카봉 휘두르기",
+       "meta": "평타 · 피해 55–80",
+       "text": "셀카봉을 쭉 늘려 휘둘러요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "플래시 셀카",
+       "meta": "능력1 · 주력 25 · 피해 85–105",
+       "text": "눈앞에서 플래시를 터뜨려요. 45% 확률로 눈이 먼 상대가 1턴 멈춰요. 빛이라서 호창의 블록슛에 잘 걸리지 않아요(절반 확률).",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "거울 셀카",
+       "meta": "능력2 · 주력 10 · 최대 3턴 · 2턴 쉼",
+       "text": "거울을 세우면서 셀카봉을 한 번 휘둘러요(피해 100%). 다음에 날아온 한 명 대상 공격은 거울에 비쳐: 팀전에서는 동료에게 날아온 한 명 대상 공격도 거울이 대신 받아 줘요. 그때는 효과가 모두 절반이에요(피해 40% 감소, 기술은 50%·기본 공격은 15% 되돌아감). 필중이나 모든 방어를 무시하는 공격, 대도의 학폭 보내기·돈 훔치기·이어폰 훔치기, 동연의 덩어리가 달려드는 것은 비치지 않아요(거울도 그대로 남아요).",
+       "sub": [
+        "그 공격의 피해가 80% 줄어요.",
+        "기술이면 그 피해의 100%가 되돌아가고 주력도 15 차요.",
+        "기본 공격이면 30%만 되돌아가요."
+       ],
+       "ur": false
+      },
+      {
+       "name": "인생샷",
+       "meta": "능력3 · 주력 35 · 피해 140–180 · 1턴 쉼",
+       "text": "최고의 각도에서 셔터를 눌러요. 사진이라서 호창의 블록슛에 잘 걸리지 않아요(절반 확률).",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "셀카 홍찬 패시브 보정 필터한 판에 1번 · 체력 600 미만처음으로 체력이 600 아래로 떨어지면 셀카에 보정 필터를 씌워 체력을 500 회복해요. 능력 셀카봉 휘두르기평타 · 피해 55–80셀카봉을 쭉 늘려 휘둘러요. 크리티컬이 터질 수 있어요. 플래시 셀카능력1 · 주력 25 · 피해 85–105눈앞에서 플래시를 터뜨려요. 45% 확률로 눈이 먼 상대가 1턴 멈춰요. 빛이라서 호창의 블록슛에 잘 걸리지 않아요(절반 확률). 거울 셀카능력2 · 주력 10 · 최대 3턴 · 2턴 쉼거울을 세우면서 셀카봉을 한 번 휘둘러요(피해 100%). 다음에 날아온 한 명 대상 공격은 거울에 비쳐:그 공격의 피해가 80% 줄어요.기술이면 그 피해의 100%가 되돌아가고 주력도 15 차요.기본 공격이면 30%만 되돌아가요.팀전에서는 동료에게 날아온 한 명 대상 공격도 거울이 대신 받아 줘요. 그때는 효과가 모두 절반이에요(피해 40% 감소, 기술은 50%·기본 공격은 15% 되돌아감). 필중이나 모든 방어를 무시하는 공격, 대도의 학폭 보내기·돈 훔치기·이어폰 훔치기, 동연의 덩어리가 달려드는 것은 비치지 않아요(거울도 그대로 남아요). 인생샷능력3 · 주력 35 · 피해 140–180 · 1턴 쉼최고의 각도에서 셔터를 눌러요. 사진이라서 호창의 블록슛에 잘 걸리지 않아요(절반 확률)."
+  },
+  "chaeho": {
+   "eyebrow": "재능",
+   "name": "채호",
+   "sections": [
+    {
+     "h": "패시브",
+     "items": [
+      {
+       "name": "재능충",
+       "meta": "공격 50% ×2 · 방어 45% −50%",
+       "text": "노력 없이 뭐든 잘해요. 공격이 50% 확률로 재능 발휘해 피해가 2배가 되고(크리티컬과는 겹치지 않아요), 한 명을 노린 공격을 45% 확률로 대충 막아 피해가 50% 줄어요. 대도의 학폭 보내기·돈 훔치기·이어폰 훔치기는 대충 막을 수 없어요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    },
+    {
+     "h": "능력",
+     "items": [
+      {
+       "name": "대충 툭",
+       "meta": "평타 · 피해 55–80",
+       "text": "하품하며 대충 쳤는데 아파요. 크리티컬이 터질 수 있어요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "한 번 보고 따라 하기",
+       "meta": "능력1 · 주력 15 · 피해 80–105",
+       "text": "방금 본 동작을 그대로 따라 해요. 상대가 바로 전에 기술을 썼다면 피해가 1.6배예요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "공부 안 해도 1등",
+       "meta": "능력2 · 주력 25 · 피해 105–140",
+       "text": "1등 성적표를 들이밀어요. 40% 확률로 멘탈이 나간 상대는 다음 행동 1번 동안 기본 공격만 써요.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "재능 폭발",
+       "meta": "능력3 · 주력 35 · 피해 140–180 · 3턴 쉼",
+       "text": "노력 없이 터지는 최고의 한 방.",
+       "sub": [],
+       "ur": false
+      },
+      {
+       "name": "이게 왜 되지?",
+       "meta": "반전술식 · 주력 20 · 회복 200–250 · 한 판에 1번",
+       "text": "대충 문질렀을 뿐인데 상처가 나아요.",
+       "sub": [],
+       "ur": false
+      }
+     ]
+    }
+   ],
+   "raw": "재능 채호 패시브 재능충공격 50% ×2 · 방어 45% −50%노력 없이 뭐든 잘해요. 공격이 50% 확률로 재능 발휘해 피해가 2배가 되고(크리티컬과는 겹치지 않아요), 한 명을 노린 공격을 45% 확률로 대충 막아 피해가 50% 줄어요. 대도의 학폭 보내기·돈 훔치기·이어폰 훔치기는 대충 막을 수 없어요. 능력 대충 툭평타 · 피해 55–80하품하며 대충 쳤는데 아파요. 크리티컬이 터질 수 있어요. 한 번 보고 따라 하기능력1 · 주력 15 · 피해 80–105방금 본 동작을 그대로 따라 해요. 상대가 바로 전에 기술을 썼다면 피해가 1.6배예요. 공부 안 해도 1등능력2 · 주력 25 · 피해 105–1401등 성적표를 들이밀어요. 40% 확률로 멘탈이 나간 상대는 다음 행동 1번 동안 기본 공격만 써요. 재능 폭발능력3 · 주력 35 · 피해 140–180 · 3턴 쉼노력 없이 터지는 최고의 한 방. 이게 왜 되지?반전술식 · 주력 20 · 회복 200–250 · 한 판에 1번대충 문질렀을 뿐인데 상처가 나아요."
+  }
+ },
+ "common": [
+  {
+   "name": "대진",
+   "meta": "팀당 1~3명",
+   "text": "두 팀이 번갈아 한 명씩 행동하고, 팀 안에서는 돌아가며 나와요. 한 팀이 모두 쓰러지면 끝나요. 너무 길어지면 남은 체력 비율로 판정해요.",
+   "sub": [
+    "3명 팀에 특급이 한 명뿐이면, 그 특급은 팀 차례 두 번에 한 번씩 나와요.",
+    "광역기와 영역은 여러 명을 맞히면 한 명당 피해가 줄어요(2명 65%, 3명 55%).",
+    "직접 조작할 때 노릴 적은 자동으로 정해지고, 발밑 고리가 빛나요."
+   ],
+   "ur": false
+  },
+  {
+   "name": "등급",
+   "meta": "특급 · 1급 · 2급 · 3급 · 4급",
+   "text": "한길·홍림·야동이 특급, 예성·대도가 1급, 조바오·제웅이 2급, 익배·형진·호창·재규가 3급이에요(코윤·채호·주환·홍찬·동연은 4급). 특급이 아니면 공격마다 최대 피해가 정해져 있어요. 공격력 증가와 크리티컬은 이 제한에 들어가지 않아요.",
+   "sub": [
+    "1급: 평타 110 · 능력 140/170/210/280",
+    "2급: 평타 100 · 능력 130/160/200/270",
+    "3급: 평타 90 · 능력 120/150/190/260",
+    "4급: 평타 80 · 능력 110/140/180/250"
+   ],
+   "ur": false
+  },
+  {
+   "name": "체력 · 주력 · 회복",
+   "meta": "행동마다 주력 +15 / +12",
+   "text": "체력은 특급 1500, 1급 1250, 나머지 1000이에요(재규는 두 사람이 650씩). 주력은 기술을 쓰는 데 들고, 자기 행동이 끝날 때마다 특급은 15, 1급 이하는 12씩 차요. 기본 공격은 주력 없이 쓸 수 있어요.",
+   "sub": [
+    "반전술식(주력 20) — 한길 4번, 홍림 4번, 주환 2번, 채호 1번. 체력을 크게 회복해요.",
+    "자연회복(누구나) — 한 턴 쉬면 다음 턴에 체력 150–200 회복. 그 뒤 3턴 동안 다시 못 쉬어요.",
+    "젖어 있으면 어떤 회복도 못 해요."
+   ],
+   "ur": false
+  },
+  {
+   "name": "공격력 · 방어력",
+   "meta": "±N% · 방어력은 최대 90%",
+   "text": "공격력 +N%면 주는 피해가 N% 늘고, 방어력 +N%면 받는 피해가 N% 줄어요. −면 반대예요. 지금 붙어 있는 걸 모두 합친 값이 캐릭터 이름 아래에 나와요.",
+   "sub": [],
+   "ur": false
+  },
+  {
+   "name": "크리티컬",
+   "meta": "평타 20% · 피해 2.5배",
+   "text": "평타가 20% 확률로 2.5배 피해로 터져요. 방어력을 무시하고, 주력 +15, 맞은 상대는 20% 확률로 1턴 멈춰요.",
+   "sub": [],
+   "ur": false
+  },
+  {
+   "name": "기본 공격만",
+   "meta": "다음 행동 1번",
+   "text": "몇몇 기술(한길의 허둥지둥, 규언의 「어어?」 드리블 등)에 걸리면 다음 행동에 기본 공격만 할 수 있어요.",
+   "sub": [],
+   "ur": false
+  },
+  {
+   "name": "영역전개",
+   "meta": "주력 특급 50 · 그 외 40 · 10턴부터 · 5턴 동안",
+   "text": "한길·홍림·야동·제웅·익배의 필살기예요. 게임이 10턴이 되면 펼칠 수 있어요.",
+   "sub": [
+    "펼치는 순간 적 모두에게 영역의 공격이 들어가요(피해 +25%). 영역의 공격과 효과는 막거나 피할 수 없어요.",
+    "5턴 동안 열려 있고, 그동안 펼친 쪽은 공격력 +15%에 영역마다 고유한 효과가 걸려요.",
+    "다시 펼치기: 특급은 바로, 나머지는 영역이 끝난 뒤 자기 턴 5번이 지나야 해요.",
+    "모루 지옥(한길) — 적 모두 정지",
+    "소인국(홍림) — 홍림 공격력 +15%, 방어력 +45%",
+    "오줌받아라(야동) — 맞을 때마다 젖음(겹당 공격력·방어력 −15%, 회복 불가)",
+    "광대지옥(제웅) — 적이 준 피해의 25%를 자기가 입음",
+    "밤샘 피시방(익배) — 적의 주력 소모 2배"
+   ],
+   "ur": false
+  },
+  {
+   "name": "영역 대결",
+   "meta": "영역 줄다리기 · 최대 5턴",
+   "text": "상대가 영역을 펼칠 때 나도 펼칠 수 있으면 맞받아칠 수 있어요. 직접 조작이면 영역전개 · 간이영역 · 무시 중에 골라요. 두 영역의 첫 공격은 모두 들어가지만, 그다음부터 두 영역은 서로를 지워 효과가 멈춰요.",
+   "sub": [
+    "두 주인은 행동할 때마다 줄다리기를 당겨요: 특급 30 · 1급 25 · 2급 20 · 3급 15 · 4급 10, 여기에 0–15가 더해져요.",
+    "끝까지(100) 밀어내면 바로 이기고, 5턴(먼저 펼친 쪽의 턴으로 세요)이 다 되면 앞선 쪽이 이겨요.",
+    "이긴 영역은 4턴 동안 효과가 걸리고, 진 영역은 깨져요(영역 붕괴: 다음 행동은 기본 공격만)."
+   ],
+   "ur": false
+  },
+  {
+   "name": "영역 강화",
+   "meta": "영역 대결 중 · 주력 20",
+   "text": "그 턴의 행동 대신 영역에 주력을 쏟아부어, 줄다리기를 25 더 세게 당겨요.",
+   "sub": [],
+   "ur": false
+  },
+  {
+   "name": "간이영역",
+   "meta": "누구나 · 주력 30",
+   "text": "적이 영역을 펼치는 순간 막아서, 영역의 첫 공격 피해를 75% 줄이고 그 영역이 4턴만 열리게 해요. 영역의 효과는 그대로 받아요. 직접 조작이면 상대가 영역을 펼칠 때 쓸지 골라요.",
+   "sub": [],
+   "ur": false
+  },
+  {
+   "name": "난이도",
+   "meta": "쉬움 · 보통 · 어려움",
+   "text": "쉬움은 상대의 공격력과 체력이 95%이고 가끔 엉뚱한 버튼을 눌러요. 어려움은 106%이고 가장 좋은 수만 골라요.",
+   "sub": [],
+   "ur": false
+  }
+ ]
+}
