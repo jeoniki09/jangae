@@ -6,7 +6,7 @@ const LOCKED = id => !ADMIN && UNRELEASED.includes(id);
 const PLAY = () => IDS.filter(id => !LOCKED(id));             // who can be picked right now
 // presentation per fighter: colors (main / highlight / deep), a hanja epithet and a win quote
 const FX = {
-  gojo:   { name: '한길', col: '#4d7bff', hi: '#aac1ff', ink: '#2343c4', jp: '건축왕', quoteKr: '“블록 하나면 충분해.”', face: '50% 50%' },
+  gojo:   { name: '한길', col: '#4d7bff', hi: '#aac1ff', ink: '#2343c4', jp: '마크왕', quoteKr: '“블록 하나면 충분해.”', face: '50% 50%' },
   sukuna: { name: '하율', col: '#8fa31e', hi: '#d4e27a', ink: '#4d5a0a', jp: '악취', quoteKr: '“씻는 건 약한 놈들이나 하는 거야.”', face: '50% 30%' },
   yuta:   { name: '홍림', col: '#a66cff', hi: '#d8c4ff', ink: '#5b2bb8', jp: '163', quoteKr: '“키는 실력이랑 상관없어.”', face: '50% 8%' },
   nanami: { name: '야동', col: '#f5c518', hi: '#ffe27a', ink: '#8a6a00', jp: '화장', quoteKr: '“오늘 화장 잘 먹었네.”', face: '50% 6%' },
@@ -346,7 +346,6 @@ function boostNote(e) {
   return parts.length ? ' (' + parts.join(' / ') + ')' : '';
 }
 // (V66) the owner's +15% while it is open, and how long it stays open
-// (an owner felled by the other domain's first blow in a clash: its blow still landed, but it never stays open)
 const domNote = (e, ctx) => (e.turns ? fmt('{A}, 영역이 열린 ' + e.turns + '턴 동안 피해 +' + Math.round((TUNE.domBuffDmg - 1) * 100) + '%.', ctx) : fmt('하지만 {A}도 쓰러져 영역은 열리지 않았다.', ctx));
 function describe(e) {
   const ctx = { A: e.a, D: e.d, B: e.b, W: typeof e.w === 'number' ? 'T' + e.w : e.w };
@@ -464,14 +463,10 @@ function describe(e) {
       return { who: e.a, title: '익배 복귀', line: line('wake', 0, ctx), amt: '복귀', amtKind: 'heal' };
     case 'domain':
       return { who: e.a, title: DOM[e.a].kr, line: DOM[e.a].open };
-    case 'clash': // (V66) both domains open at once; both first blows land; (V87) then 영역 줄다리기 — neither works until one wins (clashWin)
-      return { who: e.a, title: '영역 대결', line: fmt('두 영역이 정면으로 부딪친다! {A의} 영역과 받아친 {B의} 영역이 함께 열렸다. 서로의 첫 공격은 들어가지만, 그다음부터 두 영역은 서로를 지워 효과가 멈춘다. 영역 줄다리기 시작! (최대 ' + (e.turns || TUNE.clashTurns) + '턴 · 끝까지 밀어내거나, 시간이 다 됐을 때 앞선 쪽이 이긴다)', ctx) };
-    case 'clashPush': // (V87) a push on the bar: only 영역 강화 gets a caption
-      return e.up ? { who: e.a, title: '영역 강화', line: fmt('{A}, 영역에 주력을 쏟아부어 줄다리기를 세게 당긴다! (+' + e.p + ')', ctx) } : { who: null, title: '', line: '' };
-    case 'clashWin': {
-      const how = { goal: '{A의} 영역이 {D의} 영역을 끝까지 밀어내 깨부쉈다!', time: '시간이 다 됐다. 줄다리기에서 앞선 {A의} 영역이 {D의} 영역을 깨부쉈다!', ko: '{D}, 쓰러졌다. 영역 대결은 {A의} 승리!' }[e.why] || '{A의} 영역이 {D의} 영역을 깨부쉈다!';
-      return { who: e.w, title: '영역 대결 승리', line: fmt(how + (e.turns ? ' 이긴 영역의 효과가 ' + e.turns + '턴 동안 걸린다.' : ''), { A: e.w, D: e.l }), amt: '승리', amtKind: 'crit' };
-    }
+    case 'clash': // (V66) both domains rise at once; (V89) 즉시 판정 — the odds settle it on the spot (clashWin)
+      return { who: e.a, title: '영역 대결', line: fmt('두 영역이 정면으로 부딪친다! {A의} 영역과 받아친 {B의} 영역, 승부는 한순간에 갈린다. (이길 확률 {A} ' + e.p + '% : {B} ' + (100 - e.p) + '%)', ctx) };
+    case 'clashWin':
+      return { who: e.w, title: '영역 대결 승리', line: fmt('{A의} 영역이 {D의} 영역을 깨부쉈다! {D}, 주력만 쓰고 영역은 열리지 않았다. 이긴 영역만 펼쳐진다.', { A: e.w, D: e.l }), amt: '승리', amtKind: 'crit' };
     case 'void': {
       const tot = e.hits.reduce((s, h) => s + (h.dmg || 0), 0), who = e.hits.filter(h => !h.sub).map(h => names[h.d]).join(', ');
       const simple = e.hits.filter(h => h.simple).map(h => names[h.d]);
@@ -492,7 +487,7 @@ function describe(e) {
       return { who: e.a, title, line: (who ? lead + jo(who, '을') + ' 덮친다.' : '영역이 펼쳐진다.') + extra + ' ' + domNote(e, ctx) + (e.hits.some(h => h.simple) ? ' ' + jo(e.hits.filter(h => h.simple).map(h => names[h.d]).join(', '), '은') + ' 간이영역으로 영역 피해를 ' + Math.round((1 - TUNE.simpleDmg) * 100) + '% 줄였다.' : '') + (e.ignored ? ' ' + jo(listNames(e.ignored), '은') + ' 주력이 없어 영역이 찾지 못했다.' : '') + splitNote(e) + shNote(e.sh), amt: '−' + tot };
     }
     case 'domEnd':
-      return { who: e.a, title: e.why === 'clash' ? '영역 붕괴' : '영역 해제', line: fmt(e.why === 'clash' ? '영역 대결에서 진 {A의} 영역이 깨져 닫혔다. 영역 붕괴로 다음 행동은 기본 공격만 쓸 수 있다. ' : '{A의} 영역이 닫혔다. ', ctx) + DOM[e.a].end + (e.simple ? ' ' + jo(listNames(e.simple), '의') + ' 간이영역도 바로 풀렸다.' : '') };
+      return { who: e.a, title: '영역 해제', line: fmt('{A의} 영역이 닫혔다. ', ctx) + DOM[e.a].end + (e.simple ? ' ' + jo(listNames(e.simple), '의') + ' 간이영역도 바로 풀렸다.' : '') };
     case 'dress': { // (V66) 야동, a stage further every few turns
       const lv = e.lvl, k = Math.round(TUNE.dressAtk * lv * 100), d = Math.round(TUNE.dressDef * lv * 100);
       const DRESS_LINE = ['', '{A}, 볼에 몰래 블러셔를 칠했다.', '{A}, 긴 가발을 쓰고 리본을 달았다. 거울 속 자기가 마음에 든다.', '{A}, 드레스를 입었다! 이제 누가 봐도 여장이다.', '{A의} 몸이 조금씩 부풀기 시작한다. 드레스가 터질 것 같다.', '{A의} 눈이 번뜩인다. 더 이상 사람 같지 않다.', '머리에 뿔이 돋았다. {A}, 완전한 여장괴물이 됐다!'];

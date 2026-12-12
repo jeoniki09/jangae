@@ -1105,36 +1105,10 @@ body.lite #wipe{visibility:hidden}
 .lk-list .grade.sp{background:rgba(236,201,111,.16);color:var(--gold)}
 .lk-list p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--moon-2)}
 body:not(.admin) .ur{display:none}
+/* (V89) 업데이트: an unreleased fighter's name, hidden outside 관리자 모드 */
+body:not(.admin) .un-n,body.admin .un-m{display:none}
 
-/* (V77) 영역 대결: the two halves meet on screen, and a bar under the plates while it lasts */
-/* (V78) the clash under the HUD: each owner's half in its colour, pushing against the other, the seal on the seam */
-.clashbar{grid-column:1/-1;justify-self:center;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:0;width:min(560px,100%);margin-top:3px;border-radius:7px;overflow:hidden;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--ca,#888) 62%,#0e0d1d),color-mix(in srgb,var(--ca,#888) 30%,#0e0d1d) 44%,#0e0d1d 50%,color-mix(in srgb,var(--cb,#888) 30%,#0e0d1d) 56%,color-mix(in srgb,var(--cb,#888) 62%,#0e0d1d));
-  border:1px solid rgba(255,211,107,.55);box-shadow:0 0 14px rgba(255,211,107,.22)}
-.cb-s{display:grid;gap:1px;min-width:0;padding:4px 9px}
-.cb-s.a{text-align:left}.cb-s.b{text-align:right}
-.cb-s b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-.cb-s small{font-size:10px;font-weight:800;color:rgba(255,255,255,.82)}
-.cb-k{position:relative;display:grid;justify-items:center;align-content:center;gap:0;padding:2px 10px;background:rgba(6,5,14,.75)}
-.cb-k::before,.cb-k::after{content:"";position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;box-shadow:0 0 8px #fff,0 0 14px #ffd36b;transform:skewX(-14deg);animation:cbSeam 1.1s ease-in-out infinite}
-.cb-k::before{left:0}.cb-k::after{right:0;animation-delay:.55s}
-.cb-k b{font-family:var(--f-disp);font-size:15px;line-height:1.1;color:var(--gold)}
-.cb-k small{font-size:9px;color:var(--moon-2);white-space:nowrap}
-@keyframes cbSeam{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.cb-k::before,.cb-k::after{animation:none}}
-body.lite .cb-k::before,body.lite .cb-k::after{animation:none}
-@media (max-width:520px){.cb-s small{display:none}.cb-s b{font-size:10.5px}}
-/* (V87) 영역 줄다리기: the left owner's colour reaches --p, the right owner's the rest; the white seam is where they push */
-.cb-g{grid-column:1/-1;position:relative;height:7px;background:color-mix(in srgb,var(--cb,#888) 85%,#0e0d1d);border-top:1px solid rgba(0,0,0,.45)}
-.cb-fa{position:absolute;left:0;top:0;bottom:0;width:var(--p,50%);background:color-mix(in srgb,var(--ca,#888) 85%,#0e0d1d);transition:width .35s var(--ease)}
-.cb-m{position:absolute;top:-4px;bottom:-1px;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px #fff,0 0 12px #ffd36b;transition:left .35s var(--ease)}
-.clashbar.push .cb-m{animation:cbPush .45s ease-out}
-.clashbar.up .cb-m{animation:cbUp .7s ease-out}
-@keyframes cbPush{0%{box-shadow:0 0 6px #fff,0 0 12px #ffd36b}40%{box-shadow:0 0 10px #fff,0 0 22px #ffd36b}100%{box-shadow:0 0 6px #fff,0 0 12px #ffd36b}}
-@keyframes cbUp{0%{transform:scaleY(1)}35%{transform:scaleY(1.9);box-shadow:0 0 12px #fff,0 0 30px #ffd36b}100%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.cb-fa,.cb-m{transition:none}.clashbar.push .cb-m,.clashbar.up .cb-m{animation:none}}
-body.lite .cb-fa,body.lite .cb-m{transition:none}
-body.lite .clashbar.push .cb-m,body.lite .clashbar.up .cb-m{animation:none}
+/* (V77) 영역 대결: the two halves meet on screen (V89: settled on the spot, no bar) */
 /* (V78) 영역 대결 splash: the two owners' halves slam together from either side, a white seam where they meet, the seal on top */
 #clashSplash{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;--bh:clamp(190px,34vh,320px)}
 #clashSplash .cs-band{position:absolute;left:0;right:0;top:calc(46% - var(--bh) / 2);height:var(--bh)}

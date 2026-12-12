@@ -426,7 +426,6 @@ function hudSet(s, n) {
     }
   }
   if (n !== undefined) $('turn').textContent = Math.max(1, n) + '턴';
-  clashBarSet(s);
   // the picture's edge goes red while one of my own fighters is nearly done (only when I am playing a side)
   const mine = typeof battle !== 'undefined' && battle && battle.side !== null && !battle.done ? battle.L[battle.side] : null;
   $('game').classList.toggle('danger', !!mine && mine.some(id => s[id] && s[id].hp > 0 && s[id].hp / s[id].maxHp < 0.25));
@@ -483,21 +482,6 @@ function closeChipPop() { chipPop.hidden = true; chipPopFor = null; }
 document.addEventListener('pointerdown', ev => { if (chipPopFor && !chipPop.contains(ev.target) && !(ev.target.closest && ev.target.closest('.chip.more'))) closeChipPop(); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && chipPopFor) closeChipPop(); });
 addEventListener('resize', () => { if (chipPopFor) closeChipPop(); for (const k of Object.keys(plates)) { plates[k].refit = true; if (plates[k].list) fillChips(plates[k]); } });
-// (V77) 영역 대결 stays on screen while it lasts: both domains, and how many turns each has left
-function clashBarSet(s) {
-  const bar = $('clashBar'); if (!bar) return;
-  const a = Object.keys(s).find(k => s[k] && s[k].clashWith && s[k].dom > 0 && s[k].hp > 0), A = a && s[a], B = A && s[A.clashWith];
-  const on = !!(B && B.dom > 0 && B.hp > 0 && DOMAIN[a] && DOMAIN[A.clashWith]);
-  bar.hidden = !on; if (!on) return;
-  const L = teamOfFighter(a) === 0 ? [a, A] : [A.clashWith, B], R = L[0] === a ? [A.clashWith, B] : [a, A];
-  const g = L[1].clashG || 0, left = L[1].dom; // (V87) 영역 줄다리기: the bar from the left owner's side (−goal … +goal), turns left
-  const key = [L[0], R[0], g, left].join(':'); if (bar.dataset.k === key) return; bar.dataset.k = key;
-  const side = (box, id, v) => { box.style.setProperty('--fc', CSSC[id]); box.textContent = ''; box.append(el('b', '', shortOf(id) + ' ' + DOMAIN_NAME[DOMAIN[id]][1]), el('small', '', v > 0 ? '앞서는 중' : v < 0 ? '밀리는 중' : '팽팽')); };
-  side(bar.querySelector('.cb-s.a'), L[0], g); side(bar.querySelector('.cb-s.b'), R[0], -g);
-  bar.style.setProperty('--ca', CSSC[L[0]]); bar.style.setProperty('--cb', CSSC[R[0]]); // (V78) each half in its owner's colour
-  bar.style.setProperty('--p', (50 + 50 * g / TUNE.clashGoal) + '%'); // where the two domains meet
-  bar.querySelector('.cb-k small').textContent = left + '턴 남음';
-}
 function hudTurn(id) { for (const k of Object.keys(plates)) plates[k].pl.classList.toggle('on', k === id); }
 const hud = e => hudSet(e.s, e.n);
 

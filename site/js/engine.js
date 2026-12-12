@@ -158,17 +158,15 @@ const TUNE = {
   rctMax: 3, rctHeal: [200, 250],               // V48: every 반전술식 heals 200–250
   restHeal: [150, 200], restCd: 3,              // 자연회복 (V48: its own range): a turn of rest, then restHeal the next turn; restCd own turns after the rest before the next one
   // (V66) 영역전개: only 한길·홍림·야동·제웅·익배. From game turn domFrom, for domCost; open domTurns of its owner's turns (simpleTurns when
-  // an enemy answered with 간이영역); the owner deals domBuffDmg while it is open; the next one domCdAfter of the owner's turns after it closes.
+  // an enemy answered with 간이영역); the owner deals domBuffDmg while it is open; the next one domCdAfter of the owner's turns after it closes (V89: everyone, 특급 too).
   // Its effect lasts as long as it is open: 모루 지옥 stops every enemy, 소인국 cuts their attacks by swordAtk, 밤샘 피시방 leaves them basic
   // strikes only, 오줌받아라 puts a random 오줌 on the target before each of 야동's blows, 광대지옥 sends hellBack of every blow back at its thrower.
-  // 영역 대결 (V87: 영역 줄다리기): an enemy domain user free to answer (the player picks: 영역전개, 간이영역 or 무시; the AI answers clashAnswer
-  // of the time when it pushes no weaker than one grade below) — both first blows land, then neither domain works (필중 상쇄) while both owners
-  // push a bar: on each turn it acts an owner pushes clashPush[grade] + up to clashRand (영역 강화: clashUp more, for clashUpCost 주력, instead of
-  // its action). clashGoal wins at once; after clashTurns of the caster's turns the side ahead wins. The winner's domain then works for
-  // clashWinTurns; the loser's breaks (영역 붕괴: its next action is a basic strike).
-  domCost: 50, domCostLow: 40, domFrom: 10, domCdAfter: 5, domCdSp: 0, domTurns: 5, simpleTurns: 4, domDmgK: 1.25, // (V78) from game turn 10; 특급 no cooldown (domCdSp 0), the rest domCdAfter of their own turns after the domain closes; domain blows ×domDmgK
+  // 영역 대결 (V89: 즉시 판정): an enemy domain user free to answer (the player picks: 영역전개, 간이영역 or 무시; the AI answers clashAnswer
+  // of the time when its odds are clashMinP or better) is settled on the spot. The odds: the two domStr's share, plus clashCe a point of
+  // 주력 more left (both paid), within clashP. Only the winner's domain opens (its first blow and effect, as if alone); the loser paid for nothing.
+  domCost: 50, domCostLow: 40, domFrom: 10, domCdAfter: 8, domTurns: 5, simpleTurns: 4, domDmgK: 1.2, // (V78) from game turn 10; (V89) everyone domCdAfter of their own turns after the domain closes; domain blows ×domDmgK (V89: 1.25 → 1.2)
   domBuffTurns: 5, domBuffDmg: 1.15,
-  clashAnswer: 0.85, clashTurns: 5, clashWin: 0, clashGoal: 100, clashPush: [30, 25, 20, 15, 10], clashRand: 15, clashUp: 25, clashUpCost: 20, clashWinTurns: 4, clashUpK: 0.2,
+  clashAnswer: 0.85, clashCe: 0.002, clashP: [0.1, 0.9], clashMinP: 0.4,
   swordAtk: 0, swordSelfDef: 0.45, swordSelfAtk: 0.15, peeAtk: 0.15, peeDef: 0.15, peeMax: 5, hellBack: 0.25, gardenCost: 2, // (V77) 소인국: 홍림 himself +45% def, +15% atk; 오줌받아라: 젖음 stacks (−15% atk and def each, peeMax; V87 from −12%), no healing // (V68) 오줌: a stack of −15% attack or −15% defence each of her turns; 밤샘 피시방: enemies pay gardenCost × 주력
   toiletDmg: [250, 310], hellHits: 3, hellDmg: [80, 100],
   teamTurns: true,                              // each side gets one action per turn and a pair's members take turns
@@ -176,13 +174,13 @@ const TUNE = {
   defCap: 0.9,                                  // (V77) all defence together: 90% at most
   voidStun: 5, voidDmg: [230, 290],              // 모루 지옥 (V66): every enemy stopped while it is open + a little damage
   shrineHits: 5, shrineDmg: [85, 115], shrineDrain: 30,  // 복마어주자: 4 slashes on every enemy, and the stench takes shrineDrain 주력 from each
-  clashBurn: 1, clashFirst: 0.7, clashCost: 50, blueBurn: 0, gojoBurn: 0.35, // (V77) every technique of 한길's: the target's next action is a basic gojoBurn of the time  // (before V66: the old 영역 대결; clashCost is now the domain's own price)
+  blueBurn: 0, gojoBurn: 0.35, // (V77) every technique of 한길's: the target's next action is a basic gojoBurn of the time
   toolUses: 3, toolStun: 0.25,                  // 주구: 3 uses, swung right after an attack (how often: AI.sukuna.tool); a landed hit stops the target 1 turn some of the time
   toolBreak: 0.05,                              // 주구 파괴: every use of a cursed tool (신무해·흑승·유운·석혼도·천역모) breaks it for good 5% of the time
   worldProc: 0.05,                              // 해/팔 turn into 세계를 가르는 참격 5% of the time (free, and it doesn't start the cooldown)
   sixEyesCut: 0.15,                             // 크리에이티브 모드: every blow that lands deals 15% less (adds to 방패's cut)
   sixEyesRate: 0.5,                             // 크리에이티브 모드: techniques cost half
-  infinityGuard: 0.65, spShield: 0.5, spSix: 1, // (V71) another 특급's blows: 방패 stops them and softens them only spShield as much                          // 방패: a blow it doesn't stop lands 35% lighter
+  infinityGuard: 0.65,                          // 방패: a blow it doesn't stop lands 35% lighter (V89: the same against every grade)
   eyesLostAt: 400,                              // 크리에이티브 모드 is lost for good at HP <= 400 (서바이벌 모드)
   // 옷코츠 유타
   gapAt: [10, 25, 45], gapMax: 3, gapP: [0.2, 0.5, 0.9], // (V77) // (V68) from game turn 15 / 30 / 50: 10% / 40% / 80%           // 미세한 틈새 (홍림, V49): a stage every gapEvery game turns (gapMax at most); each attack of his finds the gap gapP × stage of the time and goes through defence, 방패 and dodge
@@ -287,7 +285,7 @@ const RCT_COST = 20;
 // GRADE_N is each fighter's grade as a number (0 = 특급). SLOT_CAP[grade][slot] is the most a slot's own roll may be (MOVES max); 특급 (grade 0) has no limit. Damage boosts don't count,
 // and what a move collects on top (여드름, 덩어리, 광대 자국) doesn't either — GRADE_CAP only keeps that total from running away.
 // 67급 하율 (no caps, no abilities), 특급 한길·홍림·야동, 1급 예성·대도, 2급 조바오·제웅, 3급 익배·재규·형진·호창, 4급 코윤·주환·동연·채호·홍찬
-const GRADE_N = { gojo: 0, sukuna: 0, yuta: 0, nanami: 0, kashimo: 1, toji: 1, panda: 2, nobara: 2, megumi: 3, jaegyu: 3, hochang: 3, koyun: 4, hyungjin: 3, jogo: 4, geto: 4, chaeho: 4, hongchan: 4 }; // (V77) the user's grades, (V81) 형진 3급, (V87) 호창 3급
+const GRADE_N = { gojo: 0, sukuna: 0, yuta: 0, nanami: 0, kashimo: 1, toji: 1, panda: 2, nobara: 2, megumi: 2, jaegyu: 3, hochang: 3, koyun: 4, hyungjin: 3, jogo: 4, geto: 4, chaeho: 4, hongchan: 4 }; // (V77) the user's grades, (V81) 형진 3급, (V87) 호창 3급
 const GRADE_67 = new Set(['sukuna']);
 const SLOTS = {
   gojo: ['strike', 'blue', 'red', 'purple', 'selfPurple'], sukuna: ['claw'], yuta: ['slash', 'speech', 'rika', 'beam', 'copy'],
@@ -306,9 +304,9 @@ const BLOCK_BY_SLOT = [0.5, 0.4, 0.3, 0.2, 0.1];
 }
 const handSlot = (id, mv) => Math.max((SLOTS[id] || []).indexOf(mv), (SLOTS_ALT[id] || []).indexOf(mv));
 const SLOT_CAP = { 1: [110, 140, 170, 210, 280], 2: [100, 130, 160, 200, 270], 3: [90, 120, 150, 190, 260], 4: [80, 110, 140, 180, 250] };
-// (V87) a domain in effect: open and not caught in a clash (필중 상쇄: two domains pushing against each other both stop working)
-const domOn = f => f.dom > 0 && !f.clashWith;
-const DOM_CAP = 375; // a domain's hits on one target, for everyone below 특급 (V77: 300 → 375 with the +25%)
+// a domain in effect (V89: a clash is settled at once, so an open domain always works)
+const domOn = f => f.dom > 0;
+const DOM_CAP = 360; // a domain's hits on one target, for everyone below 특급 (300 with the domain's +20%; V77–V88 375 with +25%)
 // the ceiling for a move plus what it collects: the grade's 능력4 cap (특급: none)
 const GRADE_CAP = {}; for (const id of CHAR_IDS) GRADE_CAP[id] = GRADE_N[id] ? SLOT_CAP[GRADE_N[id]][4] : 0;
 const capOf = (f, dmg) => (GRADE_CAP[f.id] ? Math.min(dmg, GRADE_CAP[f.id]) : dmg);
@@ -365,7 +363,7 @@ function costOf(f, base) { return costOf0(f, base) * (f.ceX || 1); } // (V68) �
 function costOf0(f, base) { if (f.amber > 0) return r5(base * TUNE.amberRate); return f.id === 'gojo' && f.sixEyes && !f.burnout ? r5(base * TUNE.sixEyesRate) : base; } // 사춘기 대폭발: 주력 무제한
 // a fighter's own price for its domain and 반전술식 (슥하율 pays more than the others)
 const domCostOf = f => costOf(f, GRADE_N[f.id] === 0 ? TUNE.domCost : TUNE.domCostLow); // (V87) below 특급 it costs less (slower 주력)
-const domCdOf = f => (GRADE_N[f.id] === 0 ? TUNE.domCdSp : TUNE.domCdAfter); // (V77) 특급 3, the rest 5
+const domCdOf = () => TUNE.domCdAfter; // (V89) the same for everyone
 const defName = f => (f.id === 'jaegyu' ? (f.body === 'g' ? (f.auraInf ? 'AURA +무한' : 'AURA') : '신남') : f.id === 'yuta' && domOn(f) ? (f.rika > 0 ? '우유·소인국' : '소인국') : DEF_NAME[f.id] || '방어');
 const rctCostOf = f => costOf(f, RCT_COST);
 // 도둑 체질's slip, 블록슛 (twice as often on his own court), 재능 (a late bloom under calmAt HP)
@@ -394,7 +392,7 @@ function newFighter(id, team, slot, o) {
     atkK: (o && o.atk && o.atk[id]) || 1, awake: !!(o && o.awaken && o.awaken[id]), noRest: false, fewAtk: 1, fewDef: 0,
     burnout: 0, bind: 0, resting: false, restCd: 0, restFresh: false, amp: false, ampUsed: 0, stun: 0, stunBy: '', dom: 0, domFresh: false, domCd: 0, zone: 0, rct: 0, dead: false,
     domBuff: 0, domBuffFresh: false,              // (unused since V66: the +15% lasts while the domain is open)
-    clashWith: null, clashLead: false, clashG: 0, clashUpNow: false, pee: null, peeBy: null, peeA: 0, peeD: 0, ceX: 1, ceXBy: null, wound: 0,  // (V66) the domain it is clashing with; 오줌 on this fighter; 광대 드릴's wound (turns left)
+    pee: null, peeBy: null, peeA: 0, peeD: 0, ceX: 1, ceXBy: null, wound: 0,  // 오줌 on this fighter; 광대 드릴's wound (turns left)
     dress: 0, twirlCd: 0, twirlFresh: false, monsterCd: 0, monsterFresh: false, missileCd: 0, missileFresh: false, // (V66) 야동 · 제웅
     // 고죠
     sixEyes: id === 'gojo', purpleCd: 0, purpleFresh: false,
@@ -614,16 +612,15 @@ function simulate(seed, light, lineup, opts) {
     const infRaw = infinityUp(op), inf = infRaw && !weapon && me.breach !== op.id;
     if (infRaw && !inf) e.unInf = mv === 'spear' ? 'spear' : weapon ? 'weapon' : 'breach';
     const k = e.amp ? 1 - TUNE.ampCut : 1; // 영역전연 leaves 방패, 크리에이티브 모드 and defence at 10%
-    const spk = GRADE_N[me.id] === 0 ? TUNE.spShield : 1; // (V71) 특급 against 특급: 방패 holds only half as well
-    if (inf && blocked(me, M, e, k * spk * (op.awake ? 1.5 : 1))) dmg = 0;
+    if (inf && blocked(me, M, e, k * (op.awake ? 1.5 : 1))) dmg = 0;
     const pre = dmg;
     if (!e.blocked) {
       // 힘힘힘 (주환): every defence counts double against him (90% at most)
       const tw = me.id === 'jogo' ? TUNE.jogoDefK : 1, pct = x => Math.round(x * 100) / 100;
       let cut = 0;
       const dn = e.dn || [];
-      if (inf && !thru) { const c = (1 - TUNE.infinityGuard) * k * tw * spk; cut += c; e.guard = true; dn.push(['방패', pct(c)]); }
-      if (op.id === 'gojo' && op.sixEyes && !op.burnout && !weapon && !thru) { const c = TUNE.sixEyesCut * k * tw * (TUNE.spSix ? spk : 1); cut += c; /* (V71) halved for another 특급 too */ e.guard = true; dn.push(['크리에이티브', pct(c)]); }
+      if (inf && !thru) { const c = (1 - TUNE.infinityGuard) * k * tw; cut += c; e.guard = true; dn.push(['방패', pct(c)]); }
+      if (op.id === 'gojo' && op.sixEyes && !op.burnout && !weapon && !thru) { const c = TUNE.sixEyesCut * k * tw; cut += c; e.guard = true; dn.push(['크리에이티브', pct(c)]); }
       if (thru && (inf || defOf(op) > 0)) e.pierceDef = true;
       if (cut > 0) dmg = Math.round(dmg * (1 - Math.min(0.9, cut)));
       const own = defOf(op) * (mv === 'bite' && op.id === 'hyungjin' ? TUNE.biteStudy : 1), pc = op.pcroom > 0 ? TUNE.pcroomCut : 0;
@@ -1219,10 +1216,6 @@ function simulate(seed, light, lineup, opts) {
     if (kind === 'void') for (const f of teams[1 - W.team]) if (f.stunBy === 'void' && f.stun > 0) f.stun = 0;
     for (const f of all) if (f.peeBy === W.id) { f.pee = null; f.peeBy = null; f.peeA = 0; f.peeD = 0; }
     for (const f of all) if (f.ceXBy === W.id) { f.ceX = 1; f.ceXBy = null; }
-    const P = W.clashWith ? F[W.clashWith] : null;
-    if (P) P.clashWith = null;
-    W.clashWith = null; W.clashLead = false;
-    if (P) P.clashLead = false;
   }
   // (V66) 오줌받아라: before each blow of hers while her domain is open, 야동 pees on the target — one of three, chosen afresh, never two at once
   function pee(me, t) {
@@ -1237,23 +1230,24 @@ function simulate(seed, light, lineup, opts) {
   const domStr = f => CHAR[f.id].domStr;
   // an enemy domain user free to open its own on the spot (it pays the full price)
   const canAnswer = o => !O.noDomain && !!CHAR[o.id].domain && turn >= TUNE.domFrom && o.domCd === 0 && o.dom === 0 && !o.trance && !o.burnout && !o.bind && !o.amp && o.stun === 0 && o.ce >= domCostOf(o);
-  // (V87) how hard an owner pushes in 영역 줄다리기 (by grade)
-  const clashBase = f => TUNE.clashPush[Math.min(4, GRADE_N[f.id] || 0)];
+  // (V89) 영역 대결 = 즉시 판정: a's odds against b — the domains' strength, and the 주력 each has left (paid already: lessA, lessB)
+  const clashOdds = (a, b, lessA, lessB) => Math.max(TUNE.clashP[0], Math.min(TUNE.clashP[1],
+    domStr(a) / (domStr(a) + domStr(b)) + TUNE.clashCe * ((a.ce - (lessA || 0)) - (b.ce - (lessB || 0)))));
   // (V87) the answer to an enemy domain: a player's fighter is asked (the page re-runs with the answer added), the AI decides for its own
   function replyOf(L, W, canD, canS) {
     if (isPlayer(L)) {
       if (pi < ctl.picks.length) { const r = ctl.picks[pi++].mv; return r === 'domain' && canD ? 'domain' : r === 'simple' && canS ? 'simple' : 'ignore'; }
       if (!ctl.auto) {
         const opts = [];
-        if (CHAR[L.id].domain) opts.push({ mv: 'domain', cost: domCostOf(L), on: canD, why: canD ? undefined : L.domCd > 0 ? L.domCd + '턴 후' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : L.ce < domCostOf(L) ? '주력 부족' : '지금은 못 써요' });
+        if (CHAR[L.id].domain) opts.push({ mv: 'domain', cost: domCostOf(L), on: canD, p: Math.round(100 * clashOdds(L, W, domCostOf(L))), why: canD ? undefined : L.domCd > 0 ? L.domCd + '턴 후' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : L.ce < domCostOf(L) ? '주력 부족' : '지금은 못 써요' });
         opts.push({ mv: 'simple', cost: costOf(L, TUNE.simpleCost), on: canS, why: canS ? undefined : L.ce < costOf(L, TUNE.simpleCost) ? '주력 부족' : '지금은 못 써요' });
         opts.push({ mv: 'ignore', cost: 0, on: true });
         pending = { who: L.id, team: L.team, reply: W.id, opts, foes: [W.id], turn };
         throw PEND;
       }
     }
-    const D = domNominal(W, L, splitOf(enemiesOf(W).length)), saved = canS && D >= L.hp && D * TUNE.simpleDmg < L.hp; // (V87) a clash takes the full first blow: 간이영역 when only it keeps me standing
-    if (canD && !saved && clashBase(L) >= clashBase(W) - 5 && rng() < TUNE.clashAnswer) return 'domain';
+    const D = domNominal(W, L, splitOf(enemiesOf(W).length)), saved = canS && D >= L.hp && D * TUNE.simpleDmg < L.hp; // (V87) a lost clash takes the full first blow: 간이영역 when only it keeps me standing
+    if (canD && !saved && clashOdds(L, W, domCostOf(L)) >= TUNE.clashMinP && rng() < TUNE.clashAnswer) return 'domain';
     if (canS && wantSimple(L, W)) return 'simple';
     return 'ignore';
   }
@@ -1268,40 +1262,19 @@ function simulate(seed, light, lineup, opts) {
       const r = replyOf(L, me, canD, canS);
       if (r === 'domain') op = L; else if (r === 'simple') shields.push(L);
     }
+    let W = me;
     if (op) {
-      // 영역 대결: both open and both first blows land; then 영역 줄다리기 (neither domain works until one wins)
+      // (V89) 영역 대결 = 즉시 판정: both pay, the odds decide at once; the winner's domain opens as if alone, the loser's breaks unopened
       op.ce -= domCostOf(op); op.domCd = domCdOf(op); stats.clash++;
-      push({ t: 'clash', a: me.id, b: op.id, turns: TUNE.clashTurns });
-      for (const L of shields) raiseSimple(L, me);
-      simpleCounter(op, me);
-      const ea = domainBlow(me), eb = domainBlow(op);
-      if (me.hp > 0 && op.hp > 0) {
-        me.dom = op.dom = TUNE.clashTurns; me.domFresh = me === cur; op.domFresh = false; ea.turns = eb.turns = TUNE.clashTurns;
-        me.clashWith = op.id; op.clashWith = me.id; me.clashLead = true; op.clashLead = false; me.clashG = op.clashG = 0;
-      } else if (me.hp > 0) domainEffect(me, ea, TUNE.clashWinTurns); // the other fell to the first blows: no clash left
-      else if (op.hp > 0) domainEffect(op, eb, TUNE.clashWinTurns);
-    } else {
-      push({ t: 'domain', a: me.id });
-      for (const L of shields) raiseSimple(L, me);
-      const ev = domainBlow(me);
-      domainEffect(me, ev, enemiesOf(me).some(o => o.simpleVs === me.id) ? TUNE.simpleTurns : TUNE.domTurns);
-    }
-  }
-  // (V87) 영역 줄다리기: f pushes the bar its way (g: from f's side, +clashGoal is a win)
-  function clashPush(f, up) {
-    const P = F[f.clashWith]; if (!P) return;
-    const n = clashBase(f) + 5 * rint(0, TUNE.clashRand / 5) + (up || 0);
-    f.clashG = Math.max(-TUNE.clashGoal, Math.min(TUNE.clashGoal, f.clashG + n)); P.clashG = -f.clashG;
-    push({ t: 'clashPush', a: f.id, b: P.id, p: n, up: up || undefined, g: f.clashG });
-  }
-  // (V87) the clash is settled: the winner's domain works for clashWinTurns, the loser's breaks (영역 붕괴) — or the loser fell
-  function clashEnd(W, Lz, why) {
-    const g = Math.abs(W.clashG);
-    const stub = { hits: W.hp > 0 ? enemiesOf(W).map(L => ({ d: L.id })) : [] };
-    W.clashWith = null; W.clashLead = false; W.clashG = 0; Lz.clashG = 0;
-    if (W.hp > 0) { W.dom = TUNE.clashWinTurns; W.domFresh = W === cur; domainFx(W, stub, W.dom); }
-    push({ t: 'clashWin', w: W.id, l: Lz.id, why, g, turns: W.dom, hits: stub.hits.length ? stub.hits : undefined });
-    if (Lz.hp > 0) { closeDomain(Lz, 'clash'); Lz.burnout = Math.max(Lz.burnout, 1); } else dropDomainFx(Lz);
+      const pa = clashOdds(me, op); W = rng() < pa ? me : op;
+      const Lz = W === me ? op : me;
+      push({ t: 'clash', a: me.id, b: op.id, p: Math.round(pa * 100) });
+      push({ t: 'clashWin', w: W.id, l: Lz.id, p: Math.round(100 * (W === me ? pa : 1 - pa)) });
+      if (W === op) simpleCounter(op, me);
+    } else push({ t: 'domain', a: me.id });
+    if (W === me) for (const L of shields) raiseSimple(L, me);
+    const ev = domainBlow(W);
+    domainEffect(W, ev, enemiesOf(W).some(o => o.simpleVs === W.id) ? TUNE.simpleTurns : TUNE.domTurns);
   }
 
   const anyDomain = () => all.some(f => alive(f) && f.dom > 0);
@@ -1546,25 +1519,16 @@ function simulate(seed, light, lineup, opts) {
         else if (kind === 'hell') v += TUNE.hellBack * th * T;
       }
       if (me.id === 'megumi' && mahoOf(me)) v += avgMv('mahoraga');
-      // it may be answered: both first blows land — hardly worth opening into an answer that would fell me (V87)
+      // it may be answered (V89: on the spot) — a lost clash lets the other's first blow land: hardly worth it if that would fell me
       const ans = foes.filter(canAnswer);
       if (ans.length) v *= ans.some(o => domNominal(o, me, splitOf(enemiesOf(o).length)) >= me.hp) ? 0.3 : 0.9;
       return v * A.dom;
-    };
-    // (V87) 영역 강화: what one harder push is worth — the two domains' effects for clashWinTurns, by how much it can still swing the bar
-    const clashUpV = () => {
-      const P = F[me.clashWith]; if (!P) return -1e9;
-      const avg = f => clashBase(f) + TUNE.clashRand / 2, left = Math.max(1, me.dom); // pushes left, this one included (the caster pushes last)
-      const end = me.clashG + avg(me) * left - avg(P) * (me.clashLead ? left - 1 : left); // where the bar should stop without it
-      const near = Math.max(0, 1 - Math.abs(end + TUNE.clashUp / 2) / TUNE.clashGoal);
-      return near * TUNE.clashUpK * TUNE.clashWinTurns * (threat(me, P) + threat(P, me)) * A.dom; // both sides' hitting power: what the winner's domain adds and the loser's loses
     };
     let best = null, bv = -1e9;
     const consider = (v, c) => { v += (rng() - 0.5) * noise; if (v > bv) { bv = v; best = c; } };
     for (const o of opts) {
       const mv = o.mv, price = cp * (o.cost || 0);
       if (mv === 'domain') consider(domV() - price, { mv });
-      else if (mv === 'clashUp') consider(clashUpV() - price, { mv });
       else if (mv === 'rct') {
         const amount = (me.id === 'yuta' ? TUNE.yutaHeal[0] + TUNE.yutaHeal[1] : TUNE.rctHeal[0] + TUNE.rctHeal[1]) / 2;
         const who = healTarget(me);
@@ -1688,7 +1652,6 @@ function simulate(seed, light, lineup, opts) {
         break;
     }
     if (CHAR[me.id].domain) add('domain', canDomain(me), me.dom > 0 ? '영역 전개 중' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : me.domCd > 0 ? me.domCd + '턴 후' : anyDomain() ? '다른 영역 전개 중' : me.ce < domCostOf(me) ? '주력 부족' : '펼칠 상대 없음', { cost: domCostOf(me) });
-    if (me.clashWith && me.dom > 0) add('clashUp', me.ce >= costOf(me, TUNE.clashUpCost), '주력 부족', { cost: costOf(me, TUNE.clashUpCost) }); // (V87) 영역 강화
     if (me.rctMax > 0) add('rct', canHealAny(me), me.rct >= me.rctMax ? '횟수 소진' : me.ce < rctCostOf(me) ? '주력 부족' : wet(me) ? '젖어서 회복 불가' : '체력 가득');
     add('rest', canRest(me), me.restCd > 0 ? me.restCd + '턴 후' : wet(me) ? '젖어서 회복 불가' : '지금은 쉴 수 없음', { cost: 0 });
     if (TUNE.ampOn && me.id !== 'toji') add('amp', true, '', { cost: 0 });
@@ -1748,7 +1711,6 @@ function simulate(seed, light, lineup, opts) {
     // 대하율 is gone (fell, or its time ran out): 익배 steps back in
     for (const f of all) if (f.trance && f.hp > 0 && !f.summons.some(x => x.k === 'mahoraga')) { f.trance = false; push({ t: 'wake', a: f.id }); }
     for (const f of all) if (f.hp <= 0 && !f.dead) {
-      if (f.clashWith && F[f.clashWith] && F[f.clashWith].hp > 0) clashEnd(F[f.clashWith], f, 'ko'); // (V87) the one left standing wins the clash
       if (f.dom > 0) dropDomainFx(f); // (V66) a fallen owner's domain takes its effect with it
       f.dead = true; f.stun = 0; f.dom = 0; f.trance = false;
       const freed = all.filter(o => o.simpleVs === f.id).map(o => o.id); // a fallen owner's domain takes the 간이영역 with it
@@ -1764,7 +1726,6 @@ function simulate(seed, light, lineup, opts) {
   function act(me, c) {
     if (c.mv === 'rct') rct(me, c.ally);
     else if (c.mv === 'domain') domain(me);
-    else if (c.mv === 'clashUp') { me.ce -= costOf(me, TUNE.clashUpCost); me.clashUpNow = true; clashPush(me, TUNE.clashUp); } // (V87) 영역 강화: a harder push instead of an attack
     else if (c.mv === 'speech') { speech(me, c.op); followUp(me, c.op); }
     else if (c.mv === 'collapse') { collapse(me); followUp(me, null); }
     else if (c.mv === 'twirl') twirl(me);
@@ -1969,21 +1930,7 @@ function simulate(seed, light, lineup, opts) {
     else if (me.rikaCd > 0) me.rikaCd--;
     // 거울 셀카: it stands for mirrorTurns of his turns if nothing comes at it
     if (me.mirror > 0 && alive(me) && !me.awake) { if (me.mirrorNew) me.mirrorNew = false; else if (--me.mirror === 0) push({ t: 'mirrorEnd', a: me.id }); }
-    // (V87) 영역 줄다리기: an owner pushes on every turn it acted (영역 강화 pushed already); the far end wins at once
-    if (me.clashWith && alive(me) && me.dom > 0) {
-      const P = F[me.clashWith];
-      if (acted && !me.clashUpNow && !me.domFresh) clashPush(me, 0); // the opening turn was spent on opening: 5 pushes each
-      me.clashUpNow = false;
-      if (P && alive(P) && P.dom > 0 && Math.abs(me.clashG) >= TUNE.clashGoal) clashEnd(me.clashG > 0 ? me : P, me.clashG > 0 ? P : me, 'goal');
-    }
-    if (me.dom > 0) {
-      // (V79) in a clash both domains run on the caster's turns and close together; once the clash is over (one fell or broke) the other counts on its own
-      const P = me.clashWith && F[me.clashWith] && alive(F[me.clashWith]) && F[me.clashWith].dom > 0 ? F[me.clashWith] : null;
-      if (me.domFresh) me.domFresh = false;
-      else if (P && !me.clashLead) { /* the caster's turns count for both */ }
-      else if (P) { if (--me.dom === 0) { const g = me.clashG, W = g > 0 ? me : g < 0 ? P : rng() < 0.5 ? me : P; clashEnd(W, W === me ? P : me, 'time'); } else P.dom = me.dom; } // (V87) time: the side ahead wins
-      else if (--me.dom === 0) closeDomain(me, 'time');
-    }
+    if (me.dom > 0) { if (me.domFresh) me.domFresh = false; else if (--me.dom === 0) closeDomain(me, 'time'); }
     // (V77) 브레인 악셀 counts every enemy action; 신남 wears off; 재규's other half steps in front
     if (acted && alive(me)) for (const k of enemiesOf(me)) if (k.id === 'koyun') k.brain = Math.min(TUNE.brainEvery, k.brain + (k.awake ? TUNE.brainEvery : 1));
     if (me.id === 'jaegyu' && me.body === 'j' && me.hype > 0) me.hype--;

@@ -219,11 +219,11 @@ function spikeUp(at, h, life) {
   addFx(g, life || 600, p => { const k = p < 0.25 ? EASE.out(p / 0.25) : p > 0.75 ? 1 - (p - 0.75) / 0.25 : 1; g.scale.set(1, Math.max(0.01, k), 1); });
   dust(at, 8, 0.9);
 }
-// (V66) 영역 대결: both domains open — the camera on each owner as his domain opens, then on both as they meet; neither wins yet
+// (V66) 영역 대결: both domains rise and meet — (V89) and the odds decide at once (clashWin comes next)
 async function doClash(e) {
   const A = F[e.a], B = F[e.b];
   if (!A || !B) { hud(e); return wait(300); }
-  const turns = e.turns || TUNE.clashTurns, ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]];
+  const ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]];
   // (V78) one wide shot of both owners, both domains at once, no flicker of arenas: the splash says whose they are
   letterbox(true); A.hold = B.hold = true; A.face = B.pos; B.face = A.pos;
   A.to(P.sign, 280); B.to(P.sign, 280); A.expr('shout', 4200); B.expr('shout', 4200); snd('domain');
@@ -231,7 +231,7 @@ async function doClash(e) {
   shotFit(mid.clone().add(new V3(0, 1.1, 0)), sideOf(dAB), 0.1, [A.pos, B.pos], { k: 30, fov: 46 });
   go(dimWorld(500, 0.5));
   swirl(A.chestPos(), [FXC(A.id), 0xffffff], 60, 2.4, 0.9); swirl(B.chestPos(), [FXC(B.id), 0xffffff], 60, 2.4, 0.9);
-  const sp = clashSplash(A.id, B.id, turns);
+  const sp = clashSplash(A.id, B.id, e.p);
   await wait(380);
   snd('boom'); camShake(0.5);
   // each domain swells from its owner; where they meet, a crackling wall between them
@@ -246,14 +246,14 @@ async function doClash(e) {
   }
   shock(seam, 0xffffff, 2.6, 520); snd('boom');
   await sp;
-  setEnv(DOMAIN[A.id], 600);
   hud(e);
   await wait(300);
   go(A.stance(300)); go(B.stance(300));
   letterbox(false); A.hold = B.hold = false; camFree(3);
 }
 // (V78) 영역 대결 splash: each owner's half (picture, domain, name) slams in from its own side; the seal lands on the seam
-async function clashSplash(a, b, turns) {
+// pa: the caster a's odds in % (V89 즉시 판정)
+async function clashSplash(a, b, pa) {
   const box = $('clashSplash'); if (!box) return;
   const L = teamOfFighter(a) === 0 ? a : b, R = L === a ? b : a;
   for (const [cls, id] of [['a', L], ['b', R]]) {
@@ -262,31 +262,17 @@ async function clashSplash(a, b, turns) {
     const pic = h.querySelector('.cs-pic'); pic.dataset.c = id; pic.style.backgroundPosition = FX[id].face || '50% 30%';
     h.querySelector('i').textContent = '영역전개'; h.querySelector('b').textContent = nm[1]; h.querySelector('small').textContent = names[id];
   }
-  box.querySelector('.cs-r').textContent = '영역 줄다리기 · 최대 ' + turns + '턴 · 끝까지 밀거나 시간이 다 됐을 때 앞선 쪽이 이겨요'; // (V87)
+  const pL = L === a ? pa : 100 - pa;
+  box.querySelector('.cs-r').textContent = '즉시 판정 · 이길 확률 ' + shortOf(L) + ' ' + pL + '% : ' + (100 - pL) + '% ' + shortOf(R); // (V89)
   box.hidden = false; box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
   try { await wait(2600); } finally { box.classList.remove('go'); box.hidden = true; }
 }
-// (V66) one side wins the clash: the other domain shatters and only the winner's world stays
-// (V87) 영역 줄다리기: one owner pushes the bar its way (영역 강화: a harder push in place of its action)
-async function doClashPush(e) {
-  const A = F[e.a];
-  hud(e);
-  const bar = $('clashBar');
-  if (bar && !bar.hidden) { bar.classList.remove('push', 'up'); void bar.offsetWidth; bar.classList.add('push'); if (e.up) bar.classList.add('up'); }
-  if (!A || !A.on || A.down) return wait(120);
-  if (e.up) {
-    A.expr('shout', 900); go(A.to(P.sign, 200)); snd('zap'); if (!REDUCE) camShake(0.15);
-    swirl(A.chestPos(), [FXC(A.id), 0xffffff], 30, 1.6, 0.6);
-    tag(A, '영역 강화 +' + e.p, CSSC[A.id], 26);
-    await wait(REDUCE ? 400 : 650);
-    if (!A.hold) go(A.stance(260));
-  } else { tag(A, '줄다리기 +' + e.p, CSSC[A.id], 26); await wait(260); }
-}
+// (V66) one side wins the clash: the other domain shatters and only the winner's world stays (V89: its first blow comes next)
 async function doClashWin(e) {
   const W = F[e.w], L = F[e.l];
   if (!W || !L) { hud(e); return; }
   shotFit(W.pos.clone().lerp(L.pos, 0.5).add(new V3(0, 1.2, 0)), sideOf(dirFrom(W, L)), 0.12, [W.pos, L.pos], { k: 30, fov: 46 });
-  callout('勝', (e.why === 'time' ? '시간 종료 · ' : '') + '영역 대결 승리 · ' + shortOf(W.id), CSSC[W.id], true);
+  callout('勝', '영역 대결 승리 · ' + shortOf(W.id), CSSC[W.id], true);
   shards(L.chestPos(), FXC(L.id), 40); screenFlash('w'); snd('boom'); camShake(0.6);
   if (!L.down) { L.dazed = true; go(L.to(P.daze, 240)); setTimeout(() => { L.dazed = false; if (!L.down && !L.hold) go(L.stance(300)); }, 800); }
   tag(L, '영역이 깨졌다', '#ffd36b', 26); // (V77) the callout already names the winner
@@ -850,7 +836,6 @@ async function doBleed(e) {
 }
 // (야동's 풀메이크업 변신, doOvertime, is in moves/nanami.js; 형진's doStudy, 홍찬's doMirror and doMirrorEnd in their own files)
 async function perform(e, mine) {
-  { const x = e.s && e.a && e.s[e.a]; if (x && x.clashWith && x.dom > 0 && DOMAIN[e.a] && envName !== DOMAIN[e.a] && (e.t === 'act' || e.t === 'aoe' || e.t === 'stun' || e.t === 'pee')) setEnv(DOMAIN[e.a], 500); } // (V66) 영역 대결: the acting owner's world
   if (e.n) { const t = $('turn'), v = e.n + '턴'; if (t.textContent !== v) { t.textContent = v; t.classList.remove('tick'); void t.offsetWidth; t.classList.add('tick'); } }
   capEvent(e);
   switch (e.t) {
@@ -865,7 +850,6 @@ async function perform(e, mine) {
     case 'simple': await doSimple(e); break;
     case 'void': await doVoid(e); break;
     case 'shrine': case 'swords': case 'garden': case 'volcano': case 'court': case 'toilet': case 'hell': await doDomainHits(e); break;
-    case 'clashPush': await doClashPush(e); break;
     case 'clashWin': await doClashWin(e); break;
     case 'dress': await doDress(e); break;
     case 'pee': await doPee(e); break;

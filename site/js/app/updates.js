@@ -17,6 +17,14 @@ const UPD_KINDS = {
 // (V43.1–V43.2 → V44–V45, V50.1–V50.5 → V51–V55, V56.1 → V57, V58.1 → V59, V58.2 → V60); V66.1 is in V66, since V67 was taken.
 // V43 and before come from the user's notes and an earlier summary; the fighter removed in V67 is left out by name.
 const UPDATES = [
+  { v: 'V89', d: '2026.12.12', c: {
+    sys: ['영역 대결이 「즉시 판정」으로 바뀌었어요. 맞받아치는 순간 두 영역의 세기와 남은 주력으로 이길 확률을 정해 바로 승패가 갈려요.', '영역 대결에서 이긴 영역만 혼자 펼친 것처럼 열려요(첫 공격과 효과 5턴). 진 쪽은 주력만 쓰고 영역이 열리지 않아요.', '영역으로 맞받아칠 때 영역전개 부적에 이길 확률이 나와요.', '영역 줄다리기, 영역 강화, 영역 대결 바, 영역 붕괴는 없어졌어요.'],
+    bal: ['익배가 3급에서 2급이 됐어요.', '한길의 방패가 다른 특급의 공격도 똑같이 막아요. 예전에는 특급 상대로 막을 확률과 방어력이 절반이었어요.', '영역전개 피해 증가가 +25%에서 +20%로 바뀌었어요. 특급이 아닌 캐릭터의 영역 피해 상한도 375에서 360으로 맞췄어요.', '영역전개를 다시 펼치려면 누구나 영역이 끝난 뒤 자기 턴 8번을 기다려요. 예전에는 특급은 바로, 나머지는 5번이었어요.'],
+    con: ['한길의 별명이 「건축왕」에서 「마크왕」으로 바뀌었어요.'],
+    qol: ['미출시 캐릭터는 출시 캐릭터 뒤에, 등급이 높은 순서로 보여요.', '업데이트 화면에서 미출시 캐릭터 이름은 관리자 모드에서만 보여요.'],
+    fix: ['도감의 공통 규칙에서 등급, 영역전개, 영역 대결 설명을 바뀐 규칙에 맞췄어요.', '도감에서 홍림의 우유 원샷과 따라 하기, 한길의 방패에 남아 있던 필요 없는 설명을 지웠어요.', '도감의 「필중」 같은 어려운 말을 실제로 해당하는 공격으로 바꿔 적었어요.', '도감의 대도 설명에 미출시 캐릭터 이름이 보이던 것을 고쳤어요.'] } },
+  { v: 'V88', d: '2026.12.12', c: {
+    sys: ['개발 환경을 옮겼어요. 게임 내용은 바뀌지 않았어요.'] } },
   { v: 'V87', d: '2026.12.11', c: {
     sys: ['상대가 영역을 펼치면 직접 골라요. 영역전개로 맞받아치기, 간이영역, 무시 중 하나예요.', '영역 대결이 「영역 줄다리기」로 바뀌었어요. 최대 5턴 동안 두 영역의 효과가 서로를 지워 멈추고, 두 주인이 행동할 때마다 줄다리기를 당겨요. 끝까지 밀어내거나 시간이 다 됐을 때 앞선 쪽이 이겨요.', '영역 대결 중에는 「영역 강화」로 행동 대신 줄다리기를 더 세게 당길 수 있어요.', '영역 대결 바에 줄다리기 위치와 남은 턴이 보여요.'],
     bal: ['호창이 4급에서 3급이 됐어요.', '영역 대결에서 이긴 영역은 4턴 동안 효과가 걸리고, 진 영역은 깨져서 다음 행동은 기본 공격만 쓸 수 있어요.', '모루 지옥 피해 190–250 → 230–290, 오줌받아라 피해 195–255 → 250–310, 젖음 한 겹 −12% → −15%.', '특급이 아닌 캐릭터의 영역전개 주력이 50에서 40으로 줄었어요.', 'AI가 맞받아치면 쓰러질 영역은 펼치지 않고, 영역의 첫 공격에 쓰러질 것 같으면 간이영역으로 막아요.'],
@@ -186,6 +194,16 @@ const updChip = (k, tag) => {
   c.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + UPD_KINDS[k].i + '"/></svg>');
   return c;
 };
+// (V89) an update line: an unreleased fighter's name shows only in 관리자 모드 (CSS swaps it for ??? otherwise)
+const UPD_UN = new RegExp('(' + UNRELEASED.flatMap(id => [FX[id].name, shortOf(id)]).filter((x, i, a) => x && a.indexOf(x) === i).sort((a, b) => b.length - a.length).join('|') + ')');
+function updLine(line) {
+  const li = el('li');
+  line.split(UPD_UN).forEach((part, i) => {
+    if (!(i % 2)) { if (part) li.append(part); return; }
+    const s = el('span', 'un'); s.append(el('span', 'un-n', part), el('span', 'un-m', '???')); li.append(s);
+  });
+  return li;
+}
 // the timeline's groups: a month for a dated version, then the versions no record dates, then the steps before
 const updGroup = u => u.d ? u.d.slice(0, 7) : u.h ? 'start' : 'none';
 const UPD_GROUP = { none: '날짜 기록 없음', start: '처음부터 V28까지' };
@@ -222,7 +240,7 @@ function renderUpd(again) {
       li.append(h);
       for (const k of ks) {
         const box = el('div', 'upd-g k-' + k), ul = el('ul', 'upd-n'); box.dataset.k = k;
-        for (const line of u.c[k]) ul.append(el('li', '', line));
+        for (const line of u.c[k]) ul.append(updLine(line));
         box.append(updChip(k), ul); li.append(box);
       }
       grp.lastChild.append(li);

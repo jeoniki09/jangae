@@ -18,18 +18,17 @@ srv.listen(0, '127.0.0.1', async () => {
   for (let f = 0; f < 6000 && !done && Date.now() - t0 < 420000; f++) {
     await p.evaluate(() => window.__step(2, 33));
     const st = await p.evaluate(() => { const q = battle && battle.res && battle.res.pending; const up = !!pickResolve && !skillsEl.classList.contains('wait') && !skillsEl.classList.contains('picked');
-      return { up, reply: !!(q && q.reply), opts: q ? q.opts.map(o => o.mv + (o.on ? '' : '-')) : [], bar: !$('clashBar').hidden, done: battle && battle.done, who: $('skWho').textContent, sub: $('skSub').textContent, barTx: $('clashBar').innerText.replace(/\n/g, ' / '), p: $('clashBar').style.getPropertyValue('--p') }; });
+      return { up, reply: !!(q && q.reply), opts: q ? q.opts.map(o => o.mv + (o.on ? '' : '-')) : [], bar: !$('clashSplash').hidden, done: battle && battle.done, who: $('skWho').textContent, sub: $('skSub').textContent, barTx: $('clashSplash').innerText.replace(/\n/g, ' / '), p: '' }; });
     if (st.done) { done = true; break; }
-    if (st.bar && shotBar < 3 && f % 40 === 0) { shotBar++; console.log('bar', f, st.barTx, st.p); await p.screenshot({ path: OUT + '/bar' + shotBar + '.png' }); }
+    if (st.bar && shotBar < 2 && f % 10 === 0) { shotBar++; console.log('bar', f, st.barTx, st.p); await p.screenshot({ path: OUT + '/bar' + shotBar + '.png' }); }
     if (!st.up) continue;
     await p.evaluate(() => window.__step(12, 33));
     if (st.reply && !shotReply) { shotReply = true; console.log('REPLY', st.who, '|', st.sub, st.opts); await p.screenshot({ path: OUT + '/reply.png' });
       console.log('cards', await p.evaluate(() => [...skillsEl.querySelectorAll('.pk')].map(b => b.innerText.replace(/\n/g, ' ')).join(' || '))); }
     const pick = await p.evaluate(() => { const q = battle.res.pending; let o;
       if (q.reply) o = q.opts.find(o => o.mv === 'domain' && o.on) || q.opts.find(o => o.on);
-      else o = q.opts.find(o => o.mv === 'clashUp' && o.on) || q.opts.find(o => o.on && o.mv !== 'domain');
+      else o = q.opts.find(o => o.on && o.mv !== 'domain');
       return o.mv; });
-    if (pick === 'clashUp' && !shotUp) { shotUp = true; console.log('clashUp card', await p.evaluate(() => [...skillsEl.querySelectorAll('.pk')].map(b => b.innerText.replace(/\n/g, ' ')).join(' || '))); await p.screenshot({ path: OUT + '/up.png' }); }
     await p.evaluate(mv => { const b = [...skillsEl.querySelectorAll('.pk')].find(x => x._o && x._o.mv === mv); if (b) b.click(); else choose(battle.res.pending.opts.find(o => o.mv === mv), battle.res.pending); }, pick);
   }
   console.log('done', done, Math.round((Date.now() - t0) / 1000) + 's', 'clashEv', await p.evaluate(() => battle.ev.filter(e => /clash/.test(e.t)).map(e => e.t + (e.why ? ':' + e.why : '') + (e.up ? ':up' : '')).join(',')));

@@ -88,7 +88,7 @@ async function startBattle(L, opts, seed, picks) {
 /* ---------- the player's turn: a hand of talismans ---------- */
 // one brush glyph per technique, written on its talisman
 // (V79) the big letter on a talisman: the first letter of its Korean name (no kanji)
-const SK_K = { simple: '간', ignore: '무', clashUp: '강' }; // (V87) the answer to an enemy domain, and 영역 강화
+const SK_K = { simple: '간', ignore: '무' }; // (V87) the answer to an enemy domain
 const skK = mv => { if (SK_K[mv]) return SK_K[mv]; const n = META[mv] ? String(META[mv].ko || META[mv].kr).replace(/[^가-힣A-Za-z0-9]/g, '') : ''; return n ? n[0] : '부'; };
 const BASIC_MV = new Set(['strike', 'claw', 'slash', 'blunt', 'hammer', 'fist', 'mstrike', 'paw', 'rod', 'gfist', 'jfist', 'pen', 'dribble', 'stick', 'tap', 'bag', 'butt', 'jab', 'liftG', 'liftJ']);
 const UTIL_MV = new Set(['rct', 'rest', 'amp', 'ampOff']);
@@ -115,16 +115,14 @@ function mvLabel(o, me) {
   if (o.mv === 'copy') return '따라 하기';
   if (o.mv === 'simple') return '간이영역'; // (V87) the answer to an enemy domain
   if (o.mv === 'ignore') return '무시';
-  if (o.mv === 'clashUp') return '영역 강화';
   return META[o.mv] ? META[o.mv].ko : o.mv;
 }
 function mvNote(o, me) {
   const M = MOVES[o.mv];
   if (o.mv === 'rct') { const r = me === 'yuta' ? TUNE.yutaHeal : TUNE.rctHeal; return '회복 ' + r[0] + '–' + r[1]; }
-  if (o.mv === 'domain') return DOMAIN_KR[CHAR[me].domain];
+  if (o.mv === 'domain') return o.p != null ? '승률 ' + o.p + '%' : DOMAIN_KR[CHAR[me].domain]; // (V89) answering a domain: the odds of 즉시 판정
   if (o.mv === 'simple') return '피해 −' + Math.round((1 - TUNE.simpleDmg) * 100) + '%';
   if (o.mv === 'ignore') return '그냥 받기';
-  if (o.mv === 'clashUp') return '줄다리기 +' + TUNE.clashUp;
   if (o.mv === 'claw') return '고정 ' + M.min; // (V66) 하율
   if (M && M.max > 0) return M.min + '–' + M.max;
   return MV_HINT[o.mv] || '';
@@ -134,7 +132,6 @@ let lastFace = null, pickedT = 0, lastCount = 6; // lastCount: cards in the last
 // which paper a technique is written on
 function paperOf(o, amped) {
   if (o.mv === 'domain' || o.mv === 'gaslight') return 'ult';
-  if (o.mv === 'clashUp') return 'big';
   if (o.mv === 'ignore') return 'basic';
   if (BASIC_MV.has(o.mv)) return 'basic';
   if (o.mv === 'amp' && amped) return 'big';
@@ -276,7 +273,7 @@ skillsEl.addEventListener('pointerleave', () => { tipPress = null; hideTip(); })
 skillsEl.addEventListener('click', ev => { if (tipHeld) { tipHeld = false; ev.stopPropagation(); ev.preventDefault(); } }, true); // the hold was for reading, not for picking
 skillsEl.addEventListener('contextmenu', ev => ev.preventDefault());
 // while the hand is face down, its header says whose move is playing out
-const WATCH_T = new Set(['act', 'aoe', 'domain', 'clash', 'clashPush', 'summon', 'rct', 'rest', 'core']);
+const WATCH_T = new Set(['act', 'aoe', 'domain', 'clash', 'summon', 'rct', 'rest', 'core']);
 let watchE = null;
 function deckWatch(e) {
   if (!battle || battle.side === null || pickResolve || !e || !WATCH_T.has(e.t) || !F[e.a]) return;

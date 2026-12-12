@@ -30,7 +30,7 @@ function chipsFor(id, f, s) {
   if (D) out.push(['방어력 ' + (D < 0 ? '−' : '+') + Math.abs(D) + '%', D < 0 ? 'warn' : 'on']);
   if (best > 0) out.push(['최강 · 상대 공격력 +' + Math.round(best * 100) + '% 복사', 'hot']);
   // ---- 2. what is up on this fighter right now (a transformation, a charge) ----
-  if (f.dom > 0 && !f.clashWith) out.push(['영역 · ' + f.dom + '턴', 'hot']); // (a clash has its own bar under the HUD)
+  if (f.dom > 0) out.push(['영역 · ' + f.dom + '턴', 'hot']);
   if (simpleOn(f, s)) out.push(['간이영역', 'hot']);
   if (f.amp) out.push(['영역전연', 'hot']);
   if (f.zone > 0) out.push(['크리티컬 존', 'hot']);
