@@ -142,6 +142,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper-hi);outli
 .mm.slim{min-height:56px;padding-block:7px;gap:12px}
 .mm.slim .mm-k{width:40px;height:40px;font-size:24px}
 .mm.slim .mm-t b{font-size:19px}
+.mm.slim .mm-t span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* (V5.2) one short line */
 @media (max-height:700px) and (max-width:520px){.view.home .hole{flex-basis:35vh}}
 .foot{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px var(--gut-r) calc(env(safe-area-inset-bottom,0px) + 12px) var(--gut-l)}
 .pill{height:32px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:12px;font-weight:700;color:var(--moon-2);cursor:pointer}
@@ -680,6 +681,13 @@ body.paused #game::after{content:"멈춤";position:absolute;left:50%;top:38%;z-i
 @keyframes whoIn{from{transform:scale(1.25) rotate(-5deg)}}
 
 .skills{display:grid;gap:8px;max-width:820px;width:100%;justify-self:center;--c:var(--paper)}
+/* (V5.2) off my turn: the hand keeps its space but hides, and the narration sits in it, a little larger */
+.dock.wait .cap,.dock.wait .skills{grid-row:1;grid-column:1}
+.dock.wait .ctrl{grid-row:2;grid-column:1}
+.dock.wait .skills{visibility:hidden}
+.dock.wait .cap{align-self:center;min-height:0}
+.dock.wait .cap .ttl{font-size:17px}
+.dock.wait .cap .txt{font-size:13.5px;-webkit-line-clamp:4}
 .sk-head{display:flex;align-items:center;gap:9px;min-height:36px}
 .sk-face{width:34px;height:34px;border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 50%,transparent)}
 .skills.wait .sk-face{opacity:.35;box-shadow:none}
@@ -967,6 +975,9 @@ body.paused #game::after{content:"멈춤";position:absolute;left:50%;top:38%;z-i
 .upd.top{border:0;background:var(--grain),var(--fiber),linear-gradient(172deg,var(--paper-hi),var(--paper) 46%,var(--paper-lo));color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .upd.top::before{left:-23px;top:22px;width:14px;height:14px;background:var(--cin)}
 .upd.top .upd-v{height:48px;min-width:58px;font-size:22px}
+/* (V5.2) a big update's seal stands out; a beta's label is longer, so smaller */
+.upd.major .upd-v{box-shadow:inset 0 0 0 2px var(--gold),0 0 12px rgba(255,211,107,.35),0 2px 0 rgba(0,0,0,.3)}
+.upd.beta .upd-v{font-size:15px}
 .upd.top .upd-d{color:var(--ink-2)}
 .upd.top .ukc{border-color:var(--ink);background:var(--ink)}
 .upd.top .upd-n{color:var(--ink-2)}
@@ -1001,6 +1012,8 @@ body.lite .view.enter .upd,body.lite .upd-tl.re .upd{animation-duration:.01s!imp
   .cap .ttl{font-size:14px}
   .cap .txt{font-size:12px;-webkit-line-clamp:1}
   .dock:has(.skills:not([hidden]):not(.wait)) .cap{display:none}
+  .dock.wait .cap .ttl{font-size:15px}
+  .dock.wait .cap .txt{font-size:12.5px;-webkit-line-clamp:2}
   .skills.wait .sk-deck{display:none}
   .sk-head{min-height:28px}
   .sk-face{width:28px;height:28px}
@@ -1108,42 +1121,6 @@ body:not(.admin) .ur{display:none}
 /* (V89) 업데이트: an unreleased fighter's name, hidden outside 관리자 모드 */
 body:not(.admin) .un-n,body.admin .un-m{display:none}
 
-/* (V77) 영역 대결: the two halves meet on screen (V89: settled on the spot, no bar) */
-/* (V78) 영역 대결 splash: the two owners' halves slam together from either side, a white seam where they meet, the seal on top */
-#clashSplash{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;--bh:clamp(190px,34vh,320px)}
-#clashSplash .cs-band{position:absolute;left:0;right:0;top:calc(46% - var(--bh) / 2);height:var(--bh)}
-#clashSplash .cs-h{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;opacity:0;color:#fff}
-#clashSplash .cs-h.a{clip-path:polygon(0 0,56% 0,44% 100%,0 100%);background:linear-gradient(100deg,var(--fi) 0%,var(--fc) 46%,color-mix(in srgb,var(--fc) 70%,#fff) 56%);padding-left:3.5%}
-#clashSplash .cs-h.b{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%);background:linear-gradient(-80deg,var(--fi) 0%,var(--fc) 46%,color-mix(in srgb,var(--fc) 70%,#fff) 56%);align-items:flex-end;padding-right:3.5%}
-#clashSplash .cs-pic{flex:none;width:clamp(58px,16vw,150px);aspect-ratio:3/4;background-size:cover;background-color:rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.9);border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
-#clashSplash .cs-tx{display:grid;gap:2px;min-width:0;max-width:36vw}
-#clashSplash .cs-h.b .cs-tx{text-align:right}
-#clashSplash .cs-tx i{font-style:normal;font-family:var(--f-disp);font-size:clamp(20px,5.6vw,50px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.45)}
-#clashSplash .cs-tx b{font-size:clamp(12px,3.3vw,22px);font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.5)}
-#clashSplash .cs-tx small{font-size:clamp(11px,2.8vw,16px);font-weight:800;opacity:.9}
-#clashSplash .cs-seam{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
-#clashSplash .cs-seam line{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 16px #ffd36b)}
-#clashSplash .cs-m{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;opacity:0;text-align:center}
-#clashSplash .cs-k{font-family:var(--f-disp);font-size:clamp(30px,8.4vw,80px);line-height:1;color:#fff;-webkit-text-stroke:1.5px rgba(0,0,0,.6);text-shadow:0 0 22px rgba(255,255,255,.75),0 4px 0 rgba(0,0,0,.6)}
-#clashSplash .cs-t{font-size:clamp(13px,3.4vw,20px);font-weight:900;color:var(--gold);background:rgba(6,5,14,.8);padding:3px 12px;border-radius:3px;border:1px solid rgba(255,211,107,.5)}
-#clashSplash .cs-r{position:absolute;left:50%;top:calc(46% + var(--bh) / 2 + 12px);transform:translateX(-50%);max-width:90vw;box-sizing:border-box;font-size:clamp(11.5px,2.9vw,15px);font-weight:800;color:#fff;background:rgba(6,5,14,.82);padding:6px 12px;border-radius:5px;border:1px solid rgba(255,255,255,.18);text-align:center;opacity:0}
-#clashSplash.go .cs-h.a{animation:csA calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-h.b{animation:csB calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-seam{animation:csSeam calc(2.6s / var(--spd,1)) linear both}
-#clashSplash.go .cs-m{animation:csM calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-r{animation:csR calc(2.6s / var(--spd,1)) var(--ease) both}
-/* side by side on a wide screen: picture, then the words */
-@media (min-aspect-ratio:1/1){#clashSplash .cs-h{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(10px,2vw,20px)}#clashSplash .cs-h.b{flex-direction:row-reverse}#clashSplash .cs-tx{max-width:19vw}#clashSplash .cs-pic{width:clamp(58px,11vw,130px)}#clashSplash .cs-tx i{font-size:clamp(20px,3.4vw,42px)}#clashSplash .cs-k{font-size:clamp(30px,min(6.4vw,10vh),66px)}}
-@keyframes csA{0%{opacity:1;transform:translateX(-75%)}15%{opacity:1;transform:translateX(0)}17%{transform:translateX(-1.2%)}19%{transform:translateX(0)}86%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
-@keyframes csB{0%{opacity:1;transform:translateX(75%)}15%{opacity:1;transform:translateX(0)}17%{transform:translateX(1.2%)}19%{transform:translateX(0)}86%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
-@keyframes csSeam{0%,14%{opacity:0}16%{opacity:1}22%{opacity:.7}30%{opacity:1}86%{opacity:.9}100%{opacity:0}}
-@keyframes csM{0%,18%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}27%{opacity:1;transform:translate(-50%,-50%) scale(.94)}31%{opacity:1;transform:translate(-50%,-50%) scale(1)}86%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-@keyframes csR{0%,30%{opacity:0;transform:translate(-50%,8px)}38%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
-@keyframes csFade{0%,100%{opacity:0}10%,86%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#clashSplash.go .cs-h.a,#clashSplash.go .cs-h.b,#clashSplash.go .cs-seam,#clashSplash.go .cs-r{animation:csFade calc(2.6s / var(--spd,1)) linear both}#clashSplash.go .cs-m{animation:csFade calc(2.6s / var(--spd,1)) linear both;transform:translate(-50%,-50%)}#clashSplash.go .cs-r{transform:translateX(-50%)}}
-body.lite #clashSplash.go .cs-h.a,body.lite #clashSplash.go .cs-h.b,body.lite #clashSplash.go .cs-seam,body.lite #clashSplash.go .cs-r{animation:csFade calc(2.6s / var(--spd,1)) linear both}
-body.lite #clashSplash.go .cs-m{animation:csFade calc(2.6s / var(--spd,1)) linear both;transform:translate(-50%,-50%)}
-body.lite #clashSplash.go .cs-r{transform:translateX(-50%)}
 .plate .gs{margin-bottom:4px} /* (V77) the grade seal stays clear of the chips under it */
 .plate.r .gs{margin-bottom:4px}
 /* (V78) 재규's codex: one box for each of the two */

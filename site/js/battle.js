@@ -50,7 +50,7 @@ async function startBattle(L, opts, seed, picks) {
   battle.ev = battle.res.ev.slice();
   for (const fid of ST.on) F[fid].ringOn = manual && teamOfFighter(fid) === 0 ? 1 : 0;
   // the skill panel keeps its space for the whole fight, so the picture never jumps
-  skillsEl.hidden = !manual;
+  skillsEl.hidden = !manual; dockEl.classList.remove('wait');
   lastFace = null; lastCount = 6;
   if (manual) renderSkills(null);
   $('bTitle').textContent = mode.title + (mode.tags && mode.tags.length ? ' · ' + mode.tags.join(' · ') : '');
@@ -156,8 +156,9 @@ function renderSkills(p) {
   skRow.textContent = ''; skUt.textContent = '';
   skillsEl.classList.remove('picked');
   skillsEl.classList.toggle('wait', !p);
+  dockEl.classList.toggle('wait', !p); // (V5.2) off my turn the hand is hidden and the narration takes its place (it keeps its space, so nothing moves)
   if (!p) {
-    // face down while the other side moves
+    // face down while the other side moves (invisible: they only hold the hand's height)
     $('skWho').textContent = '상대의 차례'; $('skSub').textContent = '부적을 길게 누르면 설명이 나와요';
     const lead = lastFace || (battle && battle.L[0][0]);
     if (lead) { skillsEl.style.setProperty('--c', CSSC[lead]); $('skFace').dataset.c = lead; }
@@ -355,7 +356,7 @@ function showResult(end) {
   showBoard(end);
   { // a replay runs under today's rules: say so when it didn't end the way it was saved
     const sv = mode.kind === 'replay' && mode.saved, off = !!sv && (sv.w !== end.w || sv.turns !== end.turns), note = $('rsNote');
-    if (note) { note.hidden = !off; note.textContent = off ? (sv.v || '이전 버전') + '에서 저장한 기록이에요. 그때와 규칙이 달라져서 지금 규칙으로는 다르게 흘러갔어요.' : ''; }
+    if (note) { note.hidden = !off; note.textContent = off ? (sv.v ? verName(sv.v) : '이전 버전') + '에서 저장한 기록이에요. 그때와 규칙이 달라져서 지금 규칙으로는 다르게 흘러갔어요.' : ''; }
   }
   const tm = mode.kind === 'tour';
   $('bAgain').hidden = tm; $('bTour').hidden = !tm; $('bSim').hidden = tm;

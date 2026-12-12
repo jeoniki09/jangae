@@ -125,7 +125,6 @@ function hideCast() {
   RIKA.hide(); RIKA.busy = false; RIKA.want = undefined; clearShiki();
   clearFx(); clearDecals(); dropSimple(); letterbox(false);
   numsEl.textContent = ''; turntable = null;
-  { const cs = $('clashSplash'); if (cs) { cs.hidden = true; cs.classList.remove('go'); } } // (V77)
 }
 // a camera that circles slowly, close enough that everyone fills the window
 function orbitFit(bodies, o) {

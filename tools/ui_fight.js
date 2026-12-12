@@ -14,13 +14,14 @@ srv.listen(0, '127.0.0.1', async () => {
   await p.goto('http://127.0.0.1:' + srv.address().port + '/', { waitUntil: 'load', timeout: 90000 }); await p.waitForTimeout(1500);
   await p.evaluate(() => window.__step(20, 33));
   await p.evaluate(() => { clock.speed = 4; launch([['gojo'], ['yuta']], null, { kind: 'play', title: '대전', back: 'home', env: 'random', manual: true, tags: [], seed: 1 }); });
-  const t0 = Date.now(); let shotReply = false, shotBar = 0, shotUp = false, done = false;
+  const t0 = Date.now(); let shotReply = false, shotBar = 0, shotWait = false, done = false;
   for (let f = 0; f < 6000 && !done && Date.now() - t0 < 420000; f++) {
     await p.evaluate(() => window.__step(2, 33));
     const st = await p.evaluate(() => { const q = battle && battle.res && battle.res.pending; const up = !!pickResolve && !skillsEl.classList.contains('wait') && !skillsEl.classList.contains('picked');
-      return { up, reply: !!(q && q.reply), opts: q ? q.opts.map(o => o.mv + (o.on ? '' : '-')) : [], bar: !$('clashSplash').hidden, done: battle && battle.done, who: $('skWho').textContent, sub: $('skSub').textContent, barTx: $('clashSplash').innerText.replace(/\n/g, ' / '), p: '' }; });
+      return { up, reply: !!(q && q.reply), opts: q ? q.opts.map(o => o.mv + (o.on ? '' : '-')) : [], bar: $('callout').classList.contains('on') && $('callout').textContent.includes('영역 대결'), wait: $('dock').classList.contains('wait'), done: battle && battle.done, who: $('skWho').textContent, sub: $('skSub').textContent, barTx: [...document.querySelectorAll('#nums .tag')].map(t => t.textContent).join(' / ') + ' | ' + $('cap').innerText.replace(/\n/g, ' / '), p: '' }; });
     if (st.done) { done = true; break; }
-    if (st.bar && shotBar < 2 && f % 10 === 0) { shotBar++; console.log('bar', f, st.barTx, st.p); await p.screenshot({ path: OUT + '/bar' + shotBar + '.png' }); }
+    if (st.bar && shotBar < 2 && f % 4 === 0) { shotBar++; console.log('bar', f, st.barTx, st.p); await p.screenshot({ path: OUT + '/bar' + shotBar + '.png' }); }
+    if (st.wait && !st.up && f > 80 && !shotWait) { shotWait = true; await p.screenshot({ path: OUT + '/wait.png' }); }
     if (!st.up) continue;
     await p.evaluate(() => window.__step(12, 33));
     if (st.reply && !shotReply) { shotReply = true; console.log('REPLY', st.who, '|', st.sub, st.opts); await p.screenshot({ path: OUT + '/reply.png' });

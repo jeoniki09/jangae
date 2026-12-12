@@ -8,7 +8,33 @@ Scripts load in the order listed in `index.html`. They are plain scripts sharing
 a file may use anything from a file listed before it at load time, and anything at all inside
 functions that run later.
 
-## V50 to V89: published straight to this artifact (the repository was out of reach; from V88 the GitHub repository, branch `jangae`, holds the same files)
+## V50 to V5.2: published straight to this artifact (the repository was out of reach; from V88 (5.0) the GitHub repository, branch `jangae`, holds the same files)
+
+**Version numbers (V5.2, the user's rule):** a big update adds 1, a small one 0.1; before the game took its present shape it is 베타 0.x.
+The entries below keep the old V-numbers; this is how they map (`UPDATES[].old` in `js/app/updates.js`, `verName()` turns an old
+label in a saved game into the new one):
+
+| New | Old | New | Old | New | Old |
+|---|---|---|---|---|---|
+| 베타 0.1–0.4 | steps 1–4 (to V28) | V2.0 | V47 (연출 대개편) | V3.4 | V71–V72 |
+| 베타 0.5 | V29–V30 | V2.1 | V48 | V4.0 | V77 (관리자 모드와 미출시 탭) |
+| 베타 0.6 | V31 | V2.2 | V49 | V4.1 | V78 |
+| 베타 0.7 | V32–V33 | V2.3 | V50–V51 | V4.2 | V79 |
+| 베타 0.8 | V34 | V2.4 | V52–V54 | V4.3 | V80–V81 |
+| V1.0 | V35 (3대3 팀전) | V2.5 | V55–V57 | V4.4 | V82–V85 |
+| V1.1 | V43 | V2.6 | V58–V59 | V4.5 | V86 |
+| V1.2 | V44 | V2.7 | V60–V64 | V4.6 | V87 |
+| V1.3 | V45 | V2.8 | V65 | V5.0 | V88 |
+| V1.4 | V46 | V3.0 | V66 (등급·체력·영역 재설계) | V5.1 | V89 |
+| | | V3.1–V3.3 | V67, V68, V69–V70 | V5.2 | this one |
+
+V5.2 (the user's list: the version numbers as above, gathering small updates that belong together; 한길's 크리에이티브 모드 also cuts his domain cooldown to 4; in a fight the hand shows on my turn only, and the narration takes its place otherwise; a shorter line for 업데이트 on the home screen; every fighter's damage down, the strong blows the most (the user picked: max ≥250 −15%, 180–249 −10%, 130–179 −5%, domains too); the 영역 대결 band replaced by something else. PRE recomputed, 10000 per pair):
+- Damage (`MOVES` min/max of every move in a hand, and the summon's `mahoraga`; r5): 한길 용암 양동이 110–140 → 105–135, 피스톤 펀치 145–180 → 130–160, 다이아 검 265–320 → 225–270, 폭탄 블록 310–370 → 265–315; 홍림 정강이 120–150 → 115–145, 고함 115–140 → 110–135, 점프 어퍼컷 225–275 → 190–235, 163의 분노 260–315 → 220–270; 야동 하이힐 135–165 → 130–155, 뽀뽀 180–220 → 160–200, 드레스 회오리 165–210 → 150–190, 여장괴물 강림 330–390 → 280–330; 대도 돈 115–140 → 110–135, 이어폰 135–170 → 130–160, 학폭 175–210 → 160–190; 예성 피지 폭풍 105–150 → 100–145, 고름 레이저 165–210 → 150–190; 제웅 찌르기 115–130 → 110–125, 드릴 140–160 → 135–150, 승천 165–200 → 150–180, 미사일 230–270 → 195–230; 익배 스카ㄱㄱ 110–150 → 105–145, 최홍림 앙잉 120–160 → 115–150; 조바오 드럼통 폭탄 160–200 → 145–180; 재규 규언 소녀 슛 100–145 → 95–140, 재원 슈슈슉 115–150 → 110–145, 콜파머 150–190 → 135–170; 코윤 좌파 레프트 135–170 → 130–160; 동연 역류 130–170 → 125–160; 주환 내려찍기 105–140 → 100–135, 바벨 145–180 → 130–160; 호창 3점슛 115–135 → 110–130, 덩크 165–180 → 150–165 (150–160 would have been a spread of 10; the rule is 15 at least); 형진 문제집 105–140 → 100–135, 수능 140–175 → 135–165; 홍찬 인생샷 140–180 → 125–160; 채호 1등 105–140 → 100–135, 재능 폭발 140–180 → 125–160. Domains' base ranges ×0.85: `voidDmg` 230–290 → 195–245, `toiletDmg` 250–310 → 215–265, `swordDmg` 90–125 → 75–105, `hellDmg` 80–100 → 70–85, `gardenDmg` 65–95 → 55–80 (`domDmgK` 1.2 stays). Moves already out of slot order before (홍림 고함 < 정강이, 야동 회오리 < 뽀뽀, 동연 폭풍 구토 < 토해 내기) are left as they were.
+- 크리에이티브 모드 (`sixEyesDomCd` 4): `domWait(f)` is the turns still to wait — `domCd` counts down from `domCdAfter` (8) as before, and 한길 with `sixEyes` waits only 4 of them, so losing the mode mid-wait puts the full 8 back. Every reader of `domCd` (`canAnswer`, `canDomain`, the reasons on the cards, the AI's 주력 keep) reads `domWait`.
+- The hand (`renderSkills(null)` sets `.dock.wait`): off my turn the hand keeps its grid cell but is `visibility:hidden` (the face-down cards still hold its height, so the dock and the camera never move), and the narration (`.cap`) moves into the same cell, a little larger (4 lines; 2 on a short landscape screen). On my turn it is as before.
+- 영역 대결 (`doClash`): the `#clashSplash` band and its CSS are gone. In the scene: a 「영역 대결」 callout, each owner's odds (「승률 N%」) tagged over his head, both domain spheres, and the seam flashing the two colours by turns, slower and slower, stopping on the winner's (the engine now puts `w` on the `clash` event); `clashWin` then breaks the other one as before.
+- Home: 업데이트's line is `V5.2 · 버전별로 바뀐 점` on one line (`.mm.slim .mm-t span`: 12px, no wrap). 업데이트 screen: `isMajor` seals get a gold ring, `베타` labels are smaller, the undated beta steps are their own group 「베타」, the count is every entry.
+
 
 V50 to V87 were made from this artifact's own files because the GitHub repository could not be reached from the session. So **the files here are newer than the repository's last commit (V49)**. To bring the repository up to date: copy every file of this artifact over the repository's `site/` (read `index.html` without the document skeleton the publish adds around it — the file itself starts with the `<!-- 장애대전 3D ...` comment), then run `node dev/check.js`, `node tools/build.js` and `node dev/manual.js`, and add V50 to V86 to `CLAUDE.md` (V50.1 adds `js/body/motion.js` and V50.3 adds `js/app/feats.js`: copy them too, and add them to the file list there).
 

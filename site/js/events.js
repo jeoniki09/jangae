@@ -219,53 +219,39 @@ function spikeUp(at, h, life) {
   addFx(g, life || 600, p => { const k = p < 0.25 ? EASE.out(p / 0.25) : p > 0.75 ? 1 - (p - 0.75) / 0.25 : 1; g.scale.set(1, Math.max(0.01, k), 1); });
   dust(at, 8, 0.9);
 }
-// (V66) 영역 대결: both domains rise and meet — (V89) and the odds decide at once (clashWin comes next)
+// (V66) 영역 대결: both domains rise and meet — (V5.2) told in the scene, no splash: each owner's odds over his head, the two
+// domains swell into each other, and the seam flickers between their colours like a wheel slowing down until it stops on the
+// winner's (e.w); clashWin then breaks the other one
 async function doClash(e) {
   const A = F[e.a], B = F[e.b];
   if (!A || !B) { hud(e); return wait(300); }
-  const ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]];
-  // (V78) one wide shot of both owners, both domains at once, no flicker of arenas: the splash says whose they are
+  const ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]], pa = e.p == null ? 50 : e.p;
   letterbox(true); A.hold = B.hold = true; A.face = B.pos; B.face = A.pos;
   A.to(P.sign, 280); B.to(P.sign, 280); A.expr('shout', 4200); B.expr('shout', 4200); snd('domain');
   const dAB = dirFrom(A, B), mid = A.pos.clone().lerp(B.pos, 0.5);
   shotFit(mid.clone().add(new V3(0, 1.1, 0)), sideOf(dAB), 0.1, [A.pos, B.pos], { k: 30, fov: 46 });
   go(dimWorld(500, 0.5));
+  callout('', '영역 대결', '#ffd36b', true);
   swirl(A.chestPos(), [FXC(A.id), 0xffffff], 60, 2.4, 0.9); swirl(B.chestPos(), [FXC(B.id), 0xffffff], 60, 2.4, 0.9);
-  const sp = clashSplash(A.id, B.id, e.p);
   await wait(380);
   snd('boom'); camShake(0.5);
-  // each domain swells from its owner; where they meet, a crackling wall between them
-  domainSphere(A.chestPos(), ca, 1600, 6, 0.9); domainSphere(B.chestPos(), cb, 1600, 6, 0.9);
-  await wait(420);
-  const seam = mid.clone().setY(1.2);
-  for (let i = 0; i < 6; i++) {
-    const c = i % 2 ? ca : cb;
-    ring(seam, c, 0.3, 2.0 + i * 0.25, 420, dAB); sparks(seam, [c, 0xffffff], 12, 0.7);
-    if (!REDUCE) camShake(0.18);
-    snd(i % 2 ? 'zap' : 'tick'); await wait(170);
+  domainSphere(A.chestPos(), ca, 2300, 6, 0.9); domainSphere(B.chestPos(), cb, 2300, 6, 0.9);
+  tag(A, '승률 ' + pa + '%', CSSC[A.id], 30); tag(B, '승률 ' + (100 - pa) + '%', CSSC[B.id], 30); // (short: a wide shot puts the owners near the edges)
+  await wait(360);
+  // the seam: the two colours take turns, slower and slower, and the last flash is the winner's
+  const seam = mid.clone().setY(1.2), win = e.w === B.id ? 1 : 0, steps = REDUCE ? 4 : 9;
+  for (let i = 0; i < steps; i++) {
+    const side = (win + steps - 1 - i) % 2, c = side ? cb : ca, last = i === steps - 1;
+    ring(seam, c, 0.3, last ? 3.0 : 1.8 + i * 0.12, last ? 520 : 300, dAB); sparks(seam, [c, 0xffffff], last ? 24 : 8, last ? 1.1 : 0.6);
+    if (!REDUCE && last) camShake(0.35);
+    snd(last ? 'boom' : side ? 'zap' : 'tick');
+    if (!last) await wait(REDUCE ? 160 : 70 + i * i * 9);
   }
-  shock(seam, 0xffffff, 2.6, 520); snd('boom');
-  await sp;
+  shock(seam, win ? cb : ca, 2.6, 520);
   hud(e);
-  await wait(300);
+  await wait(320);
   go(A.stance(300)); go(B.stance(300));
   letterbox(false); A.hold = B.hold = false; camFree(3);
-}
-// (V78) 영역 대결 splash: each owner's half (picture, domain, name) slams in from its own side; the seal lands on the seam
-// pa: the caster a's odds in % (V89 즉시 판정)
-async function clashSplash(a, b, pa) {
-  const box = $('clashSplash'); if (!box) return;
-  const L = teamOfFighter(a) === 0 ? a : b, R = L === a ? b : a;
-  for (const [cls, id] of [['a', L], ['b', R]]) {
-    const h = box.querySelector('.cs-h.' + cls), nm = DOMAIN_NAME[DOMAIN[id]];
-    h.style.setProperty('--fc', CSSC[id]); h.style.setProperty('--fi', FX[id].ink);
-    const pic = h.querySelector('.cs-pic'); pic.dataset.c = id; pic.style.backgroundPosition = FX[id].face || '50% 30%';
-    h.querySelector('i').textContent = '영역전개'; h.querySelector('b').textContent = nm[1]; h.querySelector('small').textContent = names[id];
-  }
-  const pL = L === a ? pa : 100 - pa;
-  box.querySelector('.cs-r').textContent = '즉시 판정 · 이길 확률 ' + shortOf(L) + ' ' + pL + '% : ' + (100 - pL) + '% ' + shortOf(R); // (V89)
-  box.hidden = false; box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
-  try { await wait(2600); } finally { box.classList.remove('go'); box.hidden = true; }
 }
 // (V66) one side wins the clash: the other domain shatters and only the winner's world stays (V89: its first blow comes next)
 async function doClashWin(e) {

@@ -151,6 +151,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper-hi);outli
 .mm.slim{min-height:56px;padding-block:7px;gap:12px}
 .mm.slim .mm-k{width:40px;height:40px;font-size:24px}
 .mm.slim .mm-t b{font-size:19px}
+.mm.slim .mm-t span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* (V5.2) one short line */
 @media (max-height:700px) and (max-width:520px){.view.home .hole{flex-basis:35vh}}
 .foot{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px var(--gut-r) calc(env(safe-area-inset-bottom,0px) + 12px) var(--gut-l)}
 .pill{height:32px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:12px;font-weight:700;color:var(--moon-2);cursor:pointer}
@@ -689,6 +690,13 @@ body.paused #game::after{content:"멈춤";position:absolute;left:50%;top:38%;z-i
 @keyframes whoIn{from{transform:scale(1.25) rotate(-5deg)}}
 
 .skills{display:grid;gap:8px;max-width:820px;width:100%;justify-self:center;--c:var(--paper)}
+/* (V5.2) off my turn: the hand keeps its space but hides, and the narration sits in it, a little larger */
+.dock.wait .cap,.dock.wait .skills{grid-row:1;grid-column:1}
+.dock.wait .ctrl{grid-row:2;grid-column:1}
+.dock.wait .skills{visibility:hidden}
+.dock.wait .cap{align-self:center;min-height:0}
+.dock.wait .cap .ttl{font-size:17px}
+.dock.wait .cap .txt{font-size:13.5px;-webkit-line-clamp:4}
 .sk-head{display:flex;align-items:center;gap:9px;min-height:36px}
 .sk-face{width:34px;height:34px;border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 50%,transparent)}
 .skills.wait .sk-face{opacity:.35;box-shadow:none}
@@ -976,6 +984,9 @@ body.paused #game::after{content:"멈춤";position:absolute;left:50%;top:38%;z-i
 .upd.top{border:0;background:var(--grain),var(--fiber),linear-gradient(172deg,var(--paper-hi),var(--paper) 46%,var(--paper-lo));color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .upd.top::before{left:-23px;top:22px;width:14px;height:14px;background:var(--cin)}
 .upd.top .upd-v{height:48px;min-width:58px;font-size:22px}
+/* (V5.2) a big update's seal stands out; a beta's label is longer, so smaller */
+.upd.major .upd-v{box-shadow:inset 0 0 0 2px var(--gold),0 0 12px rgba(255,211,107,.35),0 2px 0 rgba(0,0,0,.3)}
+.upd.beta .upd-v{font-size:15px}
 .upd.top .upd-d{color:var(--ink-2)}
 .upd.top .ukc{border-color:var(--ink);background:var(--ink)}
 .upd.top .upd-n{color:var(--ink-2)}
@@ -1010,6 +1021,8 @@ body.lite .view.enter .upd,body.lite .upd-tl.re .upd{animation-duration:.01s!imp
   .cap .ttl{font-size:14px}
   .cap .txt{font-size:12px;-webkit-line-clamp:1}
   .dock:has(.skills:not([hidden]):not(.wait)) .cap{display:none}
+  .dock.wait .cap .ttl{font-size:15px}
+  .dock.wait .cap .txt{font-size:12.5px;-webkit-line-clamp:2}
   .skills.wait .sk-deck{display:none}
   .sk-head{min-height:28px}
   .sk-face{width:28px;height:28px}
@@ -1117,42 +1130,6 @@ body:not(.admin) .ur{display:none}
 /* (V89) 업데이트: an unreleased fighter's name, hidden outside 관리자 모드 */
 body:not(.admin) .un-n,body.admin .un-m{display:none}
 
-/* (V77) 영역 대결: the two halves meet on screen (V89: settled on the spot, no bar) */
-/* (V78) 영역 대결 splash: the two owners' halves slam together from either side, a white seam where they meet, the seal on top */
-#clashSplash{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;--bh:clamp(190px,34vh,320px)}
-#clashSplash .cs-band{position:absolute;left:0;right:0;top:calc(46% - var(--bh) / 2);height:var(--bh)}
-#clashSplash .cs-h{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;opacity:0;color:#fff}
-#clashSplash .cs-h.a{clip-path:polygon(0 0,56% 0,44% 100%,0 100%);background:linear-gradient(100deg,var(--fi) 0%,var(--fc) 46%,color-mix(in srgb,var(--fc) 70%,#fff) 56%);padding-left:3.5%}
-#clashSplash .cs-h.b{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%);background:linear-gradient(-80deg,var(--fi) 0%,var(--fc) 46%,color-mix(in srgb,var(--fc) 70%,#fff) 56%);align-items:flex-end;padding-right:3.5%}
-#clashSplash .cs-pic{flex:none;width:clamp(58px,16vw,150px);aspect-ratio:3/4;background-size:cover;background-color:rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.9);border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
-#clashSplash .cs-tx{display:grid;gap:2px;min-width:0;max-width:36vw}
-#clashSplash .cs-h.b .cs-tx{text-align:right}
-#clashSplash .cs-tx i{font-style:normal;font-family:var(--f-disp);font-size:clamp(20px,5.6vw,50px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.45)}
-#clashSplash .cs-tx b{font-size:clamp(12px,3.3vw,22px);font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.5)}
-#clashSplash .cs-tx small{font-size:clamp(11px,2.8vw,16px);font-weight:800;opacity:.9}
-#clashSplash .cs-seam{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
-#clashSplash .cs-seam line{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 16px #ffd36b)}
-#clashSplash .cs-m{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;opacity:0;text-align:center}
-#clashSplash .cs-k{font-family:var(--f-disp);font-size:clamp(30px,8.4vw,80px);line-height:1;color:#fff;-webkit-text-stroke:1.5px rgba(0,0,0,.6);text-shadow:0 0 22px rgba(255,255,255,.75),0 4px 0 rgba(0,0,0,.6)}
-#clashSplash .cs-t{font-size:clamp(13px,3.4vw,20px);font-weight:900;color:var(--gold);background:rgba(6,5,14,.8);padding:3px 12px;border-radius:3px;border:1px solid rgba(255,211,107,.5)}
-#clashSplash .cs-r{position:absolute;left:50%;top:calc(46% + var(--bh) / 2 + 12px);transform:translateX(-50%);max-width:90vw;box-sizing:border-box;font-size:clamp(11.5px,2.9vw,15px);font-weight:800;color:#fff;background:rgba(6,5,14,.82);padding:6px 12px;border-radius:5px;border:1px solid rgba(255,255,255,.18);text-align:center;opacity:0}
-#clashSplash.go .cs-h.a{animation:csA calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-h.b{animation:csB calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-seam{animation:csSeam calc(2.6s / var(--spd,1)) linear both}
-#clashSplash.go .cs-m{animation:csM calc(2.6s / var(--spd,1)) var(--ease) both}
-#clashSplash.go .cs-r{animation:csR calc(2.6s / var(--spd,1)) var(--ease) both}
-/* side by side on a wide screen: picture, then the words */
-@media (min-aspect-ratio:1/1){#clashSplash .cs-h{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(10px,2vw,20px)}#clashSplash .cs-h.b{flex-direction:row-reverse}#clashSplash .cs-tx{max-width:19vw}#clashSplash .cs-pic{width:clamp(58px,11vw,130px)}#clashSplash .cs-tx i{font-size:clamp(20px,3.4vw,42px)}#clashSplash .cs-k{font-size:clamp(30px,min(6.4vw,10vh),66px)}}
-@keyframes csA{0%{opacity:1;transform:translateX(-75%)}15%{opacity:1;transform:translateX(0)}17%{transform:translateX(-1.2%)}19%{transform:translateX(0)}86%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
-@keyframes csB{0%{opacity:1;transform:translateX(75%)}15%{opacity:1;transform:translateX(0)}17%{transform:translateX(1.2%)}19%{transform:translateX(0)}86%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
-@keyframes csSeam{0%,14%{opacity:0}16%{opacity:1}22%{opacity:.7}30%{opacity:1}86%{opacity:.9}100%{opacity:0}}
-@keyframes csM{0%,18%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}27%{opacity:1;transform:translate(-50%,-50%) scale(.94)}31%{opacity:1;transform:translate(-50%,-50%) scale(1)}86%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-@keyframes csR{0%,30%{opacity:0;transform:translate(-50%,8px)}38%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
-@keyframes csFade{0%,100%{opacity:0}10%,86%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#clashSplash.go .cs-h.a,#clashSplash.go .cs-h.b,#clashSplash.go .cs-seam,#clashSplash.go .cs-r{animation:csFade calc(2.6s / var(--spd,1)) linear both}#clashSplash.go .cs-m{animation:csFade calc(2.6s / var(--spd,1)) linear both;transform:translate(-50%,-50%)}#clashSplash.go .cs-r{transform:translateX(-50%)}}
-body.lite #clashSplash.go .cs-h.a,body.lite #clashSplash.go .cs-h.b,body.lite #clashSplash.go .cs-seam,body.lite #clashSplash.go .cs-r{animation:csFade calc(2.6s / var(--spd,1)) linear both}
-body.lite #clashSplash.go .cs-m{animation:csFade calc(2.6s / var(--spd,1)) linear both;transform:translate(-50%,-50%)}
-body.lite #clashSplash.go .cs-r{transform:translateX(-50%)}
 .plate .gs{margin-bottom:4px} /* (V77) the grade seal stays clear of the chips under it */
 .plate.r .gs{margin-bottom:4px}
 /* (V78) 재규's codex: one box for each of the two */
@@ -1182,15 +1159,6 @@ body.lite #clashSplash.go .cs-r{transform:translateX(-50%)}
     <div class="mid"><span class="vs">VS</span><span class="turn" id="turn">1턴</span><span class="where" id="where"></span></div>
     <div class="side r" id="hudR"></div>
   </header>
-  <div id="clashSplash" hidden aria-hidden="true">
-    <div class="cs-band">
-      <div class="cs-h a"><span class="cs-pic pic"></span><span class="cs-tx"><i></i><b></b><small></small></span></div>
-      <div class="cs-h b"><span class="cs-pic pic"></span><span class="cs-tx"><i></i><b></b><small></small></span></div>
-      <svg class="cs-seam" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="56" y1="-4" x2="44" y2="104" vector-effect="non-scaling-stroke"/></svg>
-    </div>
-    <div class="cs-m"><span class="cs-k">VS</span><span class="cs-t">영역 대결</span></div>
-    <div class="cs-r"></div>
-  </div>
   <div id="callout" aria-hidden="true"><span class="ck"></span><span class="ckr"></span></div>
   <div id="cutin" hidden aria-hidden="true">
     <div class="band"><div class="cimg pic"></div><div class="ctext"><span class="cj"></span><span class="ckr"></span></div></div>
@@ -1241,7 +1209,7 @@ body.lite #clashSplash.go .cs-r{transform:translateX(-50%)}
   <!-- ============ menus: the 3D stage shows through each screen's window ============ -->
   <section class="view home" id="vHome" aria-labelledby="homeTitle">
     <div class="hole">
-      <p class="ver" id="homeVer">V89</p>
+      <p class="ver" id="homeVer">V5.2</p>
       <div class="home-t">
         <p class="brush" lang="ja" aria-hidden="true">障礙大戰<span class="seal">立體</span></p>
         <h1 id="homeTitle">장애대전</h1>
@@ -2362,10 +2330,10 @@ const CHAR = {
 const MOVES = {
   // 고죠 사토루
   strike:     { cost: 0,  min: 85,  max: 105, bf: true },
-  blue:       { cost: 25, min: 110,  max: 140,  block: 0.30 },    // the target is burned out (술식 소진) for its next action blueBurn of the time
-  red:        { cost: 35, min: 145,  max: 180, block: 0.20 },
-  purple:     { cost: 40, min: 265, max: 320, block: 0.10 },
-  selfPurple: { cost: 60, min: 310, max: 370, block: 0.10 },   // 자폭 허식 「자」: cannot be dodged, may hurt 고죠 too
+  blue:       { cost: 25, min: 105,  max: 135,  block: 0.30 },    // the target is burned out (술식 소진) for its next action blueBurn of the time
+  red:        { cost: 35, min: 130,  max: 160, block: 0.20 },
+  purple:     { cost: 40, min: 225, max: 270, block: 0.10 },
+  selfPurple: { cost: 60, min: 265, max: 315, block: 0.10 },   // 자폭 허식 「자」: cannot be dodged, may hurt 고죠 too
   // 료멘 스쿠나
   claw:       { cost: 0,  min: 200, max: 200 },   // (V66) 하율's only blow: always 200, and nothing can stop or soften it (hit: fixed)
   dismantle:  { cost: 20, min: 165,  max: 220, block: 0.30 },
@@ -2375,10 +2343,10 @@ const MOVES = {
   tool:       { cost: 0,  min: 35,  max: 65 },    // 주구: follow-up right after 스쿠나's own attack; 무하한 can't block it
   angying:    { cost: 0,  min: 50,  max: 70,  block: 0.40 },   // 큰 놈 사냥 (홍림, not giant): an extra 「앙잉..」 blow after each attack of his turn
   // 옷코츠 유타
-  slash:      { cost: 0,  min: 120, max: 150,  block: 0.40, bf: true },
-  speech:     { cost: 20, min: 115,  max: 140,  block: 0.30 },   // 주언 「움직이지 마」: a blast of voice that binds the target to strikes and 반전술식, and hurts 유타's throat
-  rika:       { cost: 40, min: 225, max: 275, block: 0.20 },
-  beam:       { cost: 50, min: 260, max: 315, block: 0.10 },   // 순애: only while 리카 is fully manifested
+  slash:      { cost: 0,  min: 115, max: 145,  block: 0.40, bf: true },
+  speech:     { cost: 20, min: 110,  max: 135,  block: 0.30 },   // 주언 「움직이지 마」: a blast of voice that binds the target to strikes and 반전술식, and hurts 유타's throat
+  rika:       { cost: 40, min: 190, max: 235, block: 0.20 },
+  beam:       { cost: 50, min: 220, max: 270, block: 0.10 },   // 순애: only while 리카 is fully manifested
   copy:       { cost: 35, min: 0,   max: 0 },     // 카피: only while 리카 is fully manifested; the copied technique's damage ×2 (max 500)
   // 나나미 켄토
   blunt:      { cost: 0,  min: 85,  max: 110, block: 0.40, bf: true },   // (V77) 야동's basic: 립스틱 바르기
@@ -2387,16 +2355,16 @@ const MOVES = {
   rope:       { cost: 0,  min: 50,  max: 75, bf: true }, // 주구 「흑승」: right after 나나미's own attack, 3 per battle; ignores every defence; can black-flash
   // (V66) 야동: wants to be a woman — the dress turns her, stage by stage, into a 여장괴물
   bag:        { cost: 0,  min: 85,  max: 110,  block: 0.40, bf: true },  // 핸드백 후리기
-  heel:       { cost: 15, min: 135, max: 165, block: 0.30 },            // 하이힐 찍기: may stop the target a turn (heelStun)
-  kiss:       { cost: 40, min: 180, max: 220, block: 0.20 },            // 뽀뽀 세례: kissDrain of what lands comes back as HP; kissCd
-  twirl:      { cost: 35, min: 165, max: 210, block: 0.20 },            // 드레스 회오리: every enemy, may stop them (twirlStun); twirlCd
-  monster:    { cost: 50, min: 330, max: 390, block: 0.10 },            // 여장괴물 강림: from stage monsterAt; through every damage cut; monsterCd
+  heel:       { cost: 15, min: 130, max: 155, block: 0.30 },            // 하이힐 찍기: may stop the target a turn (heelStun)
+  kiss:       { cost: 40, min: 160, max: 200, block: 0.20 },            // 뽀뽀 세례: kissDrain of what lands comes back as HP; kissCd
+  twirl:      { cost: 35, min: 150, max: 190, block: 0.20 },            // 드레스 회오리: every enemy, may stop them (twirlStun); twirlCd
+  monster:    { cost: 50, min: 280, max: 330, block: 0.10 },            // 여장괴물 강림: from stage monsterAt; through every damage cut; monsterCd
   // (V66) 제웅: the pointy cheekbones (no more 광대 자국)
   butt:       { cost: 0,  min: 70,  max: 95, block: 0.40, bf: true },  // 광대 박치기
-  poke:       { cost: 10, min: 115, max: 130, block: 0.30 },            // 뾰족 광대 찌르기: through the target's own damage cut
-  drill:      { cost: 25, min: 140, max: 160, block: 0.20 },            // 광대 드릴: the target takes drillCut more for drillTurns of its turns
-  rise:       { cost: 45, min: 165, max: 200, block: 0.10 },            // 광대 승천: may stop the target a turn (riseStun)
-  missile:    { cost: 60, min: 230, max: 270, block: 0.10 },            // 광대 미사일: missileCd
+  poke:       { cost: 10, min: 110, max: 125, block: 0.30 },            // 뾰족 광대 찌르기: through the target's own damage cut
+  drill:      { cost: 25, min: 135, max: 150, block: 0.20 },            // 광대 드릴: the target takes drillCut more for drillTurns of its turns
+  rise:       { cost: 45, min: 150, max: 180, block: 0.10 },            // 광대 승천: may stop the target a turn (riseStun)
+  missile:    { cost: 60, min: 195, max: 230, block: 0.10 },            // 광대 미사일: missileCd
   // 쿠기사키 노바라 (추령주법) — before V66
   hammer:     { cost: 0,  min: 50,  max: 75,  block: 0.40, bf: true }, // a hit drives 1 nail in
   nail:       { cost: 20, min: 75,  max: 105,  block: 0.30 },   // 못 박기: a hit leaves 3 nails in the target
@@ -2404,63 +2372,63 @@ const MOVES = {
   resonance:  { cost: 45, min: 125,  max: 170 },   // 「공명」: straw doll + the nails in the target (+resNail each, all used up); ignores every defence
   // 후시구로 토우지 (천여주박: every move is the body or a cursed tool, so nothing costs 주력 — cooldowns instead)
   fist:       { cost: 0,  min: 80, max: 105, block: 0.40 },  // no 크리티컬: it takes cursed energy
-  cloud:      { cost: 0,  min: 175, max: 210, block: 0.20 },  // 유운: a three-section staff that hits as hard as its wielder
-  soul:       { cost: 0,  min: 115, max: 140, block: 0.30 },  // 석혼도: cuts the soul, so damage reduction (진화·적응·완전현현·…) doesn't help
-  spear:      { cost: 0,  min: 135, max: 170 },               // 천역모: cancels techniques on contact — 무하한 can't stop it (nor 토우지's next blow), the target burns out
+  cloud:      { cost: 0,  min: 160, max: 190, block: 0.20 },  // 유운: a three-section staff that hits as hard as its wielder
+  soul:       { cost: 0,  min: 110, max: 135, block: 0.30 },  // 석혼도: cuts the soul, so damage reduction (진화·적응·완전현현·…) doesn't help
+  spear:      { cost: 0,  min: 130, max: 160 },               // 천역모: cancels techniques on contact — 무하한 can't stop it (nor 토우지's next blow), the target burns out
   // 익배: 아으 (his strike), 안궁금해 (seals the target's next technique), 스카ㄱㄱ (a "study café" that is really a PC방: the target loses a turn),
   // 가스라이팅 (대하율 fights in his place for TUNE.gaslightTurns of his turns), and 대하율's blow: 하율's basic (겨드랑이 펀치) at twice its damage, no 크리티컬 (engine id stays 'mahoraga')
   mstrike:    { cost: 0,  min: 65, max: 90,  block: 0.40, bf: true },
   nocare:     { cost: 15, min: 90, max: 120, block: 0.30 },
-  pcbang:     { cost: 45, min: 110, max: 150, block: 0.20 },
+  pcbang:     { cost: 45, min: 105, max: 145, block: 0.20 },
   gaslight:   { cost: 35, min: 0,   max: 0 },
-  mahoraga:   { cost: 0,  min: 120, max: 160, block: 0.40 },
+  mahoraga:   { cost: 0,  min: 115, max: 150, block: 0.40 },
   // 조바오 (돌연변이 주해): 판다 핵 by default, 고릴라 핵 for a few turns, and a spare core that gets him back up once
   paw:        { cost: 0,  min: 65,  max: 95,  block: 0.40, bf: true },
   belly:      { cost: 15, min: 95, max: 125, block: 0.30 },   // 배치기: may knock the target off its feet for a turn
   gorilla:    { cost: 25, min: 0,   max: 0 },                  // 고릴라 핵: switch cores, then a punch at once
-  drum:       { cost: 40, min: 160, max: 200, block: 0.20 },   // 드러밍 비트 (고릴라 핵 only): the impact passes through guard and 무하한's cut
+  drum:       { cost: 40, min: 145, max: 180, block: 0.20 },   // 드러밍 비트 (고릴라 핵 only): the impact passes through guard and 무하한's cut
   // 카시모 하예성: his cursed energy carries a charge — 여의봉 leaves 전하 in what it hits, 방전 follows it home
   rod:        { cost: 0,  min: 60,  max: 85,  block: 0.40, bf: true }, // 여의봉: a landed blow leaves 1 전하 (3 at most)
   bolt:       { cost: 35, min: 60,  max: 90, block: 0.30 },   // 방전: +boltPer for every 전하 in the target (all used up); a full charge stops it a turn; 천여주박 can't slip it
   amber:      { cost: 0,  min: 0,   max: 0 },                  // 환수호박: once — the body turns into lightning, then breaks
-  thunder:    { cost: 35, min: 165, max: 210, block: 0.10 },   // 뇌격 (환수호박 only): as fast as light — 육안 can't read it, 무하한 can't slow it, nobody slips it
-  wave:       { cost: 25, min: 105, max: 150, block: 0.20 },   // 전자파 (환수호박 only): every enemy, 1 전하 each
+  thunder:    { cost: 35, min: 150, max: 190, block: 0.10 },   // 뇌격 (환수호박 only): as fast as light — 육안 can't read it, 무하한 can't slow it, nobody slips it
+  wave:       { cost: 25, min: 100, max: 145, block: 0.20 },   // 전자파 (환수호박 only): every enemy, 1 전하 each
   // 동연 스구루 (주령조술): curses swallowed earlier come out to fight; some shield him
   gfist:      { cost: 0,  min: 40,  max: 70, block: 0.40, bf: true }, // 체술
   curse:      { cost: 35, min: 80, max: 105, block: 0.30 },   // 주령 방출: one curse from his stock — it strikes, then stays out and keeps biting
   bite:       { cost: 0,  min: 25,  max: 40,  block: 0.30 },   // a released curse's own attack, after each of 동연's actions
   horde:      { cost: 40, min: 45,  max: 80,  block: 0.20 },   // 주령 떼: two curses burst out over every enemy, and stay out biting
-  uzumaki:    { cost: 25, min: 130, max: 170, block: 0.10 },   // 극번 「감마」: every curse he holds, stock and released, wound into one blow (+uzuPer each)
+  uzumaki:    { cost: 25, min: 125, max: 160, block: 0.10 },   // 극번 「감마」: every curse he holds, stock and released, wound into one blow (+uzuPer each)
   // 정죠고
   jfist:      { cost: 0,  min: 45,  max: 65, block: 0.40, bf: true }, // 체술: fists wreathed in fire
   insects:    { cost: 5, min: 80, max: 105, block: 0.30 },   // 화충: ember insects: 화상 that lasts insectAdd turns longer (scaldMax at most)
-  erupt:      { cost: 35, min: 105, max: 140, block: 0.20 },   // 화산: the ground under the target erupts (화상)
-  meteor:     { cost: 30, min: 145, max: 180, block: 0.10 },   // 극번 「운」: a meteor out of the sky (화상), meteorCd own turns before the next
+  erupt:      { cost: 35, min: 100, max: 135, block: 0.20 },   // 화산: the ground under the target erupts (화상)
+  meteor:     { cost: 30, min: 130, max: 160, block: 0.10 },   // 극번 「운」: a meteor out of the sky (화상), meteorCd own turns before the next
   // 형진 (공부): every technique he uses moves his 공부 단계 up 1–3 (TUNE.studySkill)
   pen:        { cost: 0,  min: 55, max: 80,  block: 0.40, bf: true }, // 샤프 찌르기
   quiz:       { cost: 25, min: 80, max: 110, block: 0.30 },   // 쪽지 시험: the target may burn out (quizBurn); the cheap way to study
-  book:       { cost: 35, min: 105, max: 140, block: 0.20 },   // 문제집 내려치기
-  exam:       { cost: 50, min: 140, max: 175, block: 0.10 },   // 수능 한 방: examCd own turns before the next
+  book:       { cost: 35, min: 100, max: 135, block: 0.20 },   // 문제집 내려치기
+  exam:       { cost: 50, min: 135, max: 165, block: 0.10 },   // 수능 한 방: examCd own turns before the next
   // 호창 (농구)
   dribble:    { cost: 0,  min: 60, max: 80,  block: 0.40, bf: true }, // (V77) 4급 caps // 드리블 돌파: a landed one fills 주력 (속공)
   cross:      { cost: 35, min: 90, max: 110,  block: 0.30 },   // 크로스오버: the target's ankles go (crossStun: stopped a turn)
-  three:      { cost: 30, min: 115, max: 135, block: 0.20 },   // 3점슛: threeCrit of the time it's all net (×threeMult)
-  dunk:       { cost: 25, min: 165, max: 180, block: 0.10 },   // 덩크: dunkCd own turns before the next
+  three:      { cost: 30, min: 110, max: 130, block: 0.20 },   // 3점슛: threeCrit of the time it's all net (×threeMult)
+  dunk:       { cost: 25, min: 150, max: 165, block: 0.10 },   // 덩크: dunkCd own turns before the next
   // 홍찬 (거울 셀카)
   stick:      { cost: 0,  min: 55, max: 80,  block: 0.40, bf: true }, // 셀카봉 휘두르기
   flash:      { cost: 25, min: 85, max: 105,  block: 0.30 },   // 플래시 셀카: may stop the target a turn (flashStun)
   mirror:     { cost: 10, min: 0,   max: 0 },                  // 거울 셀카: the next single blow at him is cut and part of it goes back (a technique far more than a basic)
-  shot:       { cost: 35, min: 140, max: 180, block: 0.10 },   // 인생샷: shotCd own turns before the next
+  shot:       { cost: 35, min: 125, max: 160, block: 0.10 },   // 인생샷: shotCd own turns before the next
   // 채호 (재능충): talentP of his blows come out brilliant (×talentMult)
   tap:        { cost: 0,  min: 55, max: 80,  block: 0.40, bf: true }, // 대충 툭
   copycat:    { cost: 15, min: 80, max: 105, block: 0.30 },   // 한 번 보고 따라 하기
-  first:      { cost: 25, min: 105, max: 140, block: 0.20 },   // 공부 안 해도 1등: the target may burn out (firstBurn)
-  prodigy:    { cost: 35, min: 140, max: 180, block: 0.10 },   // 재능 폭발: prodigyCd own turns before the next
+  first:      { cost: 25, min: 100, max: 135, block: 0.20 },   // 공부 안 해도 1등: the target may burn out (firstBurn)
+  prodigy:    { cost: 35, min: 125, max: 160, block: 0.10 },   // 재능 폭발: prodigyCd own turns before the next
   // (V77) 코윤: 왼손 잽, 독 묻히기 (독 stacks), 재산몰수 (takes 주력), 좌파 레프트 (harder for every 독 stack); 왼손 카운터 after 브레인 악셀
   jab:        { cost: 0,  min: 60, max: 80,  block: 0.40, bf: true },
   poison:     { cost: 15, min: 80, max: 105, block: 0.30 },
   seize:      { cost: 25, min: 90, max: 120, block: 0.20 },
-  lefthook:   { cost: 35, min: 135, max: 170, block: 0.10 },
+  lefthook:   { cost: 35, min: 130, max: 160, block: 0.10 },
   counter:    { cost: 0,  min: 75, max: 95 },
   // (V77) 재규: 규언's (G) and 재원's (J) version of each move
   liftG:      { cost: 0,  min: 40, max: 65,  block: 0.40, bf: true },   // 리프팅 0~5개
@@ -2468,9 +2436,9 @@ const MOVES = {
   passG:      { cost: 10, min: 60, max: 90,  block: 0.30 },             // 패스: 삑사리
   passJ:      { cost: 15, min: 90, max: 120, block: 0.30 },             // 패스: 완벽 (규언 AURA +passAura)
   dribG:      { cost: 15, min: 80, max: 115, block: 0.20 },             // 드리블: 어어? (dribGBurn: the target is baffled)
-  dribJ:      { cost: 20, min: 115, max: 150, block: 0.20 },            // 드리블: 슈슈슉 (past the target's own defence)
-  shootG:     { cost: 25, min: 100, max: 145, block: 0.10 },             // 슛: 소녀 슛
-  shootJ:     { cost: 35, min: 150, max: 190, block: 0.10 }             // 슛: 콜파머 슛 (shootStun; shootCd)
+  dribJ:      { cost: 20, min: 110, max: 145, block: 0.20 },            // 드리블: 슈슈슉 (past the target's own defence)
+  shootG:     { cost: 25, min: 95, max: 140, block: 0.10 },             // 슛: 소녀 슛
+  shootJ:     { cost: 35, min: 135, max: 170, block: 0.10 }             // 슛: 콜파머 슛 (shootStun; shootCd)
 };
 const SHIKI = {
   // 대하율 (익배's 가스라이팅): a summon with its own HP that acts after 익배 every turn while it is out; threat: how keen an enemy is to go after it
@@ -2500,11 +2468,11 @@ const TUNE = {
   domBuffTurns: 5, domBuffDmg: 1.15,
   clashAnswer: 0.85, clashCe: 0.002, clashP: [0.1, 0.9], clashMinP: 0.4,
   swordAtk: 0, swordSelfDef: 0.45, swordSelfAtk: 0.15, peeAtk: 0.15, peeDef: 0.15, peeMax: 5, hellBack: 0.25, gardenCost: 2, // (V77) 소인국: 홍림 himself +45% def, +15% atk; 오줌받아라: 젖음 stacks (−15% atk and def each, peeMax; V87 from −12%), no healing // (V68) 오줌: a stack of −15% attack or −15% defence each of her turns; 밤샘 피시방: enemies pay gardenCost × 주력
-  toiletDmg: [250, 310], hellHits: 3, hellDmg: [80, 100],
+  toiletDmg: [215, 265], hellHits: 3, hellDmg: [70, 85],
   teamTurns: true,                              // each side gets one action per turn and a pair's members take turns
   spShare: true,                                // (V77) a 3-member side with one 특급: the 특급 takes every other turn of its side
   defCap: 0.9,                                  // (V77) all defence together: 90% at most
-  voidStun: 5, voidDmg: [230, 290],              // 모루 지옥 (V66): every enemy stopped while it is open + a little damage
+  voidStun: 5, voidDmg: [195, 245],              // 모루 지옥 (V66): every enemy stopped while it is open + a little damage
   shrineHits: 5, shrineDmg: [85, 115], shrineDrain: 30,  // 복마어주자: 4 slashes on every enemy, and the stench takes shrineDrain 주력 from each
   blueBurn: 0, gojoBurn: 0.35, // (V77) every technique of 한길's: the target's next action is a basic gojoBurn of the time
   toolUses: 3, toolStun: 0.25,                  // 주구: 3 uses, swung right after an attack (how often: AI.sukuna.tool); a landed hit stops the target 1 turn some of the time
@@ -2512,6 +2480,7 @@ const TUNE = {
   worldProc: 0.05,                              // 해/팔 turn into 세계를 가르는 참격 5% of the time (free, and it doesn't start the cooldown)
   sixEyesCut: 0.15,                             // 크리에이티브 모드: every blow that lands deals 15% less (adds to 방패's cut)
   sixEyesRate: 0.5,                             // 크리에이티브 모드: techniques cost half
+  sixEyesDomCd: 4,                              // (V5.2) 크리에이티브 모드: 한길 waits only this many of his turns (not domCdAfter) after his domain closes
   infinityGuard: 0.65,                          // 방패: a blow it doesn't stop lands 35% lighter (V89: the same against every grade)
   eyesLostAt: 400,                              // 크리에이티브 모드 is lost for good at HP <= 400 (서바이벌 모드)
   // 옷코츠 유타
@@ -2521,7 +2490,7 @@ const TUNE = {
   beamCd: 3,                                    // 순애 cooldown
   copyMult: 1.5, copyMax: 300, copyPer: 99,   // (V77) always, 300 at most        // 카피 (copyPer times per 완전현현): an enemy's just-used technique, thrown back for double damage, 360 at most
   rikaFrom: 6, rikaTurns: 4, rikaCd: 5, rikaDmg: 1.3, rikaDef: 0.3, rikaCe: 100, rikaStrikeCe: 5, // 우유 원샷: from game turn rikaFrom+1, rikaTurns of 홍림's turns, back rikaCd of his turns after it ends
-  swordHits: 3, swordDmg: [90, 125], swordDef: 0, // 소인국: stomps on every enemy (V66: their attacks are cut by swordAtk while it is open; no more swordDef)
+  swordHits: 3, swordDmg: [75, 105], swordDef: 0, // 소인국: stomps on every enemy (V66: their attacks are cut by swordAtk while it is open; no more swordDef)
   // 나나미 켄토
   nanamiBf: 0.3, nanamiBfZone: 0.3,             // (V77) 치명적인 매력            // 크리티컬 연속 기록: 나나미's 둔도, 십할주법 and 흑승 can black-flash; higher odds in the zone
   ratioCrit: 0.65, ratioMult: 1.5,              // 십할주법 7:3: weak-point hit for ×1.5
@@ -2557,7 +2526,7 @@ const TUNE = {
   // 「밤샘 피시방」 (his domain, engine id garden): gardenHits strikes on every enemy, and each one burns out for gardenBurn of its actions
   shikiMax: 1, shikiHit: 0.65, nocareBurn: 1, pcbangStun: 1, pcbangCd: 2, nocareCd: 2, gaslightTurns: 7, gaslightAt: 500,
   pcroomTurns: 2, pcroomCut: 0.6,               // PC방 (익배): stopped, burned out or bound, he runs off to the PC방 — the next pcroomTurns of his turns he takes pcroomCut less
-  gardenHits: 3, gardenDmg: [65, 95], gardenBurn: 0,  // (V66) 밤샘 피시방: basic strikes only while it is open (no more burnout)
+  gardenHits: 3, gardenDmg: [55, 80], gardenBurn: 0,  // (V66) 밤샘 피시방: basic strikes only while it is open (no more burnout)
   gutsCe: 20, gutsHp: 100,                        // 근성: once a battle a blow that would drop 노바라 leaves her standing at 1 HP, and she gets 주력
   nailMax: 5,                                   // 못: how many of 노바라's nails one body can hold
   // 특급 passive (more damage to anyone below special grade, less taken from them): removed in V38, kept at 0
@@ -2696,6 +2665,8 @@ function costOf0(f, base) { if (f.amber > 0) return r5(base * TUNE.amberRate); r
 // a fighter's own price for its domain and 반전술식 (슥하율 pays more than the others)
 const domCostOf = f => costOf(f, GRADE_N[f.id] === 0 ? TUNE.domCost : TUNE.domCostLow); // (V87) below 특급 it costs less (slower 주력)
 const domCdOf = () => TUNE.domCdAfter; // (V89) the same for everyone
+// (V5.2) the turns still to wait before the next domain: domCd counts down from domCdAfter, and 한길 in 크리에이티브 모드 waits only sixEyesDomCd of them
+const domWait = f => Math.max(0, f.domCd - (f.id === 'gojo' && f.sixEyes ? TUNE.domCdAfter - TUNE.sixEyesDomCd : 0));
 const defName = f => (f.id === 'jaegyu' ? (f.body === 'g' ? (f.auraInf ? 'AURA +무한' : 'AURA') : '신남') : f.id === 'yuta' && domOn(f) ? (f.rika > 0 ? '우유·소인국' : '소인국') : DEF_NAME[f.id] || '방어');
 const rctCostOf = f => costOf(f, RCT_COST);
 // 도둑 체질's slip, 블록슛 (twice as often on his own court), 재능 (a late bloom under calmAt HP)
@@ -3561,7 +3532,7 @@ function simulate(seed, light, lineup, opts) {
 
   const domStr = f => CHAR[f.id].domStr;
   // an enemy domain user free to open its own on the spot (it pays the full price)
-  const canAnswer = o => !O.noDomain && !!CHAR[o.id].domain && turn >= TUNE.domFrom && o.domCd === 0 && o.dom === 0 && !o.trance && !o.burnout && !o.bind && !o.amp && o.stun === 0 && o.ce >= domCostOf(o);
+  const canAnswer = o => !O.noDomain && !!CHAR[o.id].domain && turn >= TUNE.domFrom && domWait(o) === 0 && o.dom === 0 && !o.trance && !o.burnout && !o.bind && !o.amp && o.stun === 0 && o.ce >= domCostOf(o);
   // (V89) 영역 대결 = 즉시 판정: a's odds against b — the domains' strength, and the 주력 each has left (paid already: lessA, lessB)
   const clashOdds = (a, b, lessA, lessB) => Math.max(TUNE.clashP[0], Math.min(TUNE.clashP[1],
     domStr(a) / (domStr(a) + domStr(b)) + TUNE.clashCe * ((a.ce - (lessA || 0)) - (b.ce - (lessB || 0)))));
@@ -3571,7 +3542,7 @@ function simulate(seed, light, lineup, opts) {
       if (pi < ctl.picks.length) { const r = ctl.picks[pi++].mv; return r === 'domain' && canD ? 'domain' : r === 'simple' && canS ? 'simple' : 'ignore'; }
       if (!ctl.auto) {
         const opts = [];
-        if (CHAR[L.id].domain) opts.push({ mv: 'domain', cost: domCostOf(L), on: canD, p: Math.round(100 * clashOdds(L, W, domCostOf(L))), why: canD ? undefined : L.domCd > 0 ? L.domCd + '턴 후' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : L.ce < domCostOf(L) ? '주력 부족' : '지금은 못 써요' });
+        if (CHAR[L.id].domain) opts.push({ mv: 'domain', cost: domCostOf(L), on: canD, p: Math.round(100 * clashOdds(L, W, domCostOf(L))), why: canD ? undefined : domWait(L) > 0 ? domWait(L) + '턴 후' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : L.ce < domCostOf(L) ? '주력 부족' : '지금은 못 써요' });
         opts.push({ mv: 'simple', cost: costOf(L, TUNE.simpleCost), on: canS, why: canS ? undefined : L.ce < costOf(L, TUNE.simpleCost) ? '주력 부족' : '지금은 못 써요' });
         opts.push({ mv: 'ignore', cost: 0, on: true });
         pending = { who: L.id, team: L.team, reply: W.id, opts, foes: [W.id], turn };
@@ -3600,7 +3571,7 @@ function simulate(seed, light, lineup, opts) {
       op.ce -= domCostOf(op); op.domCd = domCdOf(op); stats.clash++;
       const pa = clashOdds(me, op); W = rng() < pa ? me : op;
       const Lz = W === me ? op : me;
-      push({ t: 'clash', a: me.id, b: op.id, p: Math.round(pa * 100) });
+      push({ t: 'clash', a: me.id, b: op.id, p: Math.round(pa * 100), w: W.id }); // (V5.2) the winner too, for the page's wheel
       push({ t: 'clashWin', w: W.id, l: Lz.id, p: Math.round(100 * (W === me ? pa : 1 - pa)) });
       if (W === op) simpleCounter(op, me);
     } else push({ t: 'domain', a: me.id });
@@ -3610,7 +3581,7 @@ function simulate(seed, light, lineup, opts) {
   }
 
   const anyDomain = () => all.some(f => alive(f) && f.dom > 0);
-  const canDomain = me => !O.noDomain && !!CHAR[me.id].domain && turn >= TUNE.domFrom && me.ce >= domCostOf(me) && me.domCd === 0 && !anyDomain() && enemiesOf(me).length > 0;
+  const canDomain = me => !O.noDomain && !!CHAR[me.id].domain && turn >= TUNE.domFrom && me.ce >= domCostOf(me) && domWait(me) === 0 && !anyDomain() && enemiesOf(me).length > 0;
   const can = (me, mv) => !MOVES[mv].off && me.ce >= costOf(me, MOVES[mv].cost); // off: the balance report switches a move off to see what it was worth
   const minHeal = me => (me.id === 'yuta' ? TUNE.yutaHeal[0] : TUNE.rctHeal[0]);
   const canHeal = (me, t) => me.rct < me.rctMax && me.ce >= rctCostOf(me) && t.maxHp - t.hp >= minHeal(me) && !wet(t);
@@ -3727,7 +3698,7 @@ function simulate(seed, light, lineup, opts) {
   // what a point of 주력 is worth to this fighter right now: dear when the bar is low, or when its domain is coming up and needs the 주력
   const cePrice = me => {
     if (!me.maxCe) return 0;
-    const keep = CHAR[me.id].domain && me.domCd <= 2 && me.dom === 0 && turn >= TUNE.domFrom - 4 ? domCostOf(me) : 0; // (V65: domains open from game turn 20)
+    const keep = CHAR[me.id].domain && domWait(me) <= 2 && me.dom === 0 && turn >= TUNE.domFrom - 4 ? domCostOf(me) : 0; // (V65: domains open from game turn 20)
     const room = Math.max(1, me.maxCe - keep), frac = Math.max(0, Math.min(1, (me.ce - keep) / room));
     return AI[me.id].ce * (2.2 - 2 * frac);
   };
@@ -3983,7 +3954,7 @@ function simulate(seed, light, lineup, opts) {
         add('prodigy', canProdigy(me), cd('prodigy', me.prodigyCd));
         break;
     }
-    if (CHAR[me.id].domain) add('domain', canDomain(me), me.dom > 0 ? '영역 전개 중' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : me.domCd > 0 ? me.domCd + '턴 후' : anyDomain() ? '다른 영역 전개 중' : me.ce < domCostOf(me) ? '주력 부족' : '펼칠 상대 없음', { cost: domCostOf(me) });
+    if (CHAR[me.id].domain) add('domain', canDomain(me), me.dom > 0 ? '영역 전개 중' : turn < TUNE.domFrom ? TUNE.domFrom + '턴부터' : domWait(me) > 0 ? domWait(me) + '턴 후' : anyDomain() ? '다른 영역 전개 중' : me.ce < domCostOf(me) ? '주력 부족' : '펼칠 상대 없음', { cost: domCostOf(me) });
     if (me.rctMax > 0) add('rct', canHealAny(me), me.rct >= me.rctMax ? '횟수 소진' : me.ce < rctCostOf(me) ? '주력 부족' : wet(me) ? '젖어서 회복 불가' : '체력 가득');
     add('rest', canRest(me), me.restCd > 0 ? me.restCd + '턴 후' : wet(me) ? '젖어서 회복 불가' : '지금은 쉴 수 없음', { cost: 0 });
     if (TUNE.ampOn && me.id !== 'toji') add('amp', true, '', { cost: 0 });
@@ -4891,7 +4862,7 @@ function describe(e) {
 <script>
 'use strict';
 // precomputed balance data: the 1:1 win-rate matrix (m), fights per pair (n), per-fighter numbers (c)
-const PRE = {"n":10000,"m":{"gojo":{"yuta":88.8,"megumi":100,"jaegyu":100,"hochang":100,"nanami":79.8,"panda":100,"geto":100,"hongchan":100,"nobara":100,"kashimo":100,"jogo":100,"chaeho":100,"toji":100,"koyun":100,"hyungjin":100},"yuta":{"gojo":11.2,"nobara":100,"kashimo":85.9,"jogo":100,"chaeho":100,"toji":100,"koyun":100,"hyungjin":100,"megumi":99.9,"jaegyu":99.9,"hochang":100,"nanami":53.4,"panda":99.7,"geto":100,"hongchan":100},"nanami":{"panda":99,"geto":100,"hongchan":100,"gojo":20.3,"nobara":99.7,"kashimo":96.7,"jogo":100,"chaeho":99.9,"toji":100,"koyun":100,"hyungjin":99.9,"yuta":46.7,"megumi":96.6,"jaegyu":100,"hochang":100},"nobara":{"yuta":0,"panda":52.1,"geto":72.1,"hongchan":49.8,"nanami":0.3,"kashimo":25.8,"jogo":68.8,"chaeho":91.8,"gojo":0,"toji":48.1,"koyun":76.1,"hyungjin":90.3,"megumi":62.2,"jaegyu":12.6,"hochang":61.4},"toji":{"kashimo":67.4,"jogo":82.7,"chaeho":96.2,"yuta":0,"koyun":98.2,"hyungjin":92,"nanami":0,"nobara":51.9,"megumi":39.6,"jaegyu":75.8,"hochang":33.7,"gojo":0,"panda":79.8,"geto":86.2,"hongchan":96.9},"megumi":{"gojo":0,"jaegyu":55.7,"hochang":68.8,"panda":18.4,"geto":54.4,"hongchan":87.1,"yuta":0.1,"toji":60.4,"kashimo":59.3,"jogo":27.4,"chaeho":82.2,"nanami":3.4,"nobara":37.8,"koyun":59.6,"hyungjin":82.3},"panda":{"nanami":1,"nobara":48,"koyun":48.1,"hyungjin":67.4,"gojo":0,"megumi":81.6,"jaegyu":48.8,"hochang":36.4,"geto":74.6,"hongchan":85.8,"yuta":0.3,"toji":20.2,"kashimo":16.7,"jogo":49.6,"chaeho":72.4},"kashimo":{"yuta":14.2,"toji":32.6,"koyun":86.8,"hyungjin":80.6,"nanami":3.3,"nobara":74.2,"jaegyu":71.9,"hochang":65.8,"gojo":0,"megumi":40.7,"geto":79.6,"hongchan":87.9,"panda":83.3,"jogo":89.2,"chaeho":82.4},"koyun":{"panda":51.9,"kashimo":13.2,"jaegyu":21,"hochang":65.4,"yuta":0,"toji":1.8,"geto":69.7,"hongchan":50.2,"nanami":0,"nobara":23.9,"jogo":58.8,"chaeho":31.9,"gojo":0,"megumi":40.4,"hyungjin":63.4},"jaegyu":{"gojo":0,"megumi":44.3,"koyun":79.1,"jogo":54.9,"chaeho":40.9,"panda":51.2,"kashimo":28.1,"hyungjin":42.6,"yuta":0.1,"toji":24.2,"hochang":60.8,"nanami":0,"nobara":87.4,"geto":61.2,"hongchan":69},"geto":{"nanami":0,"nobara":27.9,"hongchan":72,"gojo":0,"megumi":45.6,"koyun":30.3,"jogo":58.2,"chaeho":40.5,"panda":25.4,"kashimo":20.4,"hyungjin":28.9,"yuta":0,"toji":13.8,"jaegyu":38.8,"hochang":85.9},"jogo":{"yuta":0,"toji":17.3,"jaegyu":45.1,"hongchan":52.2,"nanami":0,"nobara":31.2,"geto":41.8,"chaeho":39.2,"gojo":0,"megumi":72.6,"koyun":41.2,"hyungjin":34.7,"panda":50.4,"kashimo":10.8,"hochang":43.6},"hyungjin":{"panda":32.6,"kashimo":19.4,"chaeho":43,"yuta":0,"toji":8,"jaegyu":57.4,"nanami":0.2,"nobara":9.7,"geto":71.1,"jogo":65.3,"hochang":79,"gojo":0,"megumi":17.7,"koyun":36.6,"hongchan":28.6},"hochang":{"gojo":0,"megumi":31.2,"koyun":34.6,"panda":63.6,"kashimo":34.2,"hongchan":23.9,"yuta":0,"toji":66.3,"jaegyu":39.2,"hyungjin":21,"chaeho":57,"nanami":0,"nobara":38.6,"geto":14.1,"jogo":56.4},"hongchan":{"nanami":0,"nobara":50.2,"geto":28,"jogo":47.8,"gojo":0,"megumi":12.9,"koyun":49.8,"hochang":76.1,"panda":14.2,"kashimo":12.1,"yuta":0,"toji":3.1,"jaegyu":31,"hyungjin":71.4,"chaeho":64.5},"chaeho":{"yuta":0,"toji":3.8,"jaegyu":59.1,"hyungjin":57,"nanami":0.1,"nobara":8.2,"geto":59.5,"jogo":60.8,"gojo":0,"megumi":17.8,"koyun":68.1,"hochang":43,"panda":27.6,"kashimo":17.6,"hongchan":35.6}},"c":{"gojo":{"dpa":173,"heal":74,"bf":0.3,"turns":15.9},"yuta":{"dpa":148,"heal":204,"bf":0.2,"turns":14.3},"nanami":{"dpa":185,"heal":7,"bf":0.2,"turns":14.9},"nobara":{"dpa":106,"heal":184,"bf":0.7,"turns":22.5},"toji":{"dpa":136,"heal":7,"bf":0,"turns":22.7},"megumi":{"dpa":128,"heal":150,"bf":0.7,"turns":21.9},"panda":{"dpa":124,"heal":153,"bf":0.8,"turns":20.9},"kashimo":{"dpa":112,"heal":6,"bf":1.4,"turns":18.1},"koyun":{"dpa":80,"heal":270,"bf":0.1,"turns":23.7},"jaegyu":{"dpa":100,"heal":220,"bf":0.2,"turns":28.1},"geto":{"dpa":38,"heal":418,"bf":0.8,"turns":24.8},"jogo":{"dpa":99,"heal":509,"bf":0.2,"turns":20.4},"hyungjin":{"dpa":131,"heal":258,"bf":0.5,"turns":18.9},"hochang":{"dpa":103,"heal":291,"bf":0.7,"turns":28.5},"hongchan":{"dpa":77,"heal":162,"bf":1.3,"turns":31.1},"chaeho":{"dpa":131,"heal":276,"bf":0.4,"turns":20.5}}};
+const PRE = {"n":10000,"m":{"gojo":{"yuta":82,"megumi":100,"jaegyu":100,"hochang":100,"nanami":83.6,"panda":100,"geto":100,"hongchan":100,"nobara":100,"kashimo":99.9,"jogo":100,"chaeho":100,"toji":100,"koyun":100,"hyungjin":100},"yuta":{"gojo":18,"nobara":100,"kashimo":83.5,"jogo":100,"chaeho":100,"toji":100,"koyun":100,"hyungjin":99.7,"megumi":100,"jaegyu":99.5,"hochang":100,"nanami":48,"panda":98.7,"geto":100,"hongchan":100},"nanami":{"panda":98.6,"geto":100,"hongchan":100,"gojo":16.4,"nobara":99.6,"kashimo":97.5,"jogo":100,"chaeho":99.8,"toji":100,"koyun":100,"hyungjin":99.8,"yuta":52,"megumi":98.2,"jaegyu":100,"hochang":99.9},"nobara":{"yuta":0,"panda":44.1,"geto":60,"hongchan":42.5,"nanami":0.5,"kashimo":27.6,"jogo":59.6,"chaeho":88.8,"gojo":0,"toji":55.2,"koyun":83.6,"hyungjin":88.4,"megumi":59.8,"jaegyu":13.1,"hochang":57.6},"toji":{"kashimo":60.8,"jogo":78.2,"chaeho":96.3,"yuta":0,"koyun":94.4,"hyungjin":87.5,"nanami":0,"nobara":44.9,"megumi":19.4,"jaegyu":66.8,"hochang":27,"gojo":0,"panda":72.7,"geto":73.9,"hongchan":94.6},"megumi":{"gojo":0,"jaegyu":46.6,"hochang":72.7,"panda":20,"geto":49.3,"hongchan":79.5,"yuta":0,"toji":80.6,"kashimo":56.9,"jogo":38,"chaeho":86.1,"nanami":1.8,"nobara":40.2,"koyun":60.5,"hyungjin":80.7},"panda":{"nanami":1.4,"nobara":55.9,"koyun":44.2,"hyungjin":66.1,"gojo":0,"megumi":80,"jaegyu":52.7,"hochang":40.6,"geto":69.1,"hongchan":90.1,"yuta":1.3,"toji":27.3,"kashimo":23.1,"jogo":74.3,"chaeho":79.3},"kashimo":{"yuta":16.5,"toji":39.2,"koyun":87.6,"hyungjin":80.4,"nanami":2.5,"nobara":72.4,"jaegyu":76.9,"hochang":68.3,"gojo":0.1,"megumi":43.1,"geto":77.5,"hongchan":88,"panda":76.9,"jogo":93.6,"chaeho":83.7},"koyun":{"panda":55.8,"kashimo":12.4,"jaegyu":26.9,"hochang":73.5,"yuta":0,"toji":5.6,"geto":68.1,"hongchan":46.8,"nanami":0,"nobara":16.4,"jogo":64.9,"chaeho":31.2,"gojo":0,"megumi":39.5,"hyungjin":62},"jaegyu":{"gojo":0,"megumi":53.4,"koyun":73.1,"jogo":56.9,"chaeho":35.3,"panda":47.3,"kashimo":23.2,"hyungjin":32,"yuta":0.5,"toji":33.2,"hochang":65.2,"nanami":0,"nobara":87,"geto":50.5,"hongchan":63.4},"geto":{"nanami":0,"nobara":40,"hongchan":72.7,"gojo":0,"megumi":50.7,"koyun":31.9,"jogo":62.8,"chaeho":42.8,"panda":30.9,"kashimo":22.5,"hyungjin":28.9,"yuta":0,"toji":26.1,"jaegyu":49.5,"hochang":90.5},"jogo":{"yuta":0,"toji":21.8,"jaegyu":43.1,"hongchan":45.5,"nanami":0,"nobara":40.4,"geto":37.2,"chaeho":33,"gojo":0,"megumi":62,"koyun":35.1,"hyungjin":28,"panda":25.7,"kashimo":6.4,"hochang":46.7},"hyungjin":{"panda":33.9,"kashimo":19.6,"chaeho":48.2,"yuta":0.3,"toji":12.5,"jaegyu":68,"nanami":0.2,"nobara":11.6,"geto":71.1,"jogo":72,"hochang":82.4,"gojo":0,"megumi":19.3,"koyun":38,"hongchan":24.9},"hochang":{"gojo":0,"megumi":27.3,"koyun":26.5,"panda":59.4,"kashimo":31.8,"hongchan":19.3,"yuta":0,"toji":73,"jaegyu":34.8,"hyungjin":17.6,"chaeho":54,"nanami":0.1,"nobara":42.4,"geto":9.5,"jogo":53.3},"hongchan":{"nanami":0,"nobara":57.5,"geto":27.3,"jogo":54.5,"gojo":0,"megumi":20.5,"koyun":53.2,"hochang":80.7,"panda":9.9,"kashimo":12,"yuta":0,"toji":5.4,"jaegyu":36.6,"hyungjin":75.1,"chaeho":70.2},"chaeho":{"yuta":0,"toji":3.7,"jaegyu":64.7,"hyungjin":51.8,"nanami":0.2,"nobara":11.2,"geto":57.2,"jogo":67,"gojo":0,"megumi":13.9,"koyun":68.8,"hochang":46.1,"panda":20.7,"kashimo":16.3,"hongchan":29.8}},"c":{"gojo":{"dpa":153,"heal":87,"bf":0.6,"turns":18.3},"yuta":{"dpa":134,"heal":304,"bf":0.3,"turns":17.1},"nanami":{"dpa":176,"heal":10,"bf":0.3,"turns":16.1},"nobara":{"dpa":99,"heal":206,"bf":0.9,"turns":24.6},"toji":{"dpa":128,"heal":6,"bf":0,"turns":24.9},"megumi":{"dpa":124,"heal":160,"bf":0.8,"turns":23.7},"panda":{"dpa":118,"heal":167,"bf":0.8,"turns":23.1},"kashimo":{"dpa":108,"heal":7,"bf":1.5,"turns":19.3},"koyun":{"dpa":77,"heal":293,"bf":0.1,"turns":25.2},"jaegyu":{"dpa":93,"heal":259,"bf":0.3,"turns":31},"geto":{"dpa":38,"heal":442,"bf":0.8,"turns":26.3},"jogo":{"dpa":91,"heal":558,"bf":0.2,"turns":22.1},"hyungjin":{"dpa":129,"heal":273,"bf":0.5,"turns":19.9},"hochang":{"dpa":97,"heal":344,"bf":0.9,"turns":31.4},"hongchan":{"dpa":75,"heal":184,"bf":1.5,"turns":33.8},"chaeho":{"dpa":126,"heal":287,"bf":0.5,"turns":21.7}}};
 
 </script>
 <script>
@@ -5428,7 +5399,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <ul class="abil">
           <li><div class="ab-head"><b>최강</b><span class="ab-meta">막기·회피 불가 · 적의 공격력 증가를 그대로</span></div><p>한길의 공격은 무엇으로도 막거나 피할 수 없어요. 방패·회피<span class="ur">·블록슛·대충 막기·덩어리 방패·거울·브레인 악셀</span>이 모두 안 통해요(방어력은 그대로 적용돼요).</p><p>그리고 적 가운데 공격력 증가가 가장 높은 쪽만큼 한길의 공격력도 올라요. 상대가 공격력 +30%라면 한길도 +30%를 더 얻어요.</p></li>
           <li><div class="ab-head"><b>방패</b><span class="ab-meta">막기 {{BLOCK_BY_SLOT.map(x => round(x * 100)).join('/')}}% · 못 막아도 방어력 +{{100 - p('infinityGuard')}}%</span></div><p>날아오는 공격을 방패로 막아 피해를 0으로 만들어요. 막을 확률은 상대 기술의 칸에 따라 평타 {{round(BLOCK_BY_SLOT[0] * 100)}}%, 능력1 {{round(BLOCK_BY_SLOT[1] * 100)}}%, 능력2 {{round(BLOCK_BY_SLOT[2] * 100)}}%, 능력3 {{round(BLOCK_BY_SLOT[3] * 100)}}%, 능력4 {{round(BLOCK_BY_SLOT[4] * 100)}}%예요. 못 막은 공격에도 방어력 +{{100 - p('infinityGuard')}}%가 적용돼요.</p><ul class="sub"><li>영역의 공격은 막지 못해요.</li><li>기본 공격만 쓸 수 있는 동안에는 방패가 꺼져요.</li></ul></li>
-          <li><div class="ab-head"><b>크리에이티브 모드 ◇</b><span class="ab-meta">주력 절반 · 방어력 +{{p('sixEyesCut')}}% · 체력 {{t('eyesLostAt')}} 이하면 꺼짐</span></div><p>재료가 무한이라 기술·영역·황금 사과에 드는 주력이 {{100 - p('sixEyesRate')}}% 줄고, 방어력이 {{p('sixEyesCut')}}% 더 올라요(방패와 합쳐 +{{100 - p('infinityGuard') + p('sixEyesCut')}}%). 체력이 {{t('eyesLostAt')}} 이하로 떨어지면 서바이벌 모드가 되어 이 효과가 모두 사라져요.</p></li>
+          <li><div class="ab-head"><b>크리에이티브 모드 ◇</b><span class="ab-meta">주력 절반 · 방어력 +{{p('sixEyesCut')}}% · 영역 쿨타임 {{t('sixEyesDomCd')}}턴 · 체력 {{t('eyesLostAt')}} 이하면 꺼짐</span></div><p>재료가 무한이라 기술·영역·황금 사과에 드는 주력이 {{100 - p('sixEyesRate')}}% 줄고, 방어력이 {{p('sixEyesCut')}}% 더 올라요(방패와 합쳐 +{{100 - p('infinityGuard') + p('sixEyesCut')}}%). 영역이 끝난 뒤 다시 펼칠 때까지 기다리는 턴도 {{t('domCdAfter')}}번에서 {{t('sixEyesDomCd')}}번으로 줄어요. 체력이 {{t('eyesLostAt')}} 이하로 떨어지면 서바이벌 모드가 되어 이 효과가 모두 사라져요.</p></li>
           <li><div class="ab-head"><b>허둥지둥</b><span class="ab-meta">기술에 맞으면 {{p('gojoBurn')}}% · 다음 행동은 기본 공격만</span></div><p>한길의 기술(능력1~4)에 맞은 상대는 {{p('gojoBurn')}}% 확률로 허둥대서 다음 행동에 기본 공격만 할 수 있어요. 대도에게는 안 통해요.</p></li>
         </ul>
         <h4>영역전개</h4>
@@ -13264,53 +13235,39 @@ function spikeUp(at, h, life) {
   addFx(g, life || 600, p => { const k = p < 0.25 ? EASE.out(p / 0.25) : p > 0.75 ? 1 - (p - 0.75) / 0.25 : 1; g.scale.set(1, Math.max(0.01, k), 1); });
   dust(at, 8, 0.9);
 }
-// (V66) 영역 대결: both domains rise and meet — (V89) and the odds decide at once (clashWin comes next)
+// (V66) 영역 대결: both domains rise and meet — (V5.2) told in the scene, no splash: each owner's odds over his head, the two
+// domains swell into each other, and the seam flickers between their colours like a wheel slowing down until it stops on the
+// winner's (e.w); clashWin then breaks the other one
 async function doClash(e) {
   const A = F[e.a], B = F[e.b];
   if (!A || !B) { hud(e); return wait(300); }
-  const ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]];
-  // (V78) one wide shot of both owners, both domains at once, no flicker of arenas: the splash says whose they are
+  const ca = DOMAIN_COL[DOMAIN[A.id]], cb = DOMAIN_COL[DOMAIN[B.id]], pa = e.p == null ? 50 : e.p;
   letterbox(true); A.hold = B.hold = true; A.face = B.pos; B.face = A.pos;
   A.to(P.sign, 280); B.to(P.sign, 280); A.expr('shout', 4200); B.expr('shout', 4200); snd('domain');
   const dAB = dirFrom(A, B), mid = A.pos.clone().lerp(B.pos, 0.5);
   shotFit(mid.clone().add(new V3(0, 1.1, 0)), sideOf(dAB), 0.1, [A.pos, B.pos], { k: 30, fov: 46 });
   go(dimWorld(500, 0.5));
+  callout('', '영역 대결', '#ffd36b', true);
   swirl(A.chestPos(), [FXC(A.id), 0xffffff], 60, 2.4, 0.9); swirl(B.chestPos(), [FXC(B.id), 0xffffff], 60, 2.4, 0.9);
-  const sp = clashSplash(A.id, B.id, e.p);
   await wait(380);
   snd('boom'); camShake(0.5);
-  // each domain swells from its owner; where they meet, a crackling wall between them
-  domainSphere(A.chestPos(), ca, 1600, 6, 0.9); domainSphere(B.chestPos(), cb, 1600, 6, 0.9);
-  await wait(420);
-  const seam = mid.clone().setY(1.2);
-  for (let i = 0; i < 6; i++) {
-    const c = i % 2 ? ca : cb;
-    ring(seam, c, 0.3, 2.0 + i * 0.25, 420, dAB); sparks(seam, [c, 0xffffff], 12, 0.7);
-    if (!REDUCE) camShake(0.18);
-    snd(i % 2 ? 'zap' : 'tick'); await wait(170);
+  domainSphere(A.chestPos(), ca, 2300, 6, 0.9); domainSphere(B.chestPos(), cb, 2300, 6, 0.9);
+  tag(A, '승률 ' + pa + '%', CSSC[A.id], 30); tag(B, '승률 ' + (100 - pa) + '%', CSSC[B.id], 30); // (short: a wide shot puts the owners near the edges)
+  await wait(360);
+  // the seam: the two colours take turns, slower and slower, and the last flash is the winner's
+  const seam = mid.clone().setY(1.2), win = e.w === B.id ? 1 : 0, steps = REDUCE ? 4 : 9;
+  for (let i = 0; i < steps; i++) {
+    const side = (win + steps - 1 - i) % 2, c = side ? cb : ca, last = i === steps - 1;
+    ring(seam, c, 0.3, last ? 3.0 : 1.8 + i * 0.12, last ? 520 : 300, dAB); sparks(seam, [c, 0xffffff], last ? 24 : 8, last ? 1.1 : 0.6);
+    if (!REDUCE && last) camShake(0.35);
+    snd(last ? 'boom' : side ? 'zap' : 'tick');
+    if (!last) await wait(REDUCE ? 160 : 70 + i * i * 9);
   }
-  shock(seam, 0xffffff, 2.6, 520); snd('boom');
-  await sp;
+  shock(seam, win ? cb : ca, 2.6, 520);
   hud(e);
-  await wait(300);
+  await wait(320);
   go(A.stance(300)); go(B.stance(300));
   letterbox(false); A.hold = B.hold = false; camFree(3);
-}
-// (V78) 영역 대결 splash: each owner's half (picture, domain, name) slams in from its own side; the seal lands on the seam
-// pa: the caster a's odds in % (V89 즉시 판정)
-async function clashSplash(a, b, pa) {
-  const box = $('clashSplash'); if (!box) return;
-  const L = teamOfFighter(a) === 0 ? a : b, R = L === a ? b : a;
-  for (const [cls, id] of [['a', L], ['b', R]]) {
-    const h = box.querySelector('.cs-h.' + cls), nm = DOMAIN_NAME[DOMAIN[id]];
-    h.style.setProperty('--fc', CSSC[id]); h.style.setProperty('--fi', FX[id].ink);
-    const pic = h.querySelector('.cs-pic'); pic.dataset.c = id; pic.style.backgroundPosition = FX[id].face || '50% 30%';
-    h.querySelector('i').textContent = '영역전개'; h.querySelector('b').textContent = nm[1]; h.querySelector('small').textContent = names[id];
-  }
-  const pL = L === a ? pa : 100 - pa;
-  box.querySelector('.cs-r').textContent = '즉시 판정 · 이길 확률 ' + shortOf(L) + ' ' + pL + '% : ' + (100 - pL) + '% ' + shortOf(R); // (V89)
-  box.hidden = false; box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
-  try { await wait(2600); } finally { box.classList.remove('go'); box.hidden = true; }
 }
 // (V66) one side wins the clash: the other domain shatters and only the winner's world stays (V89: its first blow comes next)
 async function doClashWin(e) {
@@ -13999,7 +13956,7 @@ async function startBattle(L, opts, seed, picks) {
   battle.ev = battle.res.ev.slice();
   for (const fid of ST.on) F[fid].ringOn = manual && teamOfFighter(fid) === 0 ? 1 : 0;
   // the skill panel keeps its space for the whole fight, so the picture never jumps
-  skillsEl.hidden = !manual;
+  skillsEl.hidden = !manual; dockEl.classList.remove('wait');
   lastFace = null; lastCount = 6;
   if (manual) renderSkills(null);
   $('bTitle').textContent = mode.title + (mode.tags && mode.tags.length ? ' · ' + mode.tags.join(' · ') : '');
@@ -14105,8 +14062,9 @@ function renderSkills(p) {
   skRow.textContent = ''; skUt.textContent = '';
   skillsEl.classList.remove('picked');
   skillsEl.classList.toggle('wait', !p);
+  dockEl.classList.toggle('wait', !p); // (V5.2) off my turn the hand is hidden and the narration takes its place (it keeps its space, so nothing moves)
   if (!p) {
-    // face down while the other side moves
+    // face down while the other side moves (invisible: they only hold the hand's height)
     $('skWho').textContent = '상대의 차례'; $('skSub').textContent = '부적을 길게 누르면 설명이 나와요';
     const lead = lastFace || (battle && battle.L[0][0]);
     if (lead) { skillsEl.style.setProperty('--c', CSSC[lead]); $('skFace').dataset.c = lead; }
@@ -14304,7 +14262,7 @@ function showResult(end) {
   showBoard(end);
   { // a replay runs under today's rules: say so when it didn't end the way it was saved
     const sv = mode.kind === 'replay' && mode.saved, off = !!sv && (sv.w !== end.w || sv.turns !== end.turns), note = $('rsNote');
-    if (note) { note.hidden = !off; note.textContent = off ? (sv.v || '이전 버전') + '에서 저장한 기록이에요. 그때와 규칙이 달라져서 지금 규칙으로는 다르게 흘러갔어요.' : ''; }
+    if (note) { note.hidden = !off; note.textContent = off ? (sv.v ? verName(sv.v) : '이전 버전') + '에서 저장한 기록이에요. 그때와 규칙이 달라져서 지금 규칙으로는 다르게 흘러갔어요.' : ''; }
   }
   const tm = mode.kind === 'tour';
   $('bAgain').hidden = tm; $('bTour').hidden = !tm; $('bSim').hidden = tm;
@@ -14558,7 +14516,6 @@ function hideCast() {
   RIKA.hide(); RIKA.busy = false; RIKA.want = undefined; clearShiki();
   clearFx(); clearDecals(); dropSimple(); letterbox(false);
   numsEl.textContent = ''; turntable = null;
-  { const cs = $('clashSplash'); if (cs) { cs.hidden = true; cs.classList.remove('go'); } } // (V77)
 }
 // a camera that circles slowly, close enough that everyone fills the window
 function orbitFit(bodies, o) {
@@ -15001,7 +14958,7 @@ function recordBattle(e) {
 const entryTitle = x => x.L.map(t => t.map(shortOf).join('·')).join(' VS ');
 function entryMeta(x) {
   const w = x.L[x.w].map(shortOf).join('·');
-  return w + ' 승리 · ' + x.turns + '턴 · ' + (x.fin === 'decision' ? '판정' : (FIN[x.fin] || x.fin)) + ' · ' + when(x.t) + (x.v === GAME_VER ? '' : ' · ' + (x.v ? x.v + ' 기록' : '이전 버전 기록'));
+  return w + ' 승리 · ' + x.turns + '턴 · ' + (x.fin === 'decision' ? '판정' : (FIN[x.fin] || x.fin)) + ' · ' + when(x.t) + (x.v === GAME_VER ? '' : ' · ' + (x.v ? verName(x.v) + ' 기록' : '이전 버전 기록'));
 }
 function replay(x, back) {
   launch(x.L, x.o, { kind: 'replay', title: '다시 보기', back: back || 'dex', env: x.env || 'school', tags: x.p ? ['직접 조작 기록'] : [], seed: x.seed, picks: x.p || null, saved: { w: x.w, turns: x.turns, v: x.v } });
@@ -15552,183 +15509,151 @@ const UPD_KINDS = {
   opt: { k: '최적화 패치', d: '렉, 로딩, 용량을 줄여요.', i: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
   qol: { k: '편의성 패치', d: '설정이나 단축키처럼 플레이를 편하게 해 주는 작은 개선이에요.', i: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01' },
 };
-// v: the version (the home screen's label), or the step for the time before version numbers; d: the day it came out (Korean
-// time, the first time it was published; none when no record has it); h: the step's name; c: what changed, by keyword (the
+// v: the version (the home screen's label); d: the day it came out (Korean time, the first time it was published; none when no
+// record has it); h: a big update's (or an early step's) name; old: the old V-numbers it gathers; c: what changed, by keyword (the
 // keywords show in this order). Add the new version at the top.
-// Whole numbers only (the user's rule): a version made with a decimal shows as the next whole number while that one is free
-// (V43.1–V43.2 → V44–V45, V50.1–V50.5 → V51–V55, V56.1 → V57, V58.1 → V59, V58.2 → V60); V66.1 is in V66, since V67 was taken.
-// V43 and before come from the user's notes and an earlier summary; the fighter removed in V67 is left out by name.
+// (V5.2, the user's rule) A big update adds 1, a small one 0.1; before the game took its present shape it is 베타 0.x (0.1 a step).
+// 1.0 = V35 (3대3 팀전), 2.0 = V47 (연출 대개편), 3.0 = V66 (등급·체력·영역 재설계), 4.0 = V77 (관리자 모드와 미출시 탭), 5.0 = V88;
+// small updates close to each other are gathered into one (old). V43 and before come from the user's notes and an earlier
+// summary; the fighter removed in V67 is left out by name.
 const UPDATES = [
-  { v: 'V89', d: '2026.12.12', c: {
+  { v: 'V5.2', d: '2026.12.12', c: {
+    bal: ['모든 캐릭터의 피해를 줄였어요. 센 기술일수록 많이 줄였어요(최대 피해 250 이상 −15%, 180~249 −10%, 130~179 −5%).', '영역전개의 첫 공격 피해도 15% 줄였어요.', '한길의 크리에이티브 모드에 새 효과가 생겼어요. 영역이 끝난 뒤 다시 펼칠 때까지 기다리는 턴이 8번에서 4번으로 줄어요.'],
+    sys: ['버전 번호를 새로 정리했어요. 큰 업데이트는 1씩, 작은 업데이트는 0.1씩 올라가고, 지금의 게임 방식이 나오기 전은 베타 0.x예요. 비슷한 작은 업데이트는 하나로 묶었어요.'],
+    qol: ['대전에서 공격 선택창은 내 차례에만 나와요. 상대 차례에는 그 자리에 공격 설명이 크게 나와요.', '메인 화면의 업데이트 글씨를 한 줄로 줄였어요.'],
+    art: ['영역 대결 화면이 바뀌었어요. 화면을 가르는 큰 띠 대신, 두 사람 머리 위에 영역과 이길 확률이 뜨고 두 영역이 맞닿은 곳이 두 색으로 번갈아 빛나다 이긴 쪽 색에서 멈춰요.'] } },
+  { v: 'V5.1', d: '2026.12.12', old: ['V89'], c: {
     sys: ['영역 대결이 「즉시 판정」으로 바뀌었어요. 맞받아치는 순간 두 영역의 세기와 남은 주력으로 이길 확률을 정해 바로 승패가 갈려요.', '영역 대결에서 이긴 영역만 혼자 펼친 것처럼 열려요(첫 공격과 효과 5턴). 진 쪽은 주력만 쓰고 영역이 열리지 않아요.', '영역으로 맞받아칠 때 영역전개 부적에 이길 확률이 나와요.', '영역 줄다리기, 영역 강화, 영역 대결 바, 영역 붕괴는 없어졌어요.'],
     bal: ['익배가 3급에서 2급이 됐어요.', '한길의 방패가 다른 특급의 공격도 똑같이 막아요. 예전에는 특급 상대로 막을 확률과 방어력이 절반이었어요.', '영역전개 피해 증가가 +25%에서 +20%로 바뀌었어요. 특급이 아닌 캐릭터의 영역 피해 상한도 375에서 360으로 맞췄어요.', '영역전개를 다시 펼치려면 누구나 영역이 끝난 뒤 자기 턴 8번을 기다려요. 예전에는 특급은 바로, 나머지는 5번이었어요.'],
     con: ['한길의 별명이 「건축왕」에서 「마크왕」으로 바뀌었어요.'],
     qol: ['미출시 캐릭터는 출시 캐릭터 뒤에, 등급이 높은 순서로 보여요.', '업데이트 화면에서 미출시 캐릭터 이름은 관리자 모드에서만 보여요.'],
     fix: ['도감의 공통 규칙에서 등급, 영역전개, 영역 대결 설명을 바뀐 규칙에 맞췄어요.', '도감에서 홍림의 우유 원샷과 따라 하기, 한길의 방패에 남아 있던 필요 없는 설명을 지웠어요.', '도감의 「필중」 같은 어려운 말을 실제로 해당하는 공격으로 바꿔 적었어요.', '도감의 대도 설명에 미출시 캐릭터 이름이 보이던 것을 고쳤어요.'] } },
-  { v: 'V88', d: '2026.12.12', c: {
+  { v: 'V5.0', d: '2026.12.12', h: '개발 환경 이전', old: ['V88'], c: {
     sys: ['개발 환경을 옮겼어요. 게임 내용은 바뀌지 않았어요.'] } },
-  { v: 'V87', d: '2026.12.11', c: {
+  { v: 'V4.6', d: '2026.12.11', old: ['V87'], c: {
     sys: ['상대가 영역을 펼치면 직접 골라요. 영역전개로 맞받아치기, 간이영역, 무시 중 하나예요.', '영역 대결이 「영역 줄다리기」로 바뀌었어요. 최대 5턴 동안 두 영역의 효과가 서로를 지워 멈추고, 두 주인이 행동할 때마다 줄다리기를 당겨요. 끝까지 밀어내거나 시간이 다 됐을 때 앞선 쪽이 이겨요.', '영역 대결 중에는 「영역 강화」로 행동 대신 줄다리기를 더 세게 당길 수 있어요.', '영역 대결 바에 줄다리기 위치와 남은 턴이 보여요.'],
     bal: ['호창이 4급에서 3급이 됐어요.', '영역 대결에서 이긴 영역은 4턴 동안 효과가 걸리고, 진 영역은 깨져서 다음 행동은 기본 공격만 쓸 수 있어요.', '모루 지옥 피해 190–250 → 230–290, 오줌받아라 피해 195–255 → 250–310, 젖음 한 겹 −12% → −15%.', '특급이 아닌 캐릭터의 영역전개 주력이 50에서 40으로 줄었어요.', 'AI가 맞받아치면 쓰러질 영역은 펼치지 않고, 영역의 첫 공격에 쓰러질 것 같으면 간이영역으로 막아요.'],
     fix: ['형진의 등급이 4급으로 보이던 것을 3급으로 고쳤어요.'] } },
-  { v: 'V86', d: '2026.12.11', c: {
+  { v: 'V4.5', d: '2026.12.11', old: ['V86'], c: {
     sys: ['홈 메뉴의 도감 밑에 「업데이트」가 생겼어요. 버전마다 날짜와 바뀐 점을 볼 수 있어요.', '바뀐 점은 키워드별로 나뉘어 있어요. 키워드를 누르면 그 종류의 업데이트만 모아 봐요.', '처음 2D 대전부터 지금까지의 기록을 담았어요.'] } },
-  { v: 'V85', d: '2026.12.11', c: {
-    opt: ['기술을 쓸 때 잠깐 멈칫하던 끊김을 크게 줄였어요.', '파티클이 매 프레임 그래픽카드로 보내던 양을 줄였어요.'],
-    fix: ['저장된 팀 정보가 깨지면 AI 매칭 화면이 안 열리던 문제를 고쳤어요.', '주환의 바벨 낙하가 메모리에 남던 문제를 고쳤어요.'] } },
-  { v: 'V84', d: '2026.12.10', c: {
-    opt: ['게임을 켤 때 만드는 캐릭터를 16명에서 8명으로 줄였어요. 미출시 캐릭터는 처음 필요할 때 만들어요.', '안 쓰는 코드를 정리했어요.'] } },
-  { v: 'V83', d: '2026.12.10', c: {
-    opt: ['화면에 안 보이는 물체의 계산을 건너뛰어, 홈 화면과 전투에서 프레임마다 하는 일이 약 30% 줄었어요.', '안 쓰는 코드와 겹치는 코드를 정리했어요.'] } },
-  { v: 'V82', d: '2026.12.10', c: {
-    opt: ['아주 느린 기기에서도 자동 화질 낮추기가 켜져요.', '봤던 경기장은 최근 4개만 남겨 메모리를 아껴요.', '쓰지 않는 사진 2장을 지워 용량을 줄였어요.'],
-    fix: ['관리자 모드를 켜면 폰이 멈추던 문제를 고쳤어요. 홈 무대에는 8명만 서요.'] } },
-  { v: 'V81', d: '2026.12.10', c: {
-    sys: ['업적을 어려운 8개만 남기고, 새 업적 「한길잡기」를 넣었어요. 특급 없이 한길 1명을 이기면 돼요.', '관리자 모드 비밀번호가 바뀌었어요.'],
-    bal: ['형진이 3급이 됐어요.'],
-    fix: ['관리자 모드 비밀번호를 틀리면 게임이 멈추던 문제를 고쳤어요.'] } },
-  { v: 'V80', d: '2026.12.10', c: {
+  { v: 'V4.4', d: '2026.12.10', old: ['V82', 'V83', 'V84', 'V85'], c: {
+    opt: ['아주 느린 기기에서도 자동 화질 낮추기가 켜져요.', '봤던 경기장은 최근 4개만 남겨 메모리를 아껴요.', '쓰지 않는 사진 2장을 지워 용량을 줄였어요.', '화면에 안 보이는 물체의 계산을 건너뛰어, 홈 화면과 전투에서 프레임마다 하는 일이 약 30% 줄었어요.', '안 쓰는 코드와 겹치는 코드를 정리했어요.', '게임을 켤 때 만드는 캐릭터를 16명에서 8명으로 줄였어요. 미출시 캐릭터는 처음 필요할 때 만들어요.', '기술을 쓸 때 잠깐 멈칫하던 끊김을 크게 줄였어요.', '파티클이 매 프레임 그래픽카드로 보내던 양을 줄였어요.'],
+    fix: ['관리자 모드를 켜면 폰이 멈추던 문제를 고쳤어요. 홈 무대에는 8명만 서요.', '저장된 팀 정보가 깨지면 AI 매칭 화면이 안 열리던 문제를 고쳤어요.', '주환의 바벨 낙하가 메모리에 남던 문제를 고쳤어요.'] } },
+  { v: 'V4.3', d: '2026.12.10', old: ['V80', 'V81'], c: {
     con: ['익배가 미출시 캐릭터가 됐어요. 출시 캐릭터는 8명이에요.'],
-    fix: ['폰에서 토너먼트 버튼이 두 줄로 깨지던 문제를 고쳤어요.'] } },
-  { v: 'V79', d: '2026.12.09', c: {
+    fix: ['폰에서 토너먼트 버튼이 두 줄로 깨지던 문제를 고쳤어요.', '관리자 모드 비밀번호를 틀리면 게임이 멈추던 문제를 고쳤어요.'],
+    sys: ['업적을 어려운 8개만 남기고, 새 업적 「한길잡기」를 넣었어요. 특급 없이 한길 1명을 이기면 돼요.', '관리자 모드 비밀번호가 바뀌었어요.'],
+    bal: ['형진이 3급이 됐어요.'] } },
+  { v: 'V4.2', d: '2026.12.09', old: ['V79'], c: {
     bal: ['행동할 때마다 돌아오는 주력이 등급마다 달라요. 특급 15, 1급 이하 12예요.', '한길의 방패가 막는 확률이 기술마다 달라요. 평타 50%부터 네 번째 능력 10%까지예요.', '영역 대결에서 두 영역이 함께 열리고 함께 닫혀요.', '재규는 행동한 쪽이 앞에 남아 다음 공격을 맞고 교대해요.'],
     sys: ['흑섬이 크리티컬로 바뀌고, 홈 화면 말고는 한자가 나오지 않아요.'],
     fix: ['관리자 모드 비밀번호를 틀리면 폰이 멈추던 문제를 고쳤어요.'] } },
-  { v: 'V78', d: '2026.12.09', c: {
+  { v: 'V4.1', d: '2026.12.09', old: ['V78'], c: {
     fix: ['재원의 콜파머 슛, 조바오의 드럼통, 관리자 모드에서 게임이 멈추던 문제를 고쳤어요.'],
     bal: ['영역전개는 10턴부터 쓸 수 있고, 쿨타임은 영역이 끝난 뒤부터 세요. 특급은 쿨타임이 없어요.', '수적 열세, 영역전연, 후공 보정 규칙을 없앴어요. 한길의 최강은 영역 공격에도 적용돼요.'],
     con: ['코윤이 미출시 캐릭터가 됐어요.'],
     sys: ['영역 대결 화면이 새로워지고 상태 칩이 간단해졌어요.'],
     qol: ['도감 창은 손잡이를 끌어 크기를 바꿔요.'] } },
-  { v: 'V77', d: '2026.12.08', c: {
+  { v: 'V4.0', d: '2026.12.08', h: '관리자 모드와 미출시 탭', old: ['V77'], c: {
     con: ['새 캐릭터 코윤(4급)과 재규(3급, 규언과 재원)가 나왔어요.'],
     sys: ['관리자 모드가 생겼어요. 미출시 캐릭터는 관리자 모드에서만 쓸 수 있어요.', '도감을 새로 썼어요. 얼굴은 늘 사진으로 나오고, 상태 태그가 서로 겹치지 않아요.'],
     bal: ['특급 주력 +30, 영역 공격은 피하거나 막을 수 없고 피해 +25%, 방어력은 최대 90%, 영역 대결은 4턴이에요.', '익배는 최홍림을 소환해요.'] } },
-  { v: 'V72', d: '2026.11.30', c: {
-    bal: ['한길이 더 강해졌어요. 모든 기술의 피해가 올라 홍림을 약 76%, 야동을 약 72% 확률로 이겨요.'] } },
-  { v: 'V71', d: '2026.11.30', c: {
-    bal: ['등급이 정해졌어요. 특급 한길·홍림·야동, 1급 대도·예성, 2급 조바오·제웅, 3급 호창·익배, 4급 형진·채호·주환·홍찬·동연이에요.', '특급 세 명이 강해지고, 특급끼리는 서로 물고 물려요. 한길은 홍림에게, 홍림은 야동에게, 야동은 한길에게 강해요.'],
+  { v: 'V3.4', d: '2026.11.30', old: ['V71', 'V72'], c: {
+    bal: ['등급이 정해졌어요. 특급 한길·홍림·야동, 1급 대도·예성, 2급 조바오·제웅, 3급 호창·익배, 4급 형진·채호·주환·홍찬·동연이에요.', '특급 세 명이 강해지고, 특급끼리는 서로 물고 물려요. 한길은 홍림에게, 홍림은 야동에게, 야동은 한길에게 강해요.', '한길이 더 강해졌어요. 모든 기술의 피해가 올라 홍림을 약 76%, 야동을 약 72% 확률로 이겨요.'],
     fix: ['팀전에서 야동의 여장이 너무 빨리 쌓이던 것을 맞췄어요.', '도감 설명의 틀린 숫자와 이름을 고쳤어요.'] } },
-  { v: 'V70', d: '2026.11.28', c: {
-    bal: ['한길의 기술 주력 비용을 낮췄어요.', '잘 안 쓰던 기술(여장괴물 강림, 드롭킥, 바벨 낙하, 덩크)을 더 자주 쓰게 맞췄어요.', '2~4급 사이의 실력 차이를 줄였어요.'],
+  { v: 'V3.3', d: '2026.11.28', old: ['V69', 'V70'], c: {
+    bal: ['오줌받아라가 쌓일 때마다 공격력이나 방어력을 20%씩 깎아요.', '한길의 기술 피해를 올렸어요.', '잘 안 쓰던 기술(여장괴물 강림, 광대 드릴, 역류, 드롭킥, 바벨 낙하, 덩크, 따라 하기)을 강하게 하고 더 자주 쓰게 맞췄어요.', '한길의 기술 주력 비용을 낮췄어요.', '2~4급 사이의 실력 차이를 줄였어요.'],
+    fix: ['도감의 대도 도둑 체질 설명을 고쳤어요.'],
     art: ['특급 세 명은 전투 중에 오라를 둘러요.'] } },
-  { v: 'V69', d: '2026.11.28', c: {
-    bal: ['오줌받아라가 쌓일 때마다 공격력이나 방어력을 20%씩 깎아요.', '한길의 기술 피해를 올렸어요.', '잘 안 쓰던 기술(여장괴물 강림, 광대 드릴, 역류, 드롭킥, 덩크, 따라 하기)을 강하게 했어요.'],
-    fix: ['도감의 대도 도둑 체질 설명을 고쳤어요.'] } },
-  { v: 'V68', d: '2026.11.28', c: {
+  { v: 'V3.2', d: '2026.11.28', old: ['V68'], c: {
     bal: ['한길 「최강」: 한길의 공격은 막거나 피할 수 없어요.', '홍림의 미세한 틈새는 게임 턴이 지날수록 확률이 올라가요.', '영역 피해가 약 50% 올랐어요.', '밤샘 피시방이 열려 있는 동안 적은 주력이 2배로 들어요. 오줌받아라, 소인국, 광대지옥 효과도 바뀌었어요.'] } },
-  { v: 'V67', d: '2026.11.28', c: {
+  { v: 'V3.1', d: '2026.11.28', old: ['V67'], c: {
     con: ['캐릭터 한 명이 게임에서 빠졌어요. 그 캐릭터가 나온 기록은 남지만 다시 볼 수는 없어요.'],
     fix: ['실험실의 극단적인 능력에서 야동 설명을 실제와 맞추고, 제웅에게 다시 능력을 줬어요.'] } },
-  { v: 'V66', d: '2026.11.27', c: {
+  { v: 'V3.0', d: '2026.11.27', h: '등급·체력·영역 재설계', old: ['V66'], c: {
     bal: ['등급을 새로 나누고, 체력을 등급에 맞췄어요. 특급 1500, 1급 1250, 나머지는 1000이에요.', '야동과 제웅의 능력이 완전히 새로워졌어요. 야동은 여장 단계가 쌓이고, 제웅은 뾰족한 광대와 단단한 광대를 써요.', '영역전개, 간이영역, 영역 대결 규칙을 바꿨어요.', '바뀐 체력에 맞춰 조바오, 형진, 호창을 강하게 했어요.'],
     con: ['야동의 영역 「오줌받아라」와 제웅의 영역 「광대지옥」 무대가 새로 생겼어요.'],
     art: ['야동은 여장 단계가 오를 때마다 모습이 바뀌어요.'] } },
-  { v: 'V65', d: '2026.11.27', c: {
+  { v: 'V2.8', d: '2026.11.27', old: ['V65'], c: {
     bal: ['영역전개는 20턴부터 4턴 동안 열리고, 연 쪽의 피해가 15% 올라가요.'],
     art: ['영역전개 연출이 더 크고 강해졌어요. 간이영역과 영역 대결도 카메라가 보여 줘요.', '카메라가 부드럽게 움직여요. 갑자기 빠르게 도는 일이 크게 줄었어요.'] } },
-  { v: 'V64', d: '2026.11.27', c: {
-    fix: ['최적화 모드를 켰다 끄고 AI 매칭에서 나가면 화면이 까맣게 되던 문제를 고쳤어요.'] } },
-  { v: 'V63', d: '2026.11.27', c: {
-    opt: ['최적화 모드에서는 캐릭터 외곽선을 끄고, 쓰지 않는 빛 효과와 경기장을 메모리에서 내려요.'],
-    fix: ['최적화 모드를 켤 때 게임이 꺼질 수 있던 부분을 고쳤어요.'] } },
-  { v: 'V62', d: '2026.11.26', c: {
-    opt: ['최적화 모드 전용 「최적화 무대」가 생겼어요.', '프레임 제한을 없앴어요.'] } },
-  { v: 'V61', d: '2026.11.26', c: {
-    sys: ['팀전에서 노릴 상대를 남은 체력에 따라 정해요. 체력이 적은 적일수록 자주 노려요.'],
-    opt: ['높은 주사율 화면에서도 프레임이 고르게 나와요.'],
-    fix: ['최적화 모드나 동작 줄이기 설정에서 기술 이름, 피해 숫자 같은 팝업이 안 보이던 문제를 고쳤어요.'] } },
-  { v: 'V60', d: '2026.11.26', c: {
-    opt: ['홈 화면에 느린 기기용 「최적화 모드」 스위치가 생겼어요. 해상도, 빛 효과, 파티클을 줄이고 1000판은 100판으로 돌려요.'],
-    fix: ['학교 경기장의 나무가 홈 화면의 캐릭터를 가리던 문제를 고쳤어요.'] } },
-  { v: 'V59', d: '2026.11.26', c: {
-    qol: ['팀전에서 노릴 상대를 직접 고르지 않아도 돼요. 남은 체력이 가장 적은 적을 자동으로 노려요.'] } },
-  { v: 'V58', d: '2026.11.25', c: {
+  { v: 'V2.7', d: '2026.11.26', old: ['V60', 'V61', 'V62', 'V63', 'V64'], c: {
+    opt: ['홈 화면에 느린 기기용 「최적화 모드」 스위치가 생겼어요. 해상도, 빛 효과, 파티클을 줄이고 1000판은 100판으로 돌려요.', '높은 주사율 화면에서도 프레임이 고르게 나와요.', '최적화 모드 전용 「최적화 무대」가 생겼어요.', '프레임 제한을 없앴어요.', '최적화 모드에서는 캐릭터 외곽선을 끄고, 쓰지 않는 빛 효과와 경기장을 메모리에서 내려요.'],
+    fix: ['학교 경기장의 나무가 홈 화면의 캐릭터를 가리던 문제를 고쳤어요.', '최적화 모드나 동작 줄이기 설정에서 기술 이름, 피해 숫자 같은 팝업이 안 보이던 문제를 고쳤어요.', '최적화 모드를 켤 때 게임이 꺼질 수 있던 부분을 고쳤어요.', '최적화 모드를 켰다 끄고 AI 매칭에서 나가면 화면이 까맣게 되던 문제를 고쳤어요.'],
+    sys: ['팀전에서 노릴 상대를 남은 체력에 따라 정해요. 체력이 적은 적일수록 자주 노려요.'] } },
+  { v: 'V2.6', d: '2026.11.25', old: ['V58', 'V59'], c: {
     bal: ['1:1에서 같은 등급끼리 한쪽만 이기던 대진을 줄였어요. 거인이 된 홍림은 멈추지 않아요.'],
     fix: ['넉백 뒤 캐릭터가 굳어 있던 문제를 고치고, 토너먼트 추첨과 무작위 팀이 고르게 섞여요.'],
-    sys: ['저장한 경기와 명장면에 저장한 버전이 나와요.'] } },
-  { v: 'V57', d: '2026.11.25', c: {
+    sys: ['저장한 경기와 명장면에 저장한 버전이 나와요.'],
+    qol: ['팀전에서 노릴 상대를 직접 고르지 않아도 돼요. 남은 체력이 가장 적은 적을 자동으로 노려요.'] } },
+  { v: 'V2.5', d: '2026.11.24', old: ['V55', 'V56', 'V57'], c: {
+    bal: ['팀전에서 홍찬의 거울이 팀원도 지켜 줘요.', '조바오의 탱커는 체력이 절반 넘게 남았을 때만 막아 줘요.', '야동의 러시아형 부르기는 여러 명을 맞히면 기절 확률이 절반이에요.', '1:1에서 낮은 등급이 높은 등급을 이기던 대진 4개를 고쳤어요.', '플래시 셀카의 기절 확률을 45%에서 20%로 낮추는 등 수치를 조정했어요.'],
     fix: ['형진의 공부, 채호의 진짜 천재 숫자가 도감과 상태 칩에서 실제와 다르던 것을 고쳤어요.'] } },
-  { v: 'V56', d: '2026.11.24', c: {
-    bal: ['1:1에서 낮은 등급이 높은 등급을 이기던 대진 4개를 고쳤어요.', '플래시 셀카의 기절 확률을 45%에서 20%로 낮추는 등 수치를 조정했어요.'] } },
-  { v: 'V55', d: '2026.11.24', c: {
-    bal: ['팀전에서 홍찬의 거울이 팀원도 지켜 줘요.', '조바오의 탱커는 체력이 절반 넘게 남았을 때만 막아 줘요.', '야동의 러시아형 부르기는 여러 명을 맞히면 기절 확률이 절반이에요.'] } },
-  { v: 'V54', d: '2026.11.24', c: {
-    qol: ['HUD 상태 칩의 「+N」을 누르면 그 캐릭터의 칩을 모두 볼 수 있어요.'] } },
-  { v: 'V53', d: '2026.11.23', c: {
-    sys: ['업적이 생겼어요.'],
-    qol: ['부적을 길게 누르면 그 기술의 설명이 나와요.'] } },
-  { v: 'V52', d: '2026.11.22', c: {
-    sys: ['결과 화면에 누가 얼마나 때렸는지 보여 주는 기록판과 MVP가 생겼어요.'],
-    qol: ['폰의 세로·가로 화면에서 상태 칩과 부적이 더 잘 보여요.'],
+  { v: 'V2.4', d: '2026.11.22', old: ['V52', 'V53', 'V54'], c: {
+    sys: ['결과 화면에 누가 얼마나 때렸는지 보여 주는 기록판과 MVP가 생겼어요.', '업적이 생겼어요.'],
+    qol: ['폰의 세로·가로 화면에서 상태 칩과 부적이 더 잘 보여요.', '부적을 길게 누르면 그 기술의 설명이 나와요.', 'HUD 상태 칩의 「+N」을 누르면 그 캐릭터의 칩을 모두 볼 수 있어요.'],
     opt: ['1000판을 돌릴 때 화면이 멈추지 않고 진행 막대가 나와요.'],
     fix: ['날아가던 캐릭터가 공중에서 제자리로 끌려가던 문제를 고쳤어요.'] } },
-  { v: 'V51', d: '2026.11.21', c: {
-    art: ['캐릭터 움직임이 자연스러워졌어요. 공격은 엉덩이부터 움직이고, 걷기와 점프도 새로워졌어요.', '캐릭터마다 기다리는 버릇, 쓰러지는 동작, 이긴 뒤 세리머니가 생겼어요.'],
-    fix: ['전투 불능 연출이 나오지 않던 문제를 고쳤어요.'] } },
-  { v: 'V50', d: '2026.11.21', c: {
+  { v: 'V2.3', d: '2026.11.21', old: ['V50', 'V51'], c: {
     bal: ['특급 캐릭터의 공격 피해를 약 5% 올렸어요.', '홍림의 미세한 틈새가 모든 공격에 적용돼요.'],
-    fix: ['캐릭터 소개와 전투 기록의 틀린 문구를 고쳤어요.'] } },
-  { v: 'V49', d: '2026.11.11', c: {
+    fix: ['캐릭터 소개와 전투 기록의 틀린 문구를 고쳤어요.', '전투 불능 연출이 나오지 않던 문제를 고쳤어요.'],
+    art: ['캐릭터 움직임이 자연스러워졌어요. 공격은 엉덩이부터 움직이고, 걷기와 점프도 새로워졌어요.', '캐릭터마다 기다리는 버릇, 쓰러지는 동작, 이긴 뒤 세리머니가 생겼어요.'] } },
+  { v: 'V2.2', d: '2026.11.11', old: ['V49'], c: {
     bal: ['예성의 사춘기 대폭발은 주력 무제한 대신 주력을 절반만 쓰고, 6턴 동안 이어져요. 여드름 짜기는 주력 35예요.', '홍림에게 새 패시브 「미세한 틈새」가 생겼어요. 10턴마다 한 단계씩 3단계까지 오르고, 단계마다 확률이 20% 올라요. 터지면 방어력, 방패, 회피를 무시하고 때려요.', '한길은 회복을 4번, 홍림은 3번 써요.', '1급을 살짝 약하게 했어요.'] } },
-  { v: 'V48', d: '2026.11.10', c: {
+  { v: 'V2.1', d: '2026.11.10', old: ['V48'], c: {
     sys: ['공격이 평타와 능력1~4로 나뉘었어요. 뒤의 능력일수록 강해요.'],
     bal: ['등급마다 기술 피해의 최대치가 생겼어요. 평타는 1급 110부터 4급 80까지, 능력4는 1급 280부터 4급 250까지예요.', '특급은 피해 제한이 없고, 피해와 영역전개 효과가 강해졌어요. 다른 등급의 영역전개 피해는 300까지예요.', '한길의 방패는 40%~10% 확률로 막아요. 흑섬(지금의 크리티컬)은 피해가 2.5배이고 방어력을 무시해요.', '회복은 200~250, 자연회복은 150~200이에요. 주력은 턴마다 15씩 돌아와요.', '특급이 아닌 캐릭터의 복잡한 패시브를 합치거나 없앴어요.'] } },
-  { v: 'V47', d: '2026.11.10', c: {
+  { v: 'V2.0', d: '2026.11.10', h: '연출 대개편', old: ['V47'], c: {
     art: ['애니메이션을 더 멋지고 섬세하게 고쳤어요.'],
     sys: ['UI를 더 멋지게 바꿨어요.'],
     bal: ['밸런스가 맞지 않던 부분을 고쳤어요.'] } },
-  { v: 'V46', d: '2026.11.07', c: {
+  { v: 'V1.4', d: '2026.11.07', old: ['V46'], c: {
     bal: ['한길의 방패는 50%~10% 확률로 막아요.', '조바오는 체력이 1250이 되고, 때린 상대 체력의 5%를 회복해요.', '영역전개에 드는 주력을 조금 줄였어요.', '특급의 피해를 올리고, 기술 전체의 밸런스를 맞췄어요.'],
     fix: ['오류를 고쳤어요.'] } },
-  { v: 'V45', d: '2026.11.04', c: {
+  { v: 'V1.3', d: '2026.11.04', old: ['V45'], c: {
     sys: ['게임 메인 화면 위에 버전이 나와요.', '게임을 아티팩트로 바로 열 수 있어요.'] } },
-  { v: 'V44', c: {
+  { v: 'V1.2', old: ['V44'], c: {
     sys: ['화면 위에 버전 표시가 생겼어요.'],
     bal: ['조바오의 공격력을 절반으로 줄이고 탱커에 맞게 맞췄어요. 5턴마다 100 회복은 없앴어요.'] } },
-  { v: 'V43', c: {
+  { v: 'V1.1', old: ['V43'], c: {
     bal: ['턴마다 돌아오는 주력은 10, 반전술식은 주력 20이에요. 캐릭터마다 주력량을 새로 정했어요.', '등급마다 피해 제한이 생겼어요. 특급 1000, 1급 300, 2급 250, 3급 200, 4급 150이고, 공격력 버프로는 넘을 수 있어요.', '복잡한 능력을 간단하게 하고, 특정 캐릭터나 등급에게만 강해지는 패시브와 능력을 없앴어요.', '반전술식: 한길 「황금 사과」 5번, 홍림 「우유 한 잔」 4번, 주환 「프로틴 원샷」 2번, 채호 「이게 왜 되지?」 1번이에요.', '한길: 방패는 40%~10% 확률로 막고, 못 막은 공격은 35% 흡수해요. 크리에이티브 모드는 주력이 절반 들고 피해를 15% 흡수해요. 체력 400 이하에서 서바이벌 모드로 바뀌어요.', '홍림: 우유 원샷은 6턴 뒤부터 3턴 동안, 다시 쓰려면 6턴이에요. 큰놈 사냥은 거인이 아닐 때 공격 뒤 35~50의 추가타를 때려요.', '새 패시브: 예성 「예성이 리즈시절」(10% 확률로 2배 공격), 익배 「PC방」(기절 같은 효과에 걸리면 2턴 동안 받는 피해 50% 감소), 형진 「공부」(기술을 쓸 때마다 1~5단계), 주환 「힘힘힘」(피해가 강하지만 상대 방어력의 2배로 막혀요).', '대도의 패시브를 도둑 체질(회피 20%, 한 번 더 공격 20%, 영역전개 무시), 체력 바닥, 훔친 간식으로 새로 만들었어요.', '조바오가 탱커가 됐어요. 체력 1500, 팀전에서 모든 공격을 대신 맞고 기절 같은 효과를 받지 않아요.'],
     sys: ['팀전에서 공격을 한 명에게 몰지 않고 여러 명에게 나눠요.'],
     qol: ['도감의 캐릭터 설명을 이해하기 쉽게 고치고, 능력 설명이 모두 들어가요.'] } },
-  { v: 'V35', c: {
+  { v: 'V1.0', h: '3대3 팀전', old: ['V35'], c: {
     sys: ['대전과 AI 매칭에서 최대 3대3까지 할 수 있어요.'],
     con: ['새 캐릭터 호창, 형진, 홍찬, 채호가 나왔어요.'],
     bal: ['야동의 컨셉이 바뀌어 립스틱 바르기, 러시아형 부르기, 여장하기, 풀메이크업 변신을 써요.'] } },
-  { v: 'V34', c: {
+  { v: '베타 0.8', old: ['V34'], c: {
     sys: ['강함에 따라 특급, 1급~4급 등급이 나와요.'],
     qol: ['전투 속도를 조금 느리게(0.85배) 했어요.'] } },
-  { v: 'V33', c: {
-    sys: ['공격·방어 증가를 상태 칩 한 칸에 「공격+n% · 방어+n%」로 합쳐 보여 줘요.'] } },
-  { v: 'V32', c: {
+  { v: '베타 0.7', old: ['V32', 'V33'], c: {
     bal: ['예성의 사춘기 대폭발 동안 주력이 무제한이에요.'],
-    sys: ['패시브까지 포함해 모든 피해 증가와 방어가 나와요.'] } },
-  { v: 'V31', c: {
+    sys: ['패시브까지 포함해 모든 피해 증가와 방어가 나와요.', '공격·방어 증가를 상태 칩 한 칸에 「공격+n% · 방어+n%」로 합쳐 보여 줘요.'] } },
+  { v: '베타 0.6', old: ['V31'], c: {
     bal: ['특급을 뺀 캐릭터의 피해를 0.85배로 줄였어요.', '익배를 강하게 했어요. 아으 115~155, 안궁금해 130~170, 스카ㄱㄱ 105~140이에요.', '익배가 부르는 소환수의 피해가 2배(140~220)가 됐어요.'] } },
-  { v: 'V30', c: {
-    bal: ['가스라이팅은 한 판에 1번, 체력 500 이하에서만 써요.', '가스라이팅으로 부른 소환수는 체력 500으로 6턴 동안 싸워요.'] } },
-  { v: 'V29', c: {
-    bal: ['익배가 새로워졌어요. 기술이 아으, 안궁금해, 스카ㄱㄱ로 바뀌고, 가스라이팅으로 소환수를 불러요.'],
+  { v: '베타 0.5', old: ['V29', 'V30'], c: {
+    bal: ['익배가 새로워졌어요. 기술이 아으, 안궁금해, 스카ㄱㄱ로 바뀌고, 가스라이팅으로 소환수를 불러요.', '가스라이팅은 한 판에 1번, 체력 500 이하에서만 써요.', '가스라이팅으로 부른 소환수는 체력 500으로 6턴 동안 싸워요.'],
     con: ['익배의 영역전개 「밤샘 피시방」이 생겼어요.'] } },
-  { v: '4단계', h: '장애대전 3D · V28까지', c: {
+  { v: '베타 0.4', h: '장애대전 3D', c: {
     con: ['친구 컨셉으로 이름을 바꾸고, 예성·동연·주환이 들어와 11명이 됐어요.'],
     sys: ['메뉴를 대전, AI 매칭, 토너먼트, 도감으로 정리했어요.', '전투 중에 맵이 바뀌던 것을 없앴어요.'],
     bal: ['체력을 1500, 1250, 1000 세 가지로 고정했어요.', '모든 피해와 주력 수치를 5의 배수로 맞췄어요.'] } },
-  { v: '3단계', h: '주술대전 3D', c: {
+  { v: '베타 0.3', h: '주술대전 3D', c: {
     art: ['게임이 3D가 됐어요. 3D 모델에 사진 얼굴이 붙고, 사운드가 생겼어요.'],
     sys: ['대전 준비, 커스텀 대전, 토너먼트, 실험실, 전투 분석, 캐릭터 도감, 리플레이가 생겼어요.', '커스텀 대전에서 1:1, 2:1, 2:2와 규칙 끄기, 특수 규칙, 극단적인 능력, 1000판을 골라요.', '기록, 명장면, 승률표와 캐릭터 비교가 생겼어요.'],
     con: ['천 개의 도리이, 빌딩 옥상 같은 무대가 늘었어요.'] } },
-  { v: '2단계', h: '주술 대전 · 2D', c: {
+  { v: '베타 0.2', h: '주술 대전 · 2D', c: {
     con: ['캐릭터가 8명으로 늘고, 무대 4곳이 생겼어요.'],
     sys: ['난이도를 고를 수 있어요.'] } },
-  { v: '1단계', h: '최강 vs 저주의 왕 · 2D', c: {
+  { v: '베타 0.1', h: '최강 vs 저주의 왕 · 2D', c: {
     con: ['두 캐릭터가 싸우는 대전 시뮬레이터로 시작했어요. 술식, 영역전개, 영역 대결, 반전술식, 흑섬이 있었어요.'],
     sys: ['1000판 돌리기, 이름 바꾸기, 배속, 전투 기록이 있고, 능력과 패시브 설명을 모두 보여 줘요.'],
     qol: ['기술 이름에 한국어를 함께 적고, 기본 속도를 절반으로, 배속을 1·2·3·5배로 바꿨어요.'],
     bal: ['두 캐릭터의 승률을 약 49:51로 맞췄어요.', '육안, 무하한, 적응과 진화, 영역 대결 확률, 기술의 피해와 주력을 여러 번 조정했어요.', '100만 판을 돌려 보고 푸가, 흑섬, 영역전개, 무량공처, 복마어주자를 다시 맞췄어요.'],
     art: ['애니메이션을 더 화려하게 바꿨어요.'] } },
 ];
-// the home menu's line: the newest version and its keywords
-$('updSub').textContent = UPDATES[0].v + ' · ' + Object.keys(UPDATES[0].c).map(k => UPD_KINDS[k].k).join(' · ');
+// the home menu's line: the newest version
+$('updSub').textContent = UPDATES[0].v + ' · 버전별로 바뀐 점'; // (V5.2) one short line (the keywords are on the screen itself)
 let updKind = null; // the keyword picked to filter by (null: every version)
 const updDay = d => { const [y, m, dd] = d.split('.').map(Number); return new Date(y, m - 1, dd); };
 const updChip = (k, tag) => {
@@ -15747,15 +15672,24 @@ function updLine(line) {
   return li;
 }
 // the timeline's groups: a month for a dated version, then the versions no record dates, then the steps before
-const updGroup = u => u.d ? u.d.slice(0, 7) : u.h ? 'start' : 'none';
-const UPD_GROUP = { none: '날짜 기록 없음', start: '처음부터 V28까지' };
+const isBeta = u => u.v.startsWith('베타'), isMajor = u => /^V\d+\.0$/.test(u.v);
+const updGroup = u => u.d ? u.d.slice(0, 7) : isBeta(u) ? 'beta' : 'none';
+const UPD_GROUP = { none: '날짜 기록 없음', beta: '베타' };
+// (V5.2) an old V-number (saved games, replays) by its new name: V87 → V4.6; the old decimals went to the next whole number (V43.1 → V44 …)
+const UPD_OLD = (() => {
+  const m = {}; for (const u of UPDATES) for (const o of u.old || []) m[o] = u.v;
+  const dec = { 'V43.1': 'V44', 'V43.2': 'V45', 'V50.1': 'V51', 'V50.2': 'V52', 'V50.3': 'V53', 'V50.4': 'V54', 'V50.5': 'V55', 'V56.1': 'V57', 'V58.1': 'V59', 'V58.2': 'V60', 'V66.1': 'V66' };
+  for (const [o, w] of Object.entries(dec)) if (m[w]) m[o] = m[w];
+  return m;
+})();
+const verName = v => UPD_OLD[v] || v;
 // again: a keyword was tapped (the shown cards come in again); without it the screen was just opened
 function renderUpd(again) {
   const keys = $('uKeys'), list = $('uList');
   if (!list.childElementCount) { // built once: the data never changes while the page is open
     // the numbers on top: how many versions, how many changes, the newest day
     const lines = UPDATES.reduce((a, u) => a + Object.values(u.c).reduce((b, l) => b + l.length, 0), 0);
-    for (const [n, unit, label] of [[UPDATES.filter(u => u.v[0] === 'V').length, '개', '버전'], [lines, '개', '바뀐 점'], [UPDATES[0].d.slice(5), '', '최근 업데이트']]) {
+    for (const [n, unit, label] of [[UPDATES.length, '개', '버전'], [lines, '개', '바뀐 점'], [UPDATES[0].d.slice(5), '', '최근 업데이트']]) {
       const c = el('div', 'upd-stat'), b = el('b', '', String(n)); if (unit) b.append(el('small', '', unit)); c.append(b, el('span', '', label)); $('uStats').append(c);
     }
     for (const k of Object.keys(UPD_KINDS)) {
@@ -15773,7 +15707,7 @@ function renderUpd(again) {
         const h = el('h3', 'upd-mh', UPD_GROUP[g] || +g.slice(0, 4) + '년 ' + +g.slice(5) + '월'); h.append(el('small'));
         grp.append(h, el('ol', 'upd-list')); list.append(grp);
       }
-      const ks = Object.keys(u.c), li = el('li', 'upd k-' + ks[0] + (i ? '' : ' top')); li.dataset.k = ks.join(' ');
+      const ks = Object.keys(u.c), li = el('li', 'upd k-' + ks[0] + (i ? '' : ' top') + (isMajor(u) ? ' major' : '') + (isBeta(u) ? ' beta' : '')); li.dataset.k = ks.join(' ');
       const meta = el('div', 'upd-meta');
       if (u.d) { const t = el('time', 'upd-d', u.d + ' (' + '일월화수목금토'[updDay(u.d).getDay()] + ')'); t.dateTime = u.d.replace(/\./g, '-'); meta.append(t); }
       if (u.h) meta.append(el('span', 'upd-t', u.h));
@@ -15798,7 +15732,7 @@ function renderUpd(again) {
       li.style.setProperty('--i', Math.min(shown + n++, 8));
       for (const box of li.querySelectorAll('.upd-g')) box.hidden = !!updKind && box.dataset.k !== updKind; // only the picked kind's changes
     }
-    grp.hidden = !n; grp.firstChild.lastChild.textContent = n + (grp.dataset.g === 'start' ? '단계' : '번'); shown += n;
+    grp.hidden = !n; grp.firstChild.lastChild.textContent = n + '번'; shown += n;
   }
   list.classList.remove('re'); if (again) { void list.offsetWidth; list.classList.add('re'); }
   $('uDesc').textContent = updKind ? UPD_KINDS[updKind].d + ' · ' + shown + '개' : '키워드를 누르면 그 종류의 업데이트만 모아 봐요.';

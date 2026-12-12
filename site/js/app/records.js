@@ -15,7 +15,7 @@ function recordBattle(e) {
 const entryTitle = x => x.L.map(t => t.map(shortOf).join('·')).join(' VS ');
 function entryMeta(x) {
   const w = x.L[x.w].map(shortOf).join('·');
-  return w + ' 승리 · ' + x.turns + '턴 · ' + (x.fin === 'decision' ? '판정' : (FIN[x.fin] || x.fin)) + ' · ' + when(x.t) + (x.v === GAME_VER ? '' : ' · ' + (x.v ? x.v + ' 기록' : '이전 버전 기록'));
+  return w + ' 승리 · ' + x.turns + '턴 · ' + (x.fin === 'decision' ? '판정' : (FIN[x.fin] || x.fin)) + ' · ' + when(x.t) + (x.v === GAME_VER ? '' : ' · ' + (x.v ? verName(x.v) + ' 기록' : '이전 버전 기록'));
 }
 function replay(x, back) {
   launch(x.L, x.o, { kind: 'replay', title: '다시 보기', back: back || 'dex', env: x.env || 'school', tags: x.p ? ['직접 조작 기록'] : [], seed: x.seed, picks: x.p || null, saved: { w: x.w, turns: x.turns, v: x.v } });
