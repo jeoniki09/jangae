@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- characters: the 3D model, the codex and match-ups ---------- */
-let chSel = IDS[0], chComp = null, chPose = 'stance'; // opens on the strongest
+let chSel = IDS[0], chComp = null, chPose = 'stance'; // opens on the strongest (renderChars puts the 종합 순위's first here)
 const COMPANIONS = { megumi: [['mahoraga', '최홍림']] };
 // (V77) what the 미출시 tab lets slip about each locked fighter: a grade and a hint, never a name or a face
 const LOCK_HINT = {
@@ -14,6 +14,8 @@ const LOCK_HINT = {
   hyungjin: '싸우는 동안에도 뭔가를 익혀요. 오래 끌수록 위험해요.',
 };
 const lockedIds = () => IDS.filter(LOCKED);
+// (V5.4) the codex's tabs follow the 종합 순위: the average 1:1 win rate against whoever can be picked (avgOf, records.js)
+const dexOrder = () => { const P = PLAY(); return matrix ? P.slice().sort((a, b) => avgOf(matrix, b) - avgOf(matrix, a) || P.indexOf(a) - P.indexOf(b)) : P; };
 function renderModelCtl() {
   const box = $('mCtl'); box.textContent = '';
   if (chSel === 'rules' || chSel === 'locked') return;
@@ -57,8 +59,8 @@ function applyModelPose() {
 function renderChars() {
   const tabs = $('chTabs'); tabs.textContent = '';
   const locked = lockedIds();
-  if (chSel !== 'rules' && (chSel === 'locked' ? !locked.length : !IDS.includes(chSel) || LOCKED(chSel))) chSel = PLAY()[0];
-  for (const id of PLAY().concat(locked.length ? ['locked'] : [], ['rules'])) {
+  if (chSel !== 'rules' && (chSel === 'locked' ? !locked.length : !IDS.includes(chSel) || LOCKED(chSel))) chSel = dexOrder()[0];
+  for (const id of dexOrder().concat(locked.length ? ['locked'] : [], ['rules'])) {
     const b = el('button', 'ct' + (id === 'rules' || id === 'locked' ? ' rule' : '')); b.type = 'button'; b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(chSel === id));
     if (id === 'rules') { const a = el('span', 'av rule', '규'); b.append(a, el('span', '', '공통 규칙')); }
