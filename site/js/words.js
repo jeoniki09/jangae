@@ -351,7 +351,7 @@ function describe(e) {
   const ctx = { A: e.a, D: e.d, B: e.b, W: typeof e.w === 'number' ? 'T' + e.w : e.w };
   switch (e.t) {
     case 'intro':
-      return { who: e.a, title: '결전 개시', line: fmt('선공은 {A}.', ctx) + (e.ce ? ' 후공 ' + listNames(e.second) + '에게 주력 +' + e.ce + '.' : '') };
+      return { who: e.a, title: '결전 개시', line: fmt('선공은 {A}.', ctx) + (e.cut ? ' 첫 공격 피해 −' + e.cut + '%.' : '') + (e.ce ? ' 후공 ' + listNames(e.second) + '에게 주력 +' + e.ce + '.' : '') };
     case 'act': {
       const key = e.crit ? 'blackflash' : e.amp ? 'amp' : e.mv;
       let text;

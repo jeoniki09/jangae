@@ -117,7 +117,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         </ul>
         <h4>영역전개</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>「밤샘 피시방」</b><span class="ab-meta">주력 {{t('domCostLow')}} · {{t('gardenHits')}}번 × {{dr('gardenDmg')}} · 적 주력 {{t('gardenCost')}}배</span></div><p>사방이 24시 PC방으로 바뀌어요. 적 모두에게 키보드·에너지 음료·컵라면이 {{t('gardenHits')}}번 날아들고, 영역이 열린 동안 밤을 새운 적은 기술·반전술식·영역에 드는 주력이 {{t('gardenCost')}}배가 돼요. 최홍림이 나와 있으면 두 번씩 공격해요.</p></li>
+          <li><div class="ab-head"><b>「밤샘 피시방」</b><span class="ab-meta">주력 {{t('domCostLow')}} · {{t('gardenHits')}}번 × {{dr('gardenDmg')}} · 적 주력 {{t('gardenCost')}}배</span></div><p>사방이 24시 PC방으로 바뀌어요. 적 모두에게 키보드·에너지 음료·컵라면이 {{t('gardenHits')}}번 날아들고, 영역이 열린 동안 밤을 새운 적은 기술·반전술식·영역에 드는 주력이 {{t('gardenCost')}}배가 돼요.</p></li>
         </ul>
         <h4>능력</h4>
         <ul class="abil">
@@ -181,7 +181,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <h3 id="codexName-jaegyu">재규</h3>
         <h4>둘이서 한 명</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>규언 + 재원 두 사람</b><span class="ab-meta">체력 각 {{t('duoHp')}} · 공격하고 맞으면 교체 · 둘 다 쓰러져야 패배</span></div><p>재규는 축구하는 두 사람, <b>규언</b>(안경)과 <b>재원</b>이에요. 앞에 나온 사람이 공격하고, 그 자리에 남아 상대 공격을 한 번 맞은 뒤 다른 사람과 교체돼요. 그 사이 아무도 안 때리면 재규의 다음 차례에 교체돼요.</p><ul class="sub"><li>체력은 각자 {{t('duoHp')}}이에요. 앞사람이 쓰러지면 다른 사람이 바로 나와요.</li><li>뒤에서 쉬는 사람은 재규가 행동할 때마다 주력 +{{t('benchCe')}}, 체력 +{{t('benchHeal')}}을 회복해요.</li><li>같은 기술 이름이라도 누가 쓰느냐에 따라 완전히 달라요.</li></ul></li>
+          <li><div class="ab-head"><b>규언 + 재원 두 사람</b><span class="ab-meta">체력 각 {{t('duoHp')}} · 공격하고 맞으면 교체 · 둘 다 쓰러져야 패배</span></div><p>재규는 축구하는 두 사람, <b>규언</b>(안경)과 <b>재원</b>이에요. 앞에 나온 사람이 공격하고, 그 자리에 남아 상대 공격을 한 번 맞은 뒤 다른 사람과 교체돼요. 그 사이 아무도 안 때리면 재규의 다음 차례에 교체돼요. 재규가 후공이면 규언이 첫 공격을 맞자마자 재원과 교체돼요.</p><ul class="sub"><li>체력은 각자 {{t('duoHp')}}이에요. 앞사람이 쓰러지면 다른 사람이 바로 나와요.</li><li>뒤에서 쉬는 사람은 재규가 행동할 때마다 주력 +{{t('benchCe')}}, 체력 +{{t('benchHeal')}}을 회복해요.</li><li>같은 기술 이름이라도 누가 쓰느냐에 따라 완전히 달라요.</li></ul></li>
         </ul>
         <div class="duo-who g">
           <div class="dw-h"><span class="av" data-c="jaegyu"></span><div><b>규언</b><small>안경 · 주력 {{TUNE.duoCe.g[0]}} / {{TUNE.duoCe.g[1]}}</small></div></div>
@@ -243,7 +243,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <h3 id="codexName-hyungjin">형진</h3>
         <h4>패시브</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>공부</b><span class="ab-meta">기술마다 +{{r('studySkill')}}단계 · 최대 {{t('studyMax')}} · 단계마다 공격력 +{{p('studyAtk')}}% · 방어력 +{{p('studyDef')}}%</span></div><p>기술을 쓸 때마다 공부 단계가 {{r('studySkill')}} 올라요(기본 공격은 빼고, 최대 {{t('studyMax')}}단계). 단계마다 공격력 +{{p('studyAtk')}}%, 방어력 +{{p('studyDef')}}%(100단계에서 공격력 +{{round(TUNE.studyAtk * TUNE.studyMax * 100)}}%, 방어력 +{{round(TUNE.studyDef * TUNE.studyMax * 100)}}%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요.</p></li>
+          <li><div class="ab-head"><b>공부</b><span class="ab-meta">{{t('studyStart')}}단계에서 시작 · 기술마다 +{{r('studySkill')}}단계 · 최대 {{t('studyMax')}} · 단계마다 공격력 +{{p('studyAtk')}}% · 방어력 +{{p('studyDef')}}%</span></div><p>공부 단계 {{t('studyStart')}}에서 시작해, 기술을 쓸 때마다 {{r('studySkill')}} 올라요(기본 공격은 빼고, 최대 {{t('studyMax')}}단계). 단계마다 공격력 +{{p('studyAtk')}}%, 방어력 +{{p('studyDef')}}%(100단계에서 공격력 +{{round(TUNE.studyAtk * TUNE.studyMax * 100)}}%, 방어력 +{{round(TUNE.studyDef * TUNE.studyMax * 100)}}%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요.</p></li>
         </ul>
         <h4>능력</h4>
         <ul class="abil">
@@ -303,9 +303,9 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
     <div class="common">
       <h3>공통 규칙</h3>
       <ul class="abil">
-        <li><div class="ab-head"><b>대진</b><span class="ab-meta">팀당 1~3명</span></div><p>두 팀이 번갈아 한 명씩 행동하고, 팀 안에서는 돌아가며 나와요. 한 팀이 모두 쓰러지면 끝나요. 너무 길어지면 남은 체력 비율로 판정해요.</p><ul class="sub"><li>3명 팀에 특급이 한 명뿐이면, 그 특급은 팀 차례 두 번에 한 번씩 나와요.</li><li>광역기와 영역은 여러 명을 맞히면 한 명당 피해가 줄어요(2명 {{round(TUNE.aoeSplit[1] * 100)}}%, 3명 {{round(TUNE.aoeSplit[2] * 100)}}%).</li><li>직접 조작할 때 노릴 적은 자동으로 정해지고, 발밑 고리가 빛나요.</li><li>반사 피해처럼 양쪽이 한꺼번에 모두 쓰러지면, 그때 행동한 쪽이 판정으로 이겨요.</li></ul></li>
+        <li><div class="ab-head"><b>대진</b><span class="ab-meta">팀당 1~3명</span></div><p>두 팀이 번갈아 한 명씩 행동하고, 팀 안에서는 돌아가며 나와요. 한 팀이 모두 쓰러지면 끝나요. 너무 길어지면 남은 체력 비율로 판정해요.</p><ul class="sub"><li><b>선공·후공 보정</b> — 먼저 하는 쪽의 첫 공격은 피해가 {{p('firstCut')}}% 줄고, 나중에 하는 쪽은 모두 주력 +{{t('secondCe')}}을 더 갖고 시작해요.</li><li>3명 팀에 특급이 한 명뿐이면, 그 특급은 팀 차례 두 번에 한 번씩 나와요.</li><li>광역기와 영역은 여러 명을 맞히면 한 명당 피해가 줄어요(2명 {{round(TUNE.aoeSplit[1] * 100)}}%, 3명 {{round(TUNE.aoeSplit[2] * 100)}}%).</li><li>직접 조작할 때 노릴 적은 자동으로 정해지고, 발밑 고리가 빛나요.</li><li>반사 피해처럼 양쪽이 한꺼번에 모두 쓰러지면, 그때 행동한 쪽이 판정으로 이겨요.</li></ul></li>
         <li><div class="ab-head"><b>등급</b><span class="ab-meta">특급 · 1급 · 2급 · 3급<span class="ur"> · 4급</span></span></div><p>한길·홍림·야동이 특급, 예성·대도가 1급, 익배·조바오·제웅이 2급, <span class="ur">형진·호창·</span>재규가 3급이에요<span class="ur">(코윤·채호·주환·홍찬·동연은 4급)</span>. 특급이 아니면 공격마다 최대 피해가 정해져 있어요.</p><ul class="sub"><li>1급: 평타 {{cap(1, 0)}} · 능력 {{cap(1, 1)}}/{{cap(1, 2)}}/{{cap(1, 3)}}/{{cap(1, 4)}}</li><li>2급: 평타 {{cap(2, 0)}} · 능력 {{cap(2, 1)}}/{{cap(2, 2)}}/{{cap(2, 3)}}/{{cap(2, 4)}}</li><li>3급: 평타 {{cap(3, 0)}} · 능력 {{cap(3, 1)}}/{{cap(3, 2)}}/{{cap(3, 3)}}/{{cap(3, 4)}}</li><li class="ur">4급: 평타 {{cap(4, 0)}} · 능력 {{cap(4, 1)}}/{{cap(4, 2)}}/{{cap(4, 3)}}/{{cap(4, 4)}}</li></ul><p>공격력 증가와 크리티컬은 이 제한에 들어가지 않아요.</p></li>
-        <li><div class="ab-head"><b>체력 · 주력 · 회복</b><span class="ab-meta">행동마다 주력 +{{t('regen')}}</span></div><p>체력은 특급 {{ch('gojo', 'hp')}}, 1급 {{ch('kashimo', 'hp')}}, 나머지 {{ch('megumi', 'hp')}}이에요(재규는 두 사람이 {{t('duoHp')}}씩). 주력은 기술을 쓰는 데 들고, 자기 행동이 끝날 때마다 누구나 {{t('regen')}}씩 차요. 기본 공격은 주력 없이 쓸 수 있어요.</p><ul class="sub"><li><b>반전술식</b>(주력 {{RCT_COST}}) — 한길 {{ch('gojo', 'rctMax')}}번, 홍림 {{ch('yuta', 'rctMax')}}번<span class="ur">, 주환 {{ch('jogo', 'rctMax')}}번, 채호 {{ch('chaeho', 'rctMax')}}번</span>. 체력을 크게 회복해요.</li><li><b>자연회복</b>(누구나) — 한 턴 쉬면 다음 턴에 체력 {{r('restHeal')}} 회복. 그 뒤 {{t('restCd')}}턴 동안 다시 못 쉬어요.</li><li>젖어 있으면 어떤 회복도 못 해요.</li></ul></li>
+        <li><div class="ab-head"><b>체력 · 주력 · 회복</b><span class="ab-meta">행동마다 주력 +{{t('regen')}}</span></div><p>체력은 특급 {{ch('gojo', 'hp')}}, 1급 {{ch('kashimo', 'hp')}}, 나머지 {{ch('megumi', 'hp')}}이에요(재규는 두 사람이 {{t('duoHp')}}씩). 주력은 기술을 쓰는 데 들고, 자기 행동이 끝날 때마다 누구나 {{t('regen')}}씩 차요. 한길은 주력 {{ch('gojo', 'ceStart')}}으로 시작해 최대 {{ch('gojo', 'ceMax')}}, 나머지는 {{ch('yuta', 'ceStart')}}으로 시작해 최대 {{ch('yuta', 'ceMax')}}이에요(대도는 주력이 없어요). 기본 공격은 주력 없이 쓸 수 있어요.</p><ul class="sub"><li><b>반전술식</b>(주력 {{RCT_COST}}) — 한길 {{ch('gojo', 'rctMax')}}번, 홍림 {{ch('yuta', 'rctMax')}}번<span class="ur">, 주환 {{ch('jogo', 'rctMax')}}번, 채호 {{ch('chaeho', 'rctMax')}}번</span>. 체력을 크게 회복해요.</li><li><b>자연회복</b>(누구나) — 한 턴 쉬면 다음 턴에 체력 {{r('restHeal')}} 회복. 그 뒤 {{t('restCd')}}턴 동안 다시 못 쉬어요.</li><li>젖어 있으면 어떤 회복도 못 해요.</li></ul></li>
         <li><div class="ab-head"><b>공격력 · 방어력</b><span class="ab-meta">±N% · 방어력은 최대 {{p('defCap')}}%</span></div><p><b>공격력 +N%</b>면 주는 피해가 N% 늘고, <b>방어력 +N%</b>면 받는 피해가 N% 줄어요. −면 반대예요. 지금 붙어 있는 걸 모두 합친 값이 캐릭터 이름 아래에 나와요.</p></li>
         <li><div class="ab-head"><b>크리티컬</b><span class="ab-meta">평타 {{p('bfBase')}}% · 피해 {{t('bfMult')}}배</span></div><p>평타가 {{p('bfBase')}}% 확률로 {{t('bfMult')}}배 피해로 터져요. 방어력을 무시하고, 주력 +{{t('bfCe')}}, 맞은 상대는 {{p('bfStun')}}% 확률로 1턴 멈춰요.</p></li>
         <li><div class="ab-head"><b>기본 공격만</b><span class="ab-meta">다음 행동 1번</span></div><p>몇몇 기술(한길의 허둥지둥, 규언의 「어어?」 드리블 등)에 걸리면 다음 행동에 기본 공격만 할 수 있어요.</p></li>
