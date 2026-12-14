@@ -8,7 +8,7 @@ Scripts load in the order listed in `index.html`. They are plain scripts sharing
 a file may use anything from a file listed before it at load time, and anything at all inside
 functions that run later.
 
-## V50 to V5.5: published straight to this artifact (the repository was out of reach; from V88 (5.0) the GitHub repository, branch `jangae`, holds the same files)
+## V50 to V5.6: published straight to this artifact (the repository was out of reach; from V88 (5.0) the GitHub repository, branch `jangae`, holds the same files)
 
 **Version numbers (V5.2, the user's rule):** a big update adds 1, a small one 0.1; before the game took its present shape it is 베타 0.x.
 The entries below keep the old V-numbers; this is how they map (`UPDATES[].old` in `js/app/updates.js`, `verName()` turns an old
@@ -27,6 +27,14 @@ label in a saved game into the new one):
 | V1.3 | V45 | V2.8 | V65 | V5.0 | V88 |
 | V1.4 | V46 | V3.0 | V66 (등급·체력·영역 재설계) | V5.1 | V89 |
 | | | V3.1–V3.3 | V67, V68, V69–V70 | V5.2 | this one |
+
+V5.6 (the user's list, values as given; nothing else retuned. PRE recomputed, 10000 per pair; golden `3740 fights 88b12f760ca14fd1`, manual `120 manual fights, 2129 stops e78d229211fde241`, fuzz 1500 no problems):
+- 한길's 방패 (`BLOCK_BY_SLOT`) 50/40/30/20/10 → 40/30/20/10/10. 한길's hand −15% (rounded to 5): strike 70–90 → 60–75, blue 90–115 → 75–100, red 110–135 → 95–115, purple 190–230 → 160–195, selfPurple 225–270 → 190–230 (모루 지옥 itself only loses the +20%).
+- A domain's blow loses its +20% (`domDmgK` 1.2 → 1; `DOM_CAP` stays 360). The owner's +15% while the domain is open (5 of its turns, 4 if answered with 간이영역) is as it was.
+- From game turn 30 everyone gets 15 주력 back a turn instead of 10 (`lateAt` 30, `lateRegen` 15, read where `regen` is).
+- 반전술식 (`rctMax`): 한길 4 → 5, 홍림 2 → 5, 야동 0 → 3 (화장 고치기), 조바오 0 → 2 (치킨 한 마리), 코윤 0 → 1 (해독제); 주환 2 and 채호 1 as they were. New names and lines in `RCT_NAME`/`RCT_LINE` (words.js), codex entries on the three cards; heal 200–250 (`rctHeal`), the generic heal animation.
+- 업적 한길잡기: 1:1 only, with a fighter below 특급 (`feats.js`).
+- PRE (all 16): 한길 99.9, 홍림 68.3, 야동 67.8 | 예성 59.7, 대도 55.5 | 조바오 52.4, 익배 47.0, 제웅 45.1 | 형진 47.6, 재규 39.1, 호창 36.5 | 코윤 47.5, 주환 35.7, 채호 33.7, 동연 32.2, 홍찬 32.1. Against the released only: 한길 99.8, 야동 64.6, 홍림 55.6, 예성 52.0, 조바오 50.7, 대도 39.0, 익배 32.6, 재규 31.9, 제웅 23.8.
 
 V5.5 (the user's list: the V5.4 balance check's items 1 (not 한길) and 2, 3, 5–19; no ability too dear; 주력 should run short when only the dear abilities are used; every fighter and the whole game balanced. The user's answers: grade targets 홍림·야동 70, 1급 60, 2급 52, 3급 45, 4급 38 (1:1 average against all); the first-move fix left to me; 한길 not touched at all. PRE recomputed, 10000 per pair; golden `3740 fights 32de7387db54fb99`, manual `120 manual fights, 1901 stops 1158d450fc2103fc`, fuzz 2000 no problems):
 - 한길's numbers are all as they were (moves, `CHAR.gojo`, `voidDmg`, `AI.gojo`, his passives). The sum of everyone's averages is fixed (800 over 16), so with 한길 at ~100 the targets were met 2.5 points lower each, with the same gaps: PRE 홍림 71.2, 야동 67.8 | 예성 57.1, 대도 57.0 | 익배 50.4, 제웅 48.8, 조바오 48.5 | 형진 44.3, 재규 42.1, 호창 38.7 | 코윤 36.4, 채호 35.0, 홍찬 34.4, 주환 34.2, 동연 34.1 (한길 100.0). Grade against grade (row beats column, 홍림·야동 = G0): G0 70/68/77/84 against G1–G4; G1 57/63/77 against G2–G4; G2 54/66; G3 53.

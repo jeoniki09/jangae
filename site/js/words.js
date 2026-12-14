@@ -70,7 +70,7 @@ function fmt(tpl, ctx) {
 const listNames = ids => ids.map(id => names[id]).join(', ');
 const jo = (w, j) => w + (batchim(w) ? JOSA[j][0] : JOSA[j][1]);
 // what 반전술식 is called for each fighter
-const RCT_NAME = { gojo: '황금 사과', yuta: '우유 한 잔', jogo: '프로틴 원샷', chaeho: '이게 왜 되지?' }; // (V66: 하율 has none)
+const RCT_NAME = { gojo: '황금 사과', yuta: '우유 한 잔', jogo: '프로틴 원샷', chaeho: '이게 왜 되지?', nanami: '화장 고치기', panda: '치킨 한 마리', koyun: '해독제' }; // (V5.6) 야동·조바오·코윤 // (V66: 하율 has none)
 const rctName = id => RCT_NAME[id] || '반전술식';
 
 /* ---------- words ---------- */
@@ -442,7 +442,7 @@ function describe(e) {
     case 'rct': {
       const nm = rctName(e.a);
       if (e.d && e.d !== e.a) return { who: e.a, title: nm, line: fmt('{A}, ' + jo(nm, '으로') + ' {D의} 상처를 메워 준다.', ctx), amt: '+' + e.heal, amtKind: 'heal' };
-      const RCT_LINE = { jogo: '{A}, 프로틴을 원샷한다. 찢어진 근육이 더 크게 붙는다.', yuta: '{A}, 우유를 벌컥벌컥 마신다. 상처가 빠르게 아문다.', gojo: '{A}, 황금 사과를 와작 베어 문다. 체력이 차오른다.', sukuna: '{A}, 음식물 쓰레기를 맛있게 먹어 치운다. 이상하게 상처가 아문다.', chaeho: '“이게 왜 되지?” {A}, 대충 문질렀을 뿐인데 상처가 나았다.' };
+      const RCT_LINE = { nanami: '{A}, 콤팩트를 꺼내 화장을 고친다. 무너진 얼굴이 되살아난다.', panda: '{A}, 치킨 한 마리를 뼈째 먹어 치운다. 살이 차오른다.', koyun: '{A}, 왼손으로 해독제를 들이켠다. 독기가 빠지며 상처가 아문다.', jogo: '{A}, 프로틴을 원샷한다. 찢어진 근육이 더 크게 붙는다.', yuta: '{A}, 우유를 벌컥벌컥 마신다. 상처가 빠르게 아문다.', gojo: '{A}, 황금 사과를 와작 베어 문다. 체력이 차오른다.', sukuna: '{A}, 음식물 쓰레기를 맛있게 먹어 치운다. 이상하게 상처가 아문다.', chaeho: '“이게 왜 되지?” {A}, 대충 문질렀을 뿐인데 상처가 나았다.' };
       return { who: e.a, title: nm, line: RCT_LINE[e.a] ? fmt(RCT_LINE[e.a], ctx) : line('rct', e.v, ctx), amt: '+' + e.heal, amtKind: 'heal' };
     }
     case 'stun':

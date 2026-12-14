@@ -7,7 +7,7 @@ const gradeRank = id => (GRADE_67.has(id) ? -1 : GRADE_N[id]);
 // (V81) only the 8 hard ones are left (the user's list): 한길잡기 is new; the rest were cut, their saved marks are simply no longer shown
 const FEATS = [
   // played by you (직접 대전): your side is the first team
-  { id: 'hangil', k: '길', name: '한길잡기', how: '특급 없이, 한길 혼자인 팀 이기기', test: c => c.won && c.foes.length === 1 && c.foes[0] === 'gojo' && c.mine.every(id => gradeRank(id) > 0) },
+  { id: 'hangil', k: '길', name: '한길잡기', how: '1급 이하 캐릭터로 1:1에서 한길 이기기', test: c => c.won && c.foes.length === 1 && c.foes[0] === 'gojo' && c.mine.length === 1 && gradeRank(c.mine[0]) > 0 }, // (V5.6) 1:1 only
   { id: 'streak10', k: '패', name: '10연승', how: '직접 대전에서 10번 연속 이기기', test: c => c.won && c.streak >= 10 },
   { id: 'comeback', k: '역', name: '역전승', how: '체력이 크게 밀리다가 이기기', test: c => c.won && c.behind <= -0.4 },
   { id: 'perfect', k: '완', name: '완벽한 승리', how: '모두 체력 80% 이상 남기고 이기기', test: c => c.won && c.mine.every(id => c.frac(id) >= 0.8) },

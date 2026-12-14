@@ -7,14 +7,14 @@ const CHAR_IDS = ['gojo', 'yuta', 'nanami', 'nobara', 'toji', 'megumi', 'panda',
 const UNRELEASED = ['koyun', 'hochang', 'jogo', 'geto', 'chaeho', 'hongchan', 'hyungjin']; // (V78) 코윤 too, (V80) 익배 too, (V5.4) 익배 released
 const CHAR = {
   // 주력 comes back TUNE.regen after each of a fighter's own actions (형진's 모범생, 풀메이크업 and 숙성 4단계 add to it)
-  gojo:   { hp: 1500, ceStart: 160, ceMax: 180, rctMax: 4, domain: 'void',   domStr: 4 },   // 반전술식 = 황금 사과
+  gojo:   { hp: 1500, ceStart: 160, ceMax: 180, rctMax: 5, domain: 'void',   domStr: 4 },   // 반전술식 = 황금 사과
   sukuna: { hp: 10000, ceStart: 0, ceMax: 0,  rctMax: 0, domain: null,     domStr: 0 },   // (V66) 67급: no ability at all — 10000 HP and a fixed, unstoppable 200 a blow
-  yuta:   { hp: 1500, ceStart: 50, ceMax: 100, rctMax: 2, domain: 'swords', domStr: 3 },   // 반전술식 = 우유 한 잔
-  nanami: { hp: 1500, ceStart: 50, ceMax: 100, rctMax: 0, domain: 'toilet', domStr: 3 },   // (V66) 특급: 여장 → 여장괴물, a stage every 5 game turns; domain 「오줌받아라」
+  yuta:   { hp: 1500, ceStart: 50, ceMax: 100, rctMax: 5, domain: 'swords', domStr: 3 },   // 반전술식 = 우유 한 잔
+  nanami: { hp: 1500, ceStart: 50, ceMax: 100, rctMax: 3, domain: 'toilet', domStr: 3 },   // (V66) 특급: 여장 → 여장괴물, a stage every 5 game turns; domain 「오줌받아라」
   nobara: { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 0, domain: 'hell',   domStr: 2 },   // (V66) 2급: pointy cheekbones; domain 「광대지옥」
   toji:   { hp: 1250, ceStart: 0,   ceMax: 0,   rctMax: 0, domain: null,     domStr: 0 },  // 천여주박: no cursed energy at all (V66 1급: 1400)
   megumi: { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 0, domain: 'garden', domStr: 1 }, // 가스라이팅: 대하율 fights in his place for a while
-  panda:  { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 0, domain: null,     domStr: 0 },  // 조바오: the tank (V43; V66 2급: 1400)
+  panda:  { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 2, domain: null,     domStr: 0 },  // 조바오: the tank (V43; V66 2급: 1400)
   kashimo: { hp: 1250, ceStart: 50, ceMax: 100, rctMax: 0, domain: null,     domStr: 0 },  // 전하를 띤 주력, and 환수호박 once (it costs him his body)
   geto:   { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 0, domain: null,     domStr: 0 },  // 주령조술: fights with the curses he has swallowed
   jogo:   { hp: 1000, ceStart: 50,  ceMax: 100, rctMax: 2, domain: null,     domStr: 0 },   // 반전술식 = 프로틴 원샷 (V66: no domain)
@@ -22,18 +22,18 @@ const CHAR = {
   hochang: { hp: 1000, ceStart: 50, ceMax: 100, rctMax: 0, domain: null,   domStr: 0 },  // 호창 (농구) (V66: no domain; 1200)
   hongchan: { hp: 1000, ceStart: 50, ceMax: 100, rctMax: 0, domain: null,   domStr: 0 },  // 홍찬 (거울 셀카)
   chaeho: { hp: 1000, ceStart: 50, ceMax: 100, rctMax: 1, domain: null,     domStr: 0 },  // 반전술식 = 이게 왜 되지?   // 채호 (재능충): any blow can turn out brilliant
-  koyun:  { hp: 1000, ceStart: 50, ceMax: 100, rctMax: 0, domain: null,     domStr: 0 },  // (V77) 코윤 (좌파·왼손·재산몰수·독): 브레인 악셀 reads and cancels a technique
+  koyun:  { hp: 1000, ceStart: 50, ceMax: 100, rctMax: 1, domain: null,     domStr: 0 },  // (V77) 코윤 (좌파·왼손·재산몰수·독): 브레인 악셀 reads and cancels a technique
   jaegyu: { hp: 650,  ceStart: 35, ceMax: 70,  rctMax: 0, domain: null,     domStr: 0 }   // (V77) 재규 = 규언 + 재원, 650 each, taking turns (hp/ce: whoever stands in front)
 };
-// block = 방패's chance to stop the move when it is aimed at 한길 (V79: set by slot below SLOTS — 평타 50%, 능력1 40%, 능력2 30%, 능력3 20%, 능력4 10%).
+// block = 방패's chance to stop the move when it is aimed at 한길 (V79: set by slot below SLOTS — V5.6: 평타 40%, 능력1 30%, 능력2 20%, 능력3·능력4 10%).
 // Every non-domain technique and basic strike can be blocked while 방패 stands (a domain's own hits and the sure hits inside one can't).
 const MOVES = {
   // 고죠 사토루
-  strike:     { cost: 0,  min: 70,  max: 90, bf: true },
-  blue:       { cost: 20, min: 90,  max: 115,  block: 0.30 },    // the target is burned out (술식 소진) for its next action blueBurn of the time
-  red:        { cost: 30, min: 110,  max: 135, block: 0.20 },
-  purple:     { cost: 30, min: 190, max: 230, block: 0.10 },
-  selfPurple: { cost: 50, min: 225, max: 270, block: 0.10 },   // 자폭 허식 「자」: cannot be dodged, may hurt 고죠 too
+  strike:     { cost: 0,  min: 60,  max: 75, bf: true },
+  blue:       { cost: 20, min: 75,  max: 100,  block: 0.30 },    // the target is burned out (술식 소진) for its next action blueBurn of the time
+  red:        { cost: 30, min: 95,  max: 115, block: 0.20 },
+  purple:     { cost: 30, min: 160, max: 195, block: 0.10 },
+  selfPurple: { cost: 50, min: 190, max: 230, block: 0.10 },   // 자폭 허식 「자」: cannot be dodged, may hurt 고죠 too
   // 료멘 스쿠나
   claw:       { cost: 0,  min: 200, max: 200 },   // (V66) 하율's only blow: always 200, and nothing can stop or soften it (hit: fixed)
   dismantle:  { cost: 20, min: 165,  max: 220, block: 0.30 },
@@ -145,6 +145,7 @@ const SHIKI = {
   mahoraga: { cost: 30, hp: 500, mv: 'mahoraga', upkeep: 0, threat: 5 }
 };
 const TUNE = {
+  lateAt: 30, lateRegen: 15,                    // (V5.6) from game turn lateAt everyone gets lateRegen back instead
   regen: 10, regenLow: 10,                      // 주력 back after each of a fighter's own actions (V5.4: 10 for everyone; V79–V5.3 특급 15, the rest 12); nothing on a stopped turn
   // 하율's 숙성: a stage every evoEvery of his own turns (evoMax at most), each evoAtk more damage and evoDef less taken.
   // From stage 4: evoRegen HP and evoCeRegen more 주력 every turn of his, and 「한 달 안 씻은 몸」 (1 use; stage 5 adds one)
@@ -164,7 +165,7 @@ const TUNE = {
   // 영역 대결 (V89: 즉시 판정): an enemy domain user free to answer (the player picks: 영역전개, 간이영역 or 무시; the AI answers clashAnswer
   // of the time when its odds are clashMinP or better) is settled on the spot. The odds: the two domStr's share, plus clashCe a point of
   // 주력 more left (both paid), within clashP. Only the winner's domain opens (its first blow and effect, as if alone); the loser paid for nothing.
-  domCost: 50, domCostLow: 40, domFrom: 10, domCdAfter: 8, domTurns: 5, simpleTurns: 4, domDmgK: 1.2, // (V78) from game turn 10; (V89) everyone domCdAfter of their own turns after the domain closes; domain blows ×domDmgK (V89: 1.25 → 1.2)
+  domCost: 50, domCostLow: 40, domFrom: 10, domCdAfter: 8, domTurns: 5, simpleTurns: 4, domDmgK: 1, // (V78) from game turn 10; (V89) everyone domCdAfter of their own turns after the domain closes; domain blows ×domDmgK (V89: 1.25 → 1.2)
   domBuffTurns: 5, domBuffDmg: 1.15,
   clashAnswer: 0.85, clashCe: 0.002, clashP: [0.1, 0.9], clashMinP: 0.4,
   swordAtk: 0, swordSelfDef: 0.45, swordSelfAtk: 0.15, peeAtk: 0.15, peeDef: 0.15, peeMax: 5, hellBack: 0.25, gardenCost: 2, // (V77) 소인국: 홍림 himself +45% def, +15% atk; 오줌받아라: 젖음 stacks (−15% atk and def each, peeMax; V87 from −12%), no healing // (V68) 오줌: a stack of −15% attack or −15% defence each of her turns; 밤샘 피시방: enemies pay gardenCost × 주력
@@ -297,8 +298,8 @@ const SLOTS = {
   chaeho: ['tap', 'copycat', 'first', 'prodigy'], nobara: ['butt', 'poke', 'drill', 'rise', 'missile'], nanami: ['blunt', 'heel', 'kiss', 'twirl', 'monster']
 };
 const SLOTS_ALT = { jaegyu: ['liftJ', 'passJ', 'dribJ', 'shootJ'] }; // (V77) 재원's hand (재규's other half)
-// (V79) 한길's 방패 stops a blow by its slot: 평타 50%, 능력1 40%, 능력2 30%, 능력3 20%, 능력4 10%; the other blockable blows one step up
-const BLOCK_BY_SLOT = [0.5, 0.4, 0.3, 0.2, 0.1];
+// (V79) 한길's 방패 stops a blow by its slot (V5.6: 평타 40%, 능력1 30%, 능력2 20%, 능력3 10%, 능력4 10%; before 50/40/30/20/10); the other blockable blows one step up
+const BLOCK_BY_SLOT = [0.4, 0.3, 0.2, 0.1, 0.1];
 {
   const done = new Set();
   for (const id of Object.keys(SLOTS)) for (const L of [SLOTS[id], SLOTS_ALT[id] || []]) L.forEach((mv, i) => { if (MOVES[mv] && MOVES[mv].block !== undefined && !done.has(mv)) { MOVES[mv].block = BLOCK_BY_SLOT[i]; done.add(mv); } });
@@ -308,7 +309,7 @@ const handSlot = (id, mv) => Math.max((SLOTS[id] || []).indexOf(mv), (SLOTS_ALT[
 const SLOT_CAP = { 1: [110, 140, 170, 210, 280], 2: [100, 130, 160, 200, 270], 3: [90, 120, 150, 190, 260], 4: [80, 110, 140, 180, 250] };
 // a domain in effect (V89: a clash is settled at once, so an open domain always works)
 const domOn = f => f.dom > 0;
-const DOM_CAP = 360; // a domain's hits on one target, for everyone below 특급 (300 with the domain's +20%; V77–V88 375 with +25%)
+const DOM_CAP = 360; // a domain's hits on one target, for everyone below 특급 (set as 300 with the domain's +20%; V77–V88 375 with +25%; V5.6: the +20% is gone, the cap stays)
 // the ceiling for a move plus what it collects: the grade's 능력4 cap (특급: none)
 const GRADE_CAP = {}; for (const id of CHAR_IDS) GRADE_CAP[id] = GRADE_N[id] ? SLOT_CAP[GRADE_N[id]][4] : 0;
 const capOf = (f, dmg) => (GRADE_CAP[f.id] ? Math.min(dmg, GRADE_CAP[f.id]) : dmg);
@@ -1898,7 +1899,7 @@ function simulate(seed, light, lineup, opts) {
       if (me.id === 'geto') for (let i = 0; i < me.out; i++) { passives(); if (!alive(me) || !enemiesOf(me).length) break; hit(me, pickTarget(me), 'bite', { minion: true }); }
       // 가스라이팅: 대하율 strikes after 익배 (on the turn he calls it, too)
       if (me.id === 'megumi' && alive(me)) shikiTurn(me);
-      if (!me.trance) me.ce = Math.min(me.maxCe, me.ce + (GRADE_N[me.id] === 0 ? TUNE.regen : TUNE.regenLow) + (me.overtime ? TUNE.overtimeRegen : 0) + (me.evo >= TUNE.evoRegenAt ? TUNE.evoCeRegen : 0) + (me.id === 'hyungjin' ? TUNE.studyRegen : 0)); // stepped back: no 주력 comes back
+      if (!me.trance) me.ce = Math.min(me.maxCe, me.ce + (turn >= TUNE.lateAt ? TUNE.lateRegen : GRADE_N[me.id] === 0 ? TUNE.regen : TUNE.regenLow) + (me.overtime ? TUNE.overtimeRegen : 0) + (me.evo >= TUNE.evoRegenAt ? TUNE.evoCeRegen : 0) + (me.id === 'hyungjin' ? TUNE.studyRegen : 0)); // stepped back: no 주력 comes back
     }
     return acted;
   }
