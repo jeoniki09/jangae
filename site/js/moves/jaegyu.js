@@ -1,11 +1,10 @@
 'use strict';
-/* ---------- (V77) 재규 (축구): two people taking turns in front —
-   규언 (리프팅 0~5개, 삑사리 패스, 어어? 드리블, 소녀 슛, AURA) and 재원 (리프팅 10~100개, 완벽한 패스, 슈슈슉 드리블, 콜파머 슛, 신남).
-   F.jaegyu is whoever is in front (stage.js DUO); the other waits behind. ---------- */
+/* ---------- 축구부 규언 and 재원 (V77–V5.6 the two halves of 재규; V5.7 two fighters, F.jaegyu and F.jaegyuJ) —
+   규언 (리프팅 0~5개, 삑사리 패스, 어어? 드리블, 소녀 슛, AURA) and 재원 (리프팅 10~100개, 완벽한 패스, 슈슈슉 드리블, 콜파머 슛, 신남). ---------- */
 const JG = 0x2457d6, JGH = 0xa8c0ff;
 const kickTo = (b, from, to, ms, arc, spin) => throwMesh(b, from, to, ms, arc, spin); // (the same ball, kicked again: V78 throwMesh hands it over)
 const goalAt = (A, D, e) => (e.blocked ? D.chestPos().addScaledVector(dirFrom(D, A), 0.95) : D.chestPos());
-// 패스: 규언's goes the wrong way and only hits the target on the way back; 재원's finds 규언, who knocks it on
+// 패스: 규언's goes the wrong way and only hits the target on the way back; 재원's finds 규언 when he is on the same side, who knocks it on
 async function doPass(A, D, e) {
   const good = e.mv === 'passJ';
   callout(good ? '完璧' : '誤蹴', good ? '완벽한 패스' : '삑사리 패스', CSSC.jaegyu, true);
@@ -13,7 +12,7 @@ async function doPass(A, D, e) {
   A.setProp(null);
   A.to(P.kickR, 110, EASE.back); snd('whoosh'); await wait(90);
   const d = dirFrom(A, D), foot = A.pos.clone().addScaledVector(d, 0.4).setY(0.25), b = soccerMesh(0.13), to = goalAt(A, D, e);
-  const mate = duoBenchBody();
+  const mate = good && e.auraTo && F[e.auraTo] && F[e.auraTo].on ? F[e.auraTo] : null; // (V5.7) 규언 on 재원's side
   if (good && mate && mate.on && !mate.down) {
     const mf = mate.pos.clone().setY(0.3);
     await kickTo(b, foot, mf, 300, 0.4, 6); snd('tick');
@@ -29,7 +28,7 @@ async function doPass(A, D, e) {
   }
   b.visible = false;
   await landHit(A, D, e, { at: to, color: JGH, kd: 0.4 });
-  if (e.aura !== undefined) tag(A, '규언 AURA +' + TUNE.passAura + ' → ' + e.aura, '#a8c0ff', 52);
+  if (e.aura !== undefined) tag(mate || A, '규언 AURA +' + TUNE.passAura + ' → ' + e.aura, '#a8c0ff', 52);
   A.setProp('soccer');
   await wait(220); camFree(4.5);
   go(A.stance(260)); A.hold = false;
@@ -68,7 +67,7 @@ async function doDrib(A, D, e) {
 // 슛: 규언's 소녀 슛 rolls along the floor; 재원's 콜파머 슛 curls in, and he doesn't even smile
 async function doShoot(A, D, e) {
   const good = e.mv === 'shootJ';
-  if (good && !e.copied && !seenCut.has('jaegyuJshoot')) { seenCut.add('jaegyuJshoot'); await cutin('jaegyuJ', '冷静', '콜파머 슛', 'jaegyu', teamOfFighter('jaegyu') === 1); }
+  if (good && !e.copied && !seenCut.has('jaegyuJshoot')) { seenCut.add('jaegyuJshoot'); await cutin('jaegyuJ', '冷静', '콜파머 슛', 'jaegyuJ', teamOfFighter(A.id) === 1); }
   callout(good ? '冷静' : '少女', good ? '콜파머 슛' : '소녀 슛', CSSC.jaegyu, !good);
   A.hold = true; A.face = D.pos; rangedCam(A, D, 4); A.setProp(null);
   const d = dirFrom(A, D), foot = A.pos.clone().addScaledVector(d, 0.45).setY(0.16), b = soccerMesh(0.14);
@@ -91,9 +90,9 @@ async function doShoot(A, D, e) {
 }
 // AURA (규언's turn): up, he feels it; down, it drains out of him
 async function doAura(e) {
-  const A = F.jaegyu;
+  const A = F[e.a];
   if (!A || !A.on || A.down) { hud(e); return wait(100); }
-  hudTurn('jaegyu');
+  hudTurn(e.a);
   const up = e.n >= 0;
   A.hold = true; A.to(P.auraFeel, 300);
   if (up) { emit(ADD, { at: A.pos.clone().add(new V3(0, 0.3, 0)), n: 30, speed: [0.5, 2], dir: UPV, cone: 0.5, color: [0xa8c0ff, 0xffffff, 0x2457d6], size: [0.05, 0.14], life: [0.5, 1.0], drag: 1, grav: -1 }); snd('charge', 0.3); }
@@ -104,9 +103,9 @@ async function doAura(e) {
   A.hold = false; go(A.stance(300));
 }
 async function doAuraInf(e) {
-  const A = F.jaegyu;
+  const A = F[e.a];
   if (!A || !A.on || A.down) { hud(e); return wait(100); }
-  await cutin('jaegyu', '無限', 'AURA +무한', 'jaegyu', teamOfFighter('jaegyu') === 1);
+  await cutin('jaegyu', '無限', 'AURA +무한', 'jaegyu', teamOfFighter(e.a) === 1);
   callout('無限', 'AURA +무한', CSSC.jaegyu);
   A.hold = true; A.to(P.auraFeel, 300); A.expr('shout', 1200);
   pressure(A, JG, 1.4); snd('heavy');
@@ -117,7 +116,7 @@ async function doAuraInf(e) {
 }
 // 신남 (재원's turn, now and then)
 async function doHype(e) {
-  const A = F.jaegyu;
+  const A = F[e.a];
   if (!A || !A.on || A.down) { hud(e); return wait(100); }
   A.squash(0.6); sayBubble(() => A.headPos(), '가자!', 0.4, 800); snd('tick');
   emit(ADD, { at: A.headPos(), n: 18, speed: [0.5, 1.6], color: [0xffe27a, 0xa8c0ff, 0xffffff], size: [0.05, 0.1], life: [0.4, 0.7], drag: 2 });
@@ -125,7 +124,7 @@ async function doHype(e) {
   hud(e);
   await wait(500);
 }
-// the other half steps in (syncWorld swaps them right after this event)
+// (V77–V5.6) the other half stepped in; the engine no longer sends 'swap' or 'duoDown' (kept for old replays)
 async function doSwap(e) {
   const nb = DUO[e.body];
   if (nb && nb.on && !nb.down) tag(nb, DUO_NAME[e.body] + ' 차례', '#a8c0ff', 20);

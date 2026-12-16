@@ -96,7 +96,7 @@ let FIDGET_OK = true;
 
 /* The winners keep it up while the result is on: a fist pumped, little hops, a roar, a flex, or (the cool ones) a slow sway */
 const CHEER = { gojo: 'cool', sukuna: 'roar', yuta: 'hop', nanami: 'cool', nobara: 'pump', toji: 'cool', megumi: 'cool', panda: 'pump', kashimo: 'pump',
-  geto: 'cool', jogo: 'flex', hyungjin: 'pump', hochang: 'hop', hongchan: 'cool', chaeho: 'cool', koyun: 'pump', jaegyu: 'cool', jaegyuJ: 'cool' };
+  geto: 'cool', jogo: 'flex', hyungjin: 'pump', hochang: 'hop', hongchan: 'cool', chaeho: 'cool', koyun: 'pump', jaegyu: 'cool', jaegyuJ: 'cool', jahom: 'hop' };
 function startCheer(f) {
   if (REDUCE || !f.on || f.down || !f.hold) return;
   const w = P[SPEC[f.id] && SPEC[f.id].win] || {};

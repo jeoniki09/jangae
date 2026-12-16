@@ -167,7 +167,12 @@ P.beatL = { spine: [-0.08, 0, 0], chest: [-0.22, 0.12, 0], neck: [-0.1, 0, 0], h
   lHip: [-0.35, 0, 0.3], lKn: [0.55, 0, 0], rHip: [0.2, 0, -0.3], rKn: [0.5, 0, 0] };
 P.beatR = { spine: [-0.08, 0, 0], chest: [-0.22, -0.12, 0], neck: [-0.1, 0, 0], head: [-0.3, 0, 0], rSh: [-1.45, 0, -0.25], rEl: [-2.1, 0, 0], lSh: [-0.6, 0, 0.75], lEl: [-1.4, 0, 0],
   lHip: [-0.35, 0, 0.3], lKn: [0.55, 0, 0], rHip: [0.2, 0, -0.3], rKn: [0.5, 0, 0] };
-P.clawUpL = mirror(P.clawUp); P.clawDownL = mirror(P.clawDown); P.jabL = mirror(P.jabR); P.windL = mirror(P.windR);
+// (V5.7) 자홈: 제로투 (the dance: bouncing from leg to leg, elbows bent, fists by the shoulders) and singing into a fist
+P.zeroTwoL = { hips: [0, 0.28, 0.1], spine: [-0.04, 0, 0.1], chest: [-0.06, 0.28, 0.06], head: [-0.12, 0.22, 0.16], lSh: [-1.45, 0, 0.6], lEl: [-2.25, 0, 0], lHa: [0.35, 0, 0],
+  rSh: [-0.95, 0, -0.55], rEl: [-1.95, 0, 0], rHa: [0.2, 0, 0], lHip: [-0.38, 0, 0.12], lKn: [0.6, 0, 0], rHip: [0.06, 0, -0.08], rKn: [0.12, 0, 0] };
+P.singFist = { spine: [-0.06, 0, 0], chest: [-0.12, 0, 0], neck: [-0.08, 0, 0], head: [-0.25, 0, 0.08], rSh: [-1.75, 0, -0.15], rEl: [-2.35, 0, 0], rHa: [0.2, 0, 0],
+  lSh: [-0.4, 0, 0.85], lEl: [-0.6, 0, 0], lHip: [-0.1, 0, 0.12], lKn: [0.12, 0, 0], rHip: [0.08, 0, -0.1], rKn: [0.15, 0, 0] };
+P.clawUpL = mirror(P.clawUp); P.zeroTwoR = mirror(P.zeroTwoL); P.clawDownL = mirror(P.clawDown); P.jabL = mirror(P.jabR); P.windL = mirror(P.windR);
 P.flickL = mirror(P.flick); P.flick2L = mirror(P.flick2); P.kickL = mirror(P.kickR);
 // ---- the gag concepts' own moves ----
 // 제웅's headbutt; 홍림's shin kick, uppercut and giant stomp; 주환's drop kick and double biceps; drinking (우유 · 프로틴)

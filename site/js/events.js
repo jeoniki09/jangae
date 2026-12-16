@@ -103,7 +103,7 @@ function domainSphere(at, color, life, size, alpha) {
   addFx(m, life || 1100, p => { m.scale.setScalar(0.3 + EASE.in2(p) * (size || 60)); m.material.uniforms.a.value = a0 * (1 - p * 0.85); });
 }
 const DOMAIN_NAME = { void: ['鐵砧獄', '「모루 지옥」'], shrine: ['塵芥場', '「쓰레기장」'], swords: ['小人國', '「소인국」'], garden: ['徹夜', '「밤샘 피시방」'], volcano: ['筋肉道場', '「헬스장」'], court: ['籠球場', '「농구 코트」'],
-  toilet: ['放尿', '「오줌받아라」'], hell: ['顴骨地獄', '「광대지옥」'] };
+  toilet: ['放尿', '「오줌받아라」'], hell: ['顴骨地獄', '「광대지옥」'] , social: ['社會主義', '「사회주의」'] };
 // (V65) the burst: a shell of the owner's colour tears out of his chest, a dark lens of bent space right behind it, rings run
 // out along the floor, a column of light, rubble thrown off — and the world turns into the domain
 function openDomainWorld(A, kind) {
@@ -381,6 +381,15 @@ async function doDomainHits(e) {
         spikeUp(D.pos.clone().add(new V3(rnd(-0.3, 0.3), 0, rnd(-0.3, 0.3))), 2.6, 520); await wait(120);
         shock(at, 0xff3b2e, 0.9, 240); sparks(at, 0xffffff, 10, 0.8);
         snd('heavy'); D.flash(0xff6a5a, 0.8);
+        impact({ at, blur: 0.25, chroma: 0.016, ms: 220 });
+      } else if (kind === 'social') {
+        // (V5.7) 사회주의: a big red 「평등」 stamp comes down on them
+        const st = new THREE.Group(), body = outlined(new THREE.CylinderGeometry(0.5, 0.56, 0.32, 20), gagMat(0xc8202a), 1.06), grip = outlined(new THREE.CylinderGeometry(0.12, 0.17, 0.62, 12), gagMat(0x4a3424), 1.06);
+        grip.position.y = 0.46; st.add(body, grip);
+        await throwMesh(st, at.clone().add(new V3(0, 4.6, 0)), D.pos.clone().add(new V3(0, D.height + 0.15, 0)), 230, 0, 0);
+        st.visible = false;
+        ring(new V3(D.pos.x, 0.05, D.pos.z), 0xff3b3b, 0.4, 2.2, 380); shock(at, 0xff3b3b, 1.0, 260); sparks(at, 0xffffff, 10, 0.8);
+        snd('heavy'); D.flash(0xff6a6a, 0.8);
         impact({ at, blur: 0.25, chroma: 0.016, ms: 220 });
       } else if (kind === 'swords') {
         // 소인국: the giant's shoe comes down on them
@@ -835,7 +844,7 @@ async function perform(e, mine) {
     case 'clash': await doClash(e); break;
     case 'simple': await doSimple(e); break;
     case 'void': await doVoid(e); break;
-    case 'shrine': case 'swords': case 'garden': case 'volcano': case 'court': case 'toilet': case 'hell': await doDomainHits(e); break;
+    case 'shrine': case 'swords': case 'garden': case 'volcano': case 'court': case 'toilet': case 'hell': case 'social': await doDomainHits(e); break;
     case 'clashWin': await doClashWin(e); break;
     case 'dress': await doDress(e); break;
     case 'pee': await doPee(e); break;

@@ -72,7 +72,7 @@ const SPEC = {
   chaeho: { stance: 'stanceC', win: 'winC', skin: 0xeccab0, hair: 0x121214, hairStyle: 'bowl', hairBig: true, glasses: 'round', frame: 0x3a3a40,
     eye: 0x1fbf9f, iris: '#2a2024', irisDark: '#0e0a0c', lids: 0.36, mouth: 'smirk',
     top: 'hoodie', zip: true, coat: 0xa6a8ae, coat2: 0x8e9098, trim: 0xb8bac0, pants: 0x1c1c22, shoe: 0x141418 },
-  // (V77) 코윤 (좌파·왼손·재산몰수·독; no photo, a painted face): a red beret, an olive field jacket, a red band on the left arm, a poison-purple left glove
+  // (V77) 코윤 (좌파·왼손·재산몰수·독; V5.7: his photo face): a red beret, an olive field jacket, a red band on the left arm, a poison-purple left glove
   koyun: { stance: 'stanceN', win: 'winKy', skin: 0xeccab0, hair: 0x15131a, hairStyle: 'neat', glasses: null, beret: 0xc2185b,
     eye: 0xc2185b, iris: '#3a2430', irisDark: '#120a0e', lids: 0.4, mouth: 'smirk', brows: 'stern',
     top: 'jacket', coat: 0x55603f, coat2: 0x18181c, trim: 0x3e4630, pants: 0x2a2c26, shoe: 0x141416, armband: 0xd0263a, leftGlove: 0x7b2fbf },
@@ -80,6 +80,10 @@ const SPEC = {
   jaegyu: { stance: 'stanceHc', win: 'auraFeel', skin: 0xeccab0, hair: 0x111116, hairStyle: 'bowl', glasses: 'round', frame: 0x16161a,
     eye: 0x2457d6, iris: '#2a2024', irisDark: '#0e0a0c', lids: 0.34, mouth: 'smile',
     top: 'polo', coat: 0xf4f4f2, coat2: 0x23263a, trim: 0xdedee8, pants: 0x1c1c22, shoe: 0xf2f2f2, prop: 'soccer' },
+  // (V5.7) 자홈 (짜파게티 머리·람자홈자홈자홈·제로투): a heap of curly noodle-brown hair, a cream fleece jacket over the white school shirt
+  jahom: { stance: 'stanceHc', win: 'zeroTwoL', skin: 0xeccab0, hair: 0x2a1a10, hairStyle: 'noodle', noodle: 0x6b4423, glasses: null,
+    eye: 0xb8742a, iris: '#2a2024', irisDark: '#0e0a0c', lids: 0.36, mouth: 'smile',
+    top: 'hoodie', coat: 0xe9edf3, coat2: 0xc9ced8, trim: 0xf7f8fa, pants: 0x1c1c22, shoe: 0x141418 },
   // 리카 (unused now): this game's own design
   rika: { kind: 'spirit', stance: 'stanceRika', skin: 0xe2d8fa, eye: 0xff5ce0, build: { h: 1.32, sh: 1.5, arm: 1.6, leg: 1 } }
 };

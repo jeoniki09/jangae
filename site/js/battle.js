@@ -105,7 +105,7 @@ const MV_HINT = { strike: '기본 공격', claw: '기본 공격', slash: '기본
   bag: '기본 공격', heel: '정지 ' + Math.round(TUNE.heelStun * 100) + '%', kiss: '흡수 ' + Math.round(TUNE.kissDrain * 100) + '%', twirl: '전체 · 정지 ' + Math.round(TUNE.twirlStun * 100) + '%', monster: '피해 감소 무시',
   butt: '기본 공격', poke: '방어 무시', drill: '방어력 −' + Math.round(TUNE.drillCut * 100) + '%', rise: '정지 ' + Math.round(TUNE.riseStun * 100) + '%', missile: '큰 한 방' };
 const BIG_MV = new Set(['purple', 'selfPurple', 'fuga', 'world', 'beam', 'resonance', 'pcbang', 'domain', 'cloud', 'soul', 'rika', 'spear', 'hairpin', 'collapse', 'drum', 'gorilla', 'meteor', 'exam', 'dunk', 'shot', 'prodigy', 'monster', 'missile', 'twirl', 'rise']);
-const DOMAIN_KR = { void: '모루 지옥', shrine: '쓰레기장', swords: '소인국', garden: '밤샘 피시방', volcano: '헬스장', court: '농구 코트', toilet: '오줌받아라', hell: '광대지옥' };
+const DOMAIN_KR = { void: '모루 지옥', shrine: '쓰레기장', swords: '소인국', garden: '밤샘 피시방', volcano: '헬스장', court: '농구 코트', toilet: '오줌받아라', hell: '광대지옥', social: '사회주의' };
 function mvLabel(o, me) {
   if (o.mv === 'domain') return '영역전개';
   if (o.mv === 'rct') return rctName(me);

@@ -14,7 +14,6 @@ function teamOfFighter(id) {
 function buildCast() {
   for (const id of IDS) if (UNRELEASED.includes(id)) lazyBody(id); else { F[id] = new Fighter(id); F[id].hide(); CAST.push(id); }
   RIKA = new Fighter('rika'); RIKA.hide();
-  if (F.jaegyu) { DUO.g = F.jaegyu; DUO.j = new Fighter('jaegyuJ'); DUO.j.hide(); }
 }
 // (V84) an unreleased fighter's body (about 15 ms to build) is made the first time something asks for F[id]
 function lazyBody(id) {
@@ -24,10 +23,10 @@ function lazyBody(id) {
   };
   Object.defineProperty(F, id, { enumerable: true, configurable: true, set: keep, get() { const f = new Fighter(id); f.hide(); keep(f); return f; } });
 }
-/* (V77) 재규 is two people: 규언 (DUO.g, F.jaegyu at the start) and 재원 (DUO.j). F.jaegyu always points at whoever is in front;
-   the other stands just behind him (or lies there once he is down). syncWorld swaps them as the engine's snapshot says (x.body). */
+/* (V77–V5.6) 재규 was two people on one plate (규언 in front, 재원 behind). (V5.7) They are two fighters, F.jaegyu (규언) and F.jaegyuJ (재원):
+   DUO stays empty, so the old two-bodies paths below do nothing. */
 const DUO = { g: null, j: null };
-const duoBenchBody = () => (DUO.g && F.jaegyu ? (F.jaegyu === DUO.g ? DUO.j : DUO.g) : null);
+const duoBenchBody = () => null;
 function duoReset() {
   if (!DUO.g) return;
   F.jaegyu = DUO.g;
@@ -289,10 +288,8 @@ function leaveTrance(f) {
 function syncWorld(s, instant) {
   if (!s) return;
   for (const id of ST.on) {
-    if (id === 'jaegyu' && s[id] && s[id].body && DUO[s[id].body] && DUO[s[id].body] !== F.jaegyu) duoFlip(s[id], instant);
     const f = F[id], x = s[id];
     if (!x || !f.on) continue;
-    if (id === 'jaegyu' && x.duo && instant) { const b = duoBenchBody(), o = x.duo[x.body === 'g' ? 'j' : 'g']; if (b && b.on && o && o.hp <= 0 && !b.down) layDown(b, true); }
     f.setNails(x.nails);
     f.st = { stun: x.stun > 0, burn: x.burnout > 0 || x.bind > 0, rest: !!x.resting, weary: x.hp > 0 && x.hp / x.maxHp < 0.25 };
     if (x.hp <= 0 && !f.down) {
@@ -302,7 +299,7 @@ function syncWorld(s, instant) {
     }
     if (id === 'megumi' && x.hp > 0) { if (x.trance && !f.trance) enterTrance(f); else if (!x.trance && f.trance) leaveTrance(f); }
     if (x.hp > 0 && !f.actAura) f.aura = id === 'nanami' && x.dress >= 4 ? { color: [0xff5fa2, 0x7a1040, 0xffd0e0], rate: (x.dress - 3) * 5 + SP_AURA_RATE } : SP_AURA[id] && GRADE_N[id] === 0 ? { color: SP_AURA[id], rate: SP_AURA_RATE } : null; // (V66) the 여장괴물's aura; (V70) every 특급 wears one
-    if (id === 'jaegyu' && x.hp > 0 && x.auraInf && x.body === 'g' && !f.actAura) f.aura = { color: [0xa8c0ff, 0x2457d6, 0xffffff], rate: 22 }; // (V77) AURA +무한 (particles round him)
+    if (id === 'jaegyu' && x.hp > 0 && x.auraInf && !f.actAura) f.aura = { color: [0xa8c0ff, 0x2457d6, 0xffffff], rate: 22 }; // (V77) AURA +무한 (particles round him)
     if (id === 'yuta') f.setGiant(x.rika > 0 && x.hp > 0, instant); // 우유 원샷: 홍림 himself grows (the growing plays in doRikaOn)
     if (id === 'kashimo') amberLook(f, x.amber > 0 && x.hp > 0); // 사춘기 대폭발's look, face and portrait: moves/kashimo.js
     if (id === 'geto') setCurses(x.hp > 0 ? x.out : 0);
@@ -319,17 +316,6 @@ function syncWorld(s, instant) {
     if (sh.leaving) continue;
     for (const b of sh.bodies) b.setNails(x.nails || 0);
   }
-}
-
-// (V77) 재규: the other half steps in front (after each of his turns, or when the one in front goes down)
-function duoFlip(x, instant) {
-  const old = F.jaegyu, nw = DUO[x.body];
-  F.jaegyu = nw;
-  if (!nw.on) nw.show(duoSpot(new V3()), old.yaw);
-  nw.hold = false; nw.koDue = false;
-  if (old.koDue && !old.down) layDown(old, true); // felled in front: he stays where he lies
-  if (!old.down) { old.hold = false; old.face = null; }
-  if (instant) { nw.pos.copy(slotOf('jaegyu', new V3())); if (!old.down) old.pos.copy(duoSpot(new V3())); }
 }
 
 /* ---------- HUD: one plate per fighter, the side's colour on the ring and the bars ---------- */
@@ -391,25 +377,11 @@ function hudSet(s, n) {
     P0.ce.querySelector('.fill').style.width = (ce * 100).toFixed(1) + '%';
     P0.vhp.textContent = Math.max(0, Math.round(f.hp));
     if (P0.vce) P0.vce.textContent = Math.round(f.ce);
-    P0.pl.classList.toggle('ko', f.hp <= 0 && !(f.duo && f.duo[f.body === 'g' ? 'j' : 'g'].hp > 0));
+    P0.pl.classList.toggle('ko', f.hp <= 0);
     const list = chipsFor(id, f, s), key = JSON.stringify(list);
     if (lastChips[id] !== key || P0.refit) {
       lastChips[id] = key; P0.list = list;
       fillChips(P0);
-    }
-    if (f.duo) { // (V77) 재규: the face of whoever is in front, and the other half's HP under the plate
-      const fc = P0.pl.querySelector('.av.face'), want = f.body === 'j' ? 'jaegyuJ' : 'jaegyu';
-      if (fc && fc.dataset.c !== want) fc.dataset.c = want;
-      const nm = P0.pl.querySelector('.pname'), nmT = DUO_NAME[f.body];
-      if (nm && nm.dataset.duo !== nmT) { nm.dataset.duo = nmT; const sh = nm.querySelector('.short'), fu = nm.querySelector('.full'); if (fu) fu.textContent = names.jaegyu + ' · ' + nmT; if (sh) sh.textContent = nmT; if (!sh && !fu) nm.textContent = nmT; }
-      const ob = f.body === 'g' ? 'j' : 'g', o = f.duo[ob], box = P0.shk, sk = ob + ':' + Math.round(o.hp);
-      if (box.dataset.k !== sk) {
-        box.dataset.k = sk; box.textContent = '';
-        const p = el('span', 'spill big');
-        p.append(el('b', '', DUO_NAME[ob] + (o.hp <= 0 ? ' · 쓰러짐' : ' · 대기')));
-        const b = el('i'); const fill = el('i'); fill.style.width = clamp(o.hp / o.maxHp * 100, 0, 100).toFixed(0) + '%'; b.append(fill); p.append(b, el('em', '', String(Math.max(0, Math.round(o.hp)))));
-        box.append(p);
-      }
     }
     if (id === 'megumi') {
       const box = P0.shk, sm = f.hp > 0 ? f.summons || [] : [];

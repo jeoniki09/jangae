@@ -10,6 +10,7 @@ const LOCK_HINT = {
   jogo: '몸 하나로 다 해결하는 타입이에요. 어디선가 쇳소리가 들려요.',
   geto: '누군가의 상위 호환이라고 주장해요. 뭐든 삼켜 둔대요.',
   chaeho: '노력 없이 뭐든 해내는 사람이에요. 가끔 말도 안 되는 일이 터져요.',
+  jahom: '머리가 라면처럼 꼬불꼬불해요. 어디선가 노래와 춤이 시작된대요.',
   hongchan: '카메라를 손에서 놓지 않아요. 눈부심 주의.',
   hyungjin: '싸우는 동안에도 뭔가를 익혀요. 오래 끌수록 위험해요.',
 };
@@ -53,8 +54,6 @@ function applyModelPose() {
   if (chPose === 'show') { f.to(P[SHOW_POSE[chSel]], 400); if (chSel !== 'kashimo') f.aura = { color: AURA_COL[chSel], rate: 40 }; f.expr('shout', 99999); }
   else if (chPose === 'win') f.to(P[WIN_POSE[chSel]], 500);
   else f.stance(400);
-  const j = chSel === 'jaegyu' && DUO.j && DUO.j.on ? DUO.j : null; // (V78) 재원 beside him does the same: kick, 콜파머 세리머니, stand
-  if (j) { j.aura = null; j.expr('normal', 1); if (chPose === 'show') { j.to(P.kickR || P[SHOW_POSE.jaegyu], 400); j.aura = { color: AURA_COL.jaegyu, rate: 30 }; } else if (chPose === 'win') j.to(P.coldCeleb, 500); else j.stance(400); }
 }
 function renderChars() {
   const tabs = $('chTabs'); tabs.textContent = '';
@@ -102,18 +101,10 @@ function renderChars() {
   nm.addEventListener('keydown', ev => { if (ev.key === 'Enter') nm.blur(); });
   hx.append(jp, nm); if (GRADE[id]) hx.append(el('span', 'grade' + (GRADE[id] === '특급' || GRADE[id] === '67급' ? ' sp' : ''), GRADE[id])); hx.append(el('p', '', TAGLINE[id]));
   let pic = el('div', 'pic'); pic.dataset.c = id;
-  if (id === 'jaegyu') { // (V78) two people, two pictures: 규언 (안경) and 재원
-    pic = el('div', 'pic-duo');
-    for (const [c, n] of [['jaegyu', '규언'], ['jaegyuJ', '재원']]) { const w = el('div', 'pd'), p = el('div', 'pic'); p.dataset.c = c; w.append(p, el('small', '', n)); pic.append(w); }
-  }
-  hero.classList.toggle('duo', id === 'jaegyu');
   hero.append(pic, hx);
   const extra = el('div', 'char-extra'); extra.id = 'chExtra';
   const qs = el('div', 'qstats');
-  const QS = id === 'jaegyu' // (V78) 재규: each of the two
-    ? [['체력', '규언 ' + TUNE.duoHp + ' · 재원 ' + TUNE.duoHp], ['주력', '규언 ' + TUNE.duoCe.g[0] + '/' + TUNE.duoCe.g[1] + ' · 재원 ' + TUNE.duoCe.j[0] + '/' + TUNE.duoCe.j[1]], [rctName(id), '없음'], ['영역', '없음']]
-    : [['체력', String(c.hp)], ['주력', c.ceMax ? c.ceStart + ' / ' + c.ceMax : '없음'], [rctName(id), c.rctMax ? c.rctMax + '번' : '없음'], ['영역', c.domain ? DOMAIN_KR[c.domain] : '없음']];
-  qs.classList.toggle('duo', id === 'jaegyu');
+  const QS = [['체력', String(c.hp)], ['주력', c.ceMax ? c.ceStart + ' / ' + c.ceMax : '없음'], [rctName(id), c.rctMax ? c.rctMax + '번' : '없음'], ['영역', c.domain ? DOMAIN_KR[c.domain] : '없음']];
   for (const [k, v] of QS) {
     const d = el('div'); d.append(el('small', '', k), el('b', '', v)); qs.append(d);
   }
@@ -121,7 +112,7 @@ function renderChars() {
   const card = $('card-' + id); if (card) card.classList.add('show');
   if (matrix && matrix[id]) {
     const opp = PLAY().filter(x => x !== id && matrix[id][x] !== undefined).sort((x, y) => matrix[id][y] - matrix[id][x]);
-    const hard = GRADE_OF[id] === 0 ? opp : opp.filter(x => GRADE_OF[x] !== 0); // (V77) below 특급, losing to a 특급 goes without saying
+    const hard = opp; // (V5.7) 특급 count among the hard ones too (V77–V5.6 they were left out below 특급)
     const mu = el('section', 'card'); const mh = el('div', 'ch'); mh.append(el('h3', '', '상성'), el('p', 'hint', '1:1 승률이에요.'));
     const grid = el('div', 'matchups');
     for (const [lab, list] of [['강한 상대', opp.slice(0, 3)], ['어려운 상대', hard.slice(-3).reverse()]]) {

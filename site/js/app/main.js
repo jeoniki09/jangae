@@ -1,15 +1,14 @@
 'use strict';
 /* ======================= the app: screens, menus and modes ======================= */
 // portraits: img/<id>.jpg (the cut-in, the VS screen, every round avatar)
-const IMG = {}; for (const id of ['gojo', 'sukuna', 'yuta', 'nanami', 'nobara', 'toji', 'megumi', 'panda', 'kashimo', 'geto', 'jogo', 'hyungjin', 'hochang', 'hongchan', 'chaeho', 'koyun', 'jaegyu', 'jaegyuJ']) IMG[id] = 'img/' + id + '.jpg';
+const IMG = {}; for (const id of ['gojo', 'sukuna', 'yuta', 'nanami', 'nobara', 'toji', 'megumi', 'panda', 'kashimo', 'geto', 'jogo', 'hyungjin', 'hochang', 'hongchan', 'chaeho', 'koyun', 'jaegyu', 'jaegyuJ', 'jahom']) IMG[id] = 'img/' + id + '.jpg';
 IMG.maho = IMG.yuta; // (V77) 홍씨 가문의 최홍림 wears 홍림's face
 // one stylesheet rule per face: every avatar shares one picture
 (() => {
   const st = document.createElement('style');
   st.textContent = Object.keys(IMG).map(id => '.av[data-c="' + id + '"],.pic[data-c="' + id + '"]{background-image:url("' + IMG[id] + '")}' +
     (FX[id] ? '.av[data-c="' + id + '"]{background-position:' + FX[id].face + ';--fc:' + FX[id].col + '}' : '')).join('\n') +
-    // (V79) 사춘기 대폭발 keeps 예성's own photo (the old second picture had someone else's face)
-    '\n.av[data-c="jaegyuJ"]{background-position:50% 40%;--fc:' + FX.jaegyu.col + '}';
+    '';
   document.head.append(st);
 })();
 const store = {
@@ -40,7 +39,9 @@ const TAGLINE = {
   hongchan: '셀카에 진심. 플래시로 눈을 멀게 하고, 거울로 공격을 되돌리고, 인생샷 한 장으로 끝내요.',
   chaeho: '노력 없이 뭐든 잘하는 재능충. 공격도 방어도 가끔 재능이 터져요.',
   koyun: '왼손 하나로 싸우는 좌파. 독을 쌓고 재산을 몰수하고, 날아오는 기술을 읽어서 취소한 뒤 왼손으로 받아쳐요.',
-  jaegyu: '축구하는 두 사람, 규언과 재원이 공격하고 한 대 맞으면 교체하며 싸워요. 규언은 AURA가 오르락내리락, 재원은 그냥 잘해요. 둘 다 쓰러져야 져요.'
+  jaegyu: '안경 쓴 축구부 규언. AURA가 오르락내리락해서 잘 풀리면 무섭고, 안 풀리면 삑사리가 나요. 재원과 같은 팀이면 완벽한 패스를 받아요.',
+  jahom: '짜파게티 같은 머리의 자홈. 람자홈자홈자홈을 부르며 흥을 올리고, 흥이 오르면 제로투 한 번에 크게 때려요.',
+  jaegyuJ: '그냥 다 잘하는 축구부 재원. 슈슈슉 드리블과 콜파머 슛으로 싸우고, 자주 신나서 더 세져요.',
 };
 const LAB_RULES = [
   { k: 'ceInf', name: '주력 무한', sub: '모두 주력이 바닥나지 않아요.', i: '∞' },
@@ -66,7 +67,9 @@ const AWAKE = {
   hongchan: ['거울의 방', '거울이 깨지지 않아요. 몇 번이고 되돌려요.'],
   chaeho: ['진짜 천재', '재능이 두 배로 자주 터져요.'],
   koyun: ['다 읽히는 상대', '브레인 악셀이 매번 바로 다시 차서, 날아오는 기술을 거의 다 읽어요.'],
-  jaegyu: ['처음부터 AURA +무한', '규언이 AURA +무한으로 시작해요.']
+  jaegyu: ['처음부터 AURA +무한', '규언이 AURA +무한으로 시작해요.'],
+  jaegyuJ: ['끝없는 신남', '재원이 처음부터 끝까지 신나 있어요.'],
+  jahom: ['흥 폭발', '흥이 늘 가득하고, 제로투를 쉬지 않고 출 수 있어요.']
 };
 const mahoOpts = o => o; // (the old 익배 giant switch is gone; callers pass options through)
 
@@ -189,7 +192,6 @@ function modelScene(id) {
   const f = standAt(id, new V3(0, 0, 0), 0);
   turntable = { f, yaw: 0.2, spin: 0.35 };
   const bodies = [bodyBox(f)];
-  if (id === 'jaegyu' && DUO.j && DUO.j.on) bodies.push(bodyBox(DUO.j)); // (V78) both of them in view
   if (chComp === 'rika' && id === 'yuta') { RIKA.show(new V3(-0.8, 0, -0.95), 0); RIKA.hold = true; RIKA.aura = { color: [0xff5ce0, 0xb04cff, 0xffffff], rate: 18 }; bodies.push({ x: -0.8, z: -0.95, h: 4.2, w: 0.9 }); }
   if (chComp && id === 'megumi' && SHIKI_BODIES[chComp]) { // 대하율 beside him
     const b = bodyOf(SHIKI_BODIES[chComp][0]), at = new V3(1.5, 0, -1.2);
@@ -211,11 +213,11 @@ function menuScene(name, fresh) {
   if (fresh) { cam.k = 30; }
 }
 const WIN_POSE = { gojo: 'winG', sukuna: 'winS', yuta: 'winY', nanami: 'winN', nobara: 'winB', toji: 'winT', megumi: 'winM', panda: 'winP', kashimo: 'winK', geto: 'winGe' , jogo: 'winJ',
-  hyungjin: 'winHj', hochang: 'winHc', hongchan: 'winHn', chaeho: 'winC', koyun: 'winKy', jaegyu: 'auraFeel' };
+  hyungjin: 'winHj', hochang: 'winHc', hongchan: 'winHn', chaeho: 'winC', koyun: 'winKy', jaegyu: 'auraFeel', jaegyuJ: 'coldCeleb', jahom: 'zeroTwoL' };
 const SHOW_POSE = { gojo: 'swordUp', sukuna: 'bendOver', yuta: 'stompUp', nanami: 'kissBlow', nobara: 'headButt', toji: 'dash', megumi: 'summon', panda: 'beatL', kashimo: 'pinch', geto: 'vomit', jogo: 'flex',
-  hyungjin: 'bookUp', hochang: 'dunkUp', hongchan: 'selfie', chaeho: 'yawn', koyun: 'jabL', jaegyu: 'juggle' };
+  hyungjin: 'bookUp', hochang: 'dunkUp', hongchan: 'selfie', chaeho: 'yawn', koyun: 'jabL', jaegyu: 'juggle', jaegyuJ: 'kickR', jahom: 'singFist' };
 const AURA_COL = { gojo: [0x8fe3ff, 0x4d8bff], sukuna: [0x8fa31e, 0xc8d860], yuta: [0xc49bff, 0xa66cff], nanami: [0xf5c518, 0xffe27a], nobara: [0xffb98a, 0xff7a2f], toji: [0xa4efbf, 0x35c46a], megumi: [0x19b8c4, 0x9be8ee], panda: [0xff5fa2, 0xffb3d1], kashimo: [0xff6b7a, 0xfff1b0], geto: [0xc27a32, 0xb9c46a], jogo: [0xff6a1f, 0xffc06a],
-  hyungjin: [0x4f9dde, 0xb4d8f5], hochang: [0x7ac943, 0xff9d3a], hongchan: [0xe05ad8, 0xffffff], chaeho: [0x1fbf9f, 0xffe27a], koyun: [0xc2185b, 0x9b4dff], jaegyu: [0x2457d6, 0xa8c0ff] };
+  hyungjin: [0x4f9dde, 0xb4d8f5], hochang: [0x7ac943, 0xff9d3a], hongchan: [0xe05ad8, 0xffffff], chaeho: [0x1fbf9f, 0xffe27a], koyun: [0xc2185b, 0x9b4dff], jaegyu: [0x2457d6, 0xa8c0ff], jaegyuJ: [0x2457d6, 0xa8c0ff], jahom: [0xb8742a, 0xecc890] };
 // on the menus someone strikes a pose now and then
 function flourish(f) {
   f.to(P[SHOW_POSE[f.id]], 380); f.expr('shout', 900);

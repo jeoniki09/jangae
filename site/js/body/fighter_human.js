@@ -472,6 +472,24 @@ Object.assign(Fighter.prototype, {
       part(new THREE.SphereGeometry(R * 1.16, 26, 12, 0, TAU, 0, Math.PI * 0.32), bm, hc, R * 0.12, R * 0.22, -0.01, 0.01, [1.08, 0.62, 1.04]).rotation.z = 0.2;
       part(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 5), bm, hc, R * 0.05, R * 1.02, 0, 0);
     }
+    if (s.hairStyle === 'noodle') {
+      // (V5.7) 자홈's 짜파게티 머리: a dark dome under a heap of curly noodle strands, a few wavy ones hanging over the brow
+      part(new THREE.SphereGeometry(R * 1.08, 24, 14, 0, TAU, 0, Math.PI * 0.46), hair, hc, 0, 0.01, -0.004, 0.01, [1.03, 1.06, 1.04]);
+      let sd = 7; const rr = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+      const nm = this.mat(s.noodle || 0x6b4423), curl = new THREE.TorusGeometry(R * 0.19, R * 0.05, 5, 12, Math.PI * 1.5);
+      for (let i = 0; i < 46; i++) {
+        const th = rr() * TAU, ph = 0.1 + rr() * 1.2;
+        if (ph > 0.85 && Math.cos(th) > 0.35) continue; // the face stays clear
+        const r = R * (1.1 + rr() * 0.06), m = part(curl, nm, hc, Math.sin(ph) * Math.sin(th) * r, 0.012 + Math.cos(ph) * r, -0.004 + Math.sin(ph) * Math.cos(th) * r, 0.004);
+        m.rotation.set(rr() * TAU, rr() * TAU, rr() * TAU);
+      }
+      for (let i = 0; i < 6; i++) {
+        const x = (i - 2.5) * R * 0.17, pts = [];
+        for (let k = 0; k <= 4; k++) { const t = k / 4; pts.push(new V3(x + Math.sin(t * 9 + i) * R * 0.05, R * (0.62 - t * 0.42), R * (0.86 + t * 0.16))); }
+        part(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, R * 0.035, 5, false), nm, hc, 0, 0, 0, 0.003);
+      }
+      return;
+    }
     if (s.hairStyle === 'headband') {
       // 한길 (V77, from his photo): short dark hair at the sides, the crown and forehead under a black stretch headband
       part(new THREE.SphereGeometry(R * 1.03, 28, 16, 0, TAU, 0, Math.PI * 0.44), hair, hc, 0, 0.004, -0.006, 0.008, [0.99, 1.04, 1.03]);

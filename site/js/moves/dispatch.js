@@ -21,9 +21,11 @@ const ACT_FX = {
   butt: doMelee, poke: doPoke, drill: doDrill, rise: doRise, missile: doMissile,
   // (V77) 코윤 · 재규
   jab: doMelee, poison: doPoison, seize: doSeize, lefthook: doLefthook, counter: doCounter,
-  liftG: doMelee, liftJ: doMelee, passG: doPass, passJ: doPass, dribG: doDrib, dribJ: doDrib, shootG: doShoot, shootJ: doShoot
+  liftG: doMelee, liftJ: doMelee, passG: doPass, passJ: doPass, dribG: doDrib, dribJ: doDrib, shootG: doShoot, shootJ: doShoot,
+  // (V5.7) 자홈
+  hairWhip: doMelee, sauce: doSauce, ramja: doRamja, zerotwo: doZerotwo
 };
-const BIG_SIDE = new Set(['lefthook', 'shootJ', 'purple', 'selfPurple', 'fuga', 'world', 'beam', 'resonance', 'drum', 'thunder', 'uzumaki', 'meteor', 'exam', 'dunk', 'shot', 'prodigy', 'monster', 'missile', 'rise']);
+const BIG_SIDE = new Set(['zerotwo', 'lefthook', 'shootJ', 'purple', 'selfPurple', 'fuga', 'world', 'beam', 'resonance', 'drum', 'thunder', 'uzumaki', 'meteor', 'exam', 'dunk', 'shot', 'prodigy', 'monster', 'missile', 'rise']);
 async function doAct(e) {
   const A = e.shk ? shikiBody(e.shk) || F[e.a] : F[e.a];
   const D = e.sub ? shikiBody(e.sub) || F[e.d] : F[e.d]; // a blow meant for 익배 lands on 대하율

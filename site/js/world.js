@@ -278,6 +278,35 @@ const toiletRoom = (() => {
   for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + 0.3, m = new THREE.Mesh(new THREE.PlaneGeometry(7, 2.6), new THREE.MeshBasicMaterial({ map: signTex, color: 0xc8c8c8 })); m.position.set(Math.cos(a) * 19.3, 5.4, Math.sin(a) * 19.3); m.lookAt(0, 5.4, 0); G.add(m); }
   return G;
 })();
+// (V5.7) 「사회주의」 (코윤): a grey square rises round the fight — red banners on tall poles, grey blocks behind them,
+// and the same sign three times: 모두 평등 (코윤은 조금 더 평등). Nothing in it glows.
+const socialSquare = (() => {
+  const G = new THREE.Group(); G.visible = false; scene.add(G);
+  const pole = toon(0x8a8c92), flag = toon(0xc8202a, { side: THREE.DoubleSide }), block = toon(0x7a7a82), win = toon(0x4a4a52);
+  for (let i = 0; i < 18; i++) {
+    const a = i / 18 * TAU + 0.17, r = 16.2, g = new THREE.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.rotation.y = -a; G.add(g);
+    domMesh(new THREE.CylinderGeometry(0.09, 0.11, 7.2, 8), pole, g, 0, 3.6, 0);
+    const f = domMesh(new THREE.PlaneGeometry(1.9, 1.15, 6, 1), flag, g, 0.97, 6.4, 0, 0, false);
+    const P = f.geometry.attributes.position; for (let k = 0; k < P.count; k++) P.setZ(k, Math.sin(P.getX(k) * 2.4 + i) * 0.12); P.needsUpdate = true; f.geometry.computeVertexNormals();
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU, r = rnd(23, 27), h = rnd(7, 13), w = rnd(3.5, 5.5), g = new THREE.Group(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.rotation.y = -a + Math.PI / 2; G.add(g);
+    domMesh(new THREE.BoxGeometry(w, h, 2.4), block, g, 0, h / 2, 0);
+    for (let y = 1.4; y < h - 0.8; y += 1.6) domMesh(new THREE.BoxGeometry(w * 0.86, 0.36, 2.46), win, g, 0, y, 0, 0, false);
+  }
+  const drawSign = (g2, w2, h2) => {
+    g2.fillStyle = '#9c1820'; g2.fillRect(0, 0, w2, h2); g2.strokeStyle = '#f2c94c'; g2.lineWidth = 10; g2.strokeRect(10, 10, w2 - 20, h2 - 20);
+    g2.font = '400 112px "Black Han Sans", sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = '#ffe27a'; g2.fillText('모두 평등', w2 / 2, h2 * 0.44);
+    g2.font = '400 38px "Black Han Sans", sans-serif'; g2.fillStyle = '#ffd0cc'; g2.fillText('코윤은 조금 더 평등', w2 / 2, h2 * 0.8);
+  };
+  const signTex = canvasTex(640, 240, drawSign);
+  if (document.fonts && document.fonts.load) document.fonts.load('112px "Black Han Sans"').then(() => { drawSign(signTex.image.getContext('2d'), 640, 240); signTex.needsUpdate = true; }).catch(() => {});
+  for (let i = 0; i < 3; i++) {
+    const a = i / 3 * TAU + 0.9, m = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 2.8), new THREE.MeshBasicMaterial({ map: signTex, color: 0xc8c8c8 }));
+    m.position.set(Math.cos(a) * 19.6, 5.2, Math.sin(a) * 19.6); m.lookAt(0, 5.2, 0); G.add(m);
+  }
+  return G;
+})();
 // (V66) 「광대지옥」 (제웅): a red hell rises round the fight — giant pointy cheekbones jut out of the ground on every side, cracks of red in the floor
 const hellPit = (() => {
   const G = new THREE.Group(); G.visible = false; scene.add(G);
@@ -307,11 +336,13 @@ const ENV = Object.assign({}, ARENA_ENV, {
   court: { top: 0x1c2030, mid: 0x3a4258, bot: 0x6a6e80, fog: 0x2a2e3c, ground: 0xc8904a, outer: 0x8a6a3a, hs: 0xfff6e8, hg: 0x5a4020, hi: 0.86, key: 0.8, stars: 0, near: 26, far: 110, moon: 0, mote: 0xfff2d0 },
   // (V66) 오줌받아라: a yellowish tiled restroom under flat light; 광대지옥: a red sky over a dark floor
   toilet: { top: 0xf6eab8, mid: 0xe8d890, bot: 0xd8c870, fog: 0xe0d290, ground: 0xd6cc9c, outer: 0xb8a868, hs: 0xfffbe8, hg: 0x8a7a30, hi: 0.86, key: 0.72, stars: 0, near: 24, far: 110, moon: 0, mote: 0xfff1a0 },
-  hell: { top: 0x1a0406, mid: 0x4a0a0c, bot: 0x8a1a14, fog: 0x3a0808, ground: 0x2e1010, outer: 0x1a0606, hs: 0xffb0a0, hg: 0x200404, hi: 0.8, key: 0.6, stars: 0, near: 20, far: 95, moon: 0, mote: 0xff6a3a }
+  hell: { top: 0x1a0406, mid: 0x4a0a0c, bot: 0x8a1a14, fog: 0x3a0808, ground: 0x2e1010, outer: 0x1a0606, hs: 0xffb0a0, hg: 0x200404, hi: 0.8, key: 0.6, stars: 0, near: 20, far: 95, moon: 0, mote: 0xff6a3a },
+  // (V5.7) 사회주의: a grey square under a dull red sky
+  social: { top: 0x4a1418, mid: 0x7a3434, bot: 0xb89088, fog: 0x6a4644, ground: 0x6a6468, outer: 0x4a4448, hs: 0xffe4dc, hg: 0x3a2c2c, hi: 0.82, key: 0.7, stars: 0, near: 24, far: 110, moon: 0, mote: 0xffd0b0 }
 });
-const DOMAIN_ENVS = ['void', 'shrine', 'swords', 'garden', 'volcano', 'court', 'toilet', 'hell'];
+const DOMAIN_ENVS = ['void', 'shrine', 'swords', 'garden', 'volcano', 'court', 'toilet', 'hell', 'social'];
 let envBase = 'school', envName = 'school';
-const envW = { void: 0, shrine: 0, swords: 0, garden: 0, volcano: 0, court: 0, toilet: 0, hell: 0 };
+const envW = { void: 0, shrine: 0, swords: 0, garden: 0, volcano: 0, court: 0, toilet: 0, hell: 0, social: 0 };
 const cA = new THREE.Color(), cB = new THREE.Color();
 const KEY_C = 0xfff1e0, MOON_C = 0xdfe4ff;
 function applyEnv(from, to, p) {
@@ -342,7 +373,7 @@ function setTheme(id) {
   moteStyle(id);
   rain.visible = id === 'rooftop';
   for (const k of DOMAIN_ENVS) envW[k] = 0;
-  shrine.visible = false; voidRings.visible = false; swordField.visible = false; garden.visible = false; ironMount.visible = false; court.visible = false; toiletRoom.visible = false; hellPit.visible = false;
+  shrine.visible = false; voidRings.visible = false; swordField.visible = false; garden.visible = false; ironMount.visible = false; court.visible = false; toiletRoom.visible = false; hellPit.visible = false; socialSquare.visible = false;
   applyEnv(ENV[id], ENV[id], 1);
 }
 // (V63) 최적화 모드 lets go of every arena built so far and of its floor picture (they are made again when next needed):
@@ -404,6 +435,7 @@ function setEnv(name, ms) {
   if (name === 'court') court.visible = true;
   if (name === 'toilet') toiletRoom.visible = true;
   if (name === 'hell') hellPit.visible = true;
+  if (name === 'social') socialSquare.visible = true;
   const w0 = Object.assign({}, envW);
   const dressed0 = DOMAIN_ENVS.includes(prev) ? 0 : 1, dressed1 = DOMAIN_ENVS.includes(name) ? 0 : 1;
   return go(tween(ms || 700, p => {
@@ -421,6 +453,7 @@ function setEnv(name, ms) {
     if (envName !== 'court') court.visible = false;
     if (envName !== 'toilet') toiletRoom.visible = false;
     if (envName !== 'hell') hellPit.visible = false;
+    if (envName !== 'social') socialSquare.visible = false;
   }));
 }
 function updateWorld(dt, rt) {
@@ -464,6 +497,7 @@ function updateWorld(dt, rt) {
   if (court.visible) court.position.y = -14 * (1 - EASE.out(envW.court)); // the court's hoops and stands rise out of the floor
   if (toiletRoom.visible) toiletRoom.position.y = -12 * (1 - EASE.out(envW.toilet)); // (V66) the restroom rises out of the floor
   if (hellPit.visible) hellPit.position.y = -16 * (1 - EASE.out(envW.hell));      // (V66) the cheekbones jut up out of hell
+  if (socialSquare.visible) socialSquare.position.y = -16 * (1 - EASE.out(envW.social)); // (V5.7) the square rises out of the floor
   const col = themeObj.colony;
   if (col && col.visible) col.userData.dome.material.uniforms.t.value = rt;
 }

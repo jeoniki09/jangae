@@ -7,7 +7,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <h3 id="codexName-gojo">한길</h3>
         <h4>패시브</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>최강</b><span class="ab-meta">막기·회피 불가 · 적의 공격력 증가를 그대로</span></div><p>한길의 공격은 무엇으로도 막거나 피할 수 없어요. 방패·회피<span class="ur">·블록슛·대충 막기·덩어리 방패·거울·브레인 악셀</span>이 모두 안 통해요(방어력은 그대로 적용돼요).</p><p>그리고 적 가운데 공격력 증가가 가장 높은 쪽만큼 한길의 공격력도 올라요. 상대가 공격력 +30%라면 한길도 +30%를 더 얻어요.</p></li>
+          <li><div class="ab-head"><b>최강</b><span class="ab-meta">막기·회피 불가 · 적의 공격력 증가를 그대로</span></div><p>한길의 공격은 무엇으로도 막거나 피할 수 없어요. 방패·회피·브레인 악셀<span class="ur">·블록슛·대충 막기·덩어리 방패·거울</span>이 모두 안 통해요(방어력은 그대로 적용돼요).</p><p>그리고 적 가운데 공격력 증가가 가장 높은 쪽만큼 한길의 공격력도 올라요. 상대가 공격력 +30%라면 한길도 +30%를 더 얻어요.</p></li>
           <li><div class="ab-head"><b>방패</b><span class="ab-meta">막기 {{BLOCK_BY_SLOT.map(x => round(x * 100)).join('/')}}% · 못 막아도 방어력 +{{100 - p('infinityGuard')}}%</span></div><p>날아오는 공격을 방패로 막아 피해를 0으로 만들어요. 막을 확률은 상대 기술의 칸에 따라 평타 {{round(BLOCK_BY_SLOT[0] * 100)}}%, 능력1 {{round(BLOCK_BY_SLOT[1] * 100)}}%, 능력2 {{round(BLOCK_BY_SLOT[2] * 100)}}%, 능력3 {{round(BLOCK_BY_SLOT[3] * 100)}}%, 능력4 {{round(BLOCK_BY_SLOT[4] * 100)}}%예요. 못 막은 공격에도 방어력 +{{100 - p('infinityGuard')}}%가 적용돼요.</p><ul class="sub"><li>영역의 공격은 막지 못해요.</li><li>기본 공격만 쓸 수 있는 동안에는 방패가 꺼져요.</li></ul></li>
           <li><div class="ab-head"><b>크리에이티브 모드 ◇</b><span class="ab-meta">주력 절반 · 방어력 +{{p('sixEyesCut')}}% · 영역 쿨타임 {{t('sixEyesDomCd')}}턴 · 체력 {{t('eyesLostAt')}} 이하면 꺼짐</span></div><p>재료가 무한이라 기술·영역·황금 사과에 드는 주력이 {{100 - p('sixEyesRate')}}% 줄고, 방어력이 {{p('sixEyesCut')}}% 더 올라요(방패와 합쳐 +{{100 - p('infinityGuard') + p('sixEyesCut')}}%). 영역이 끝난 뒤 다시 펼칠 때까지 기다리는 턴도 {{t('domCdAfter')}}번에서 {{t('sixEyesDomCd')}}번으로 줄어요. 체력이 {{t('eyesLostAt')}} 이하로 떨어지면 서바이벌 모드가 되어 이 효과가 모두 사라져요.</p></li>
           <li><div class="ab-head"><b>허둥지둥</b><span class="ab-meta">기술에 맞으면 {{p('gojoBurn')}}% · 다음 행동은 기본 공격만</span></div><p>한길의 기술(능력1~4)에 맞은 상대는 {{p('gojoBurn')}}% 확률로 허둥대서 다음 행동에 기본 공격만 할 수 있어요. 대도에게는 안 통해요.</p></li>
@@ -169,6 +169,11 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <ul class="abil">
           <li><div class="ab-head"><b>브레인 악셀</b><span class="ab-meta">적이 {{t('brainEvery')}}번 행동하면 충전 · 기술 1번 취소 + 왼손 카운터 {{d('counter')}}</span></div><p>코윤은 상대의 수를 미리 읽어요. 적이 {{t('brainEvery')}}번 행동할 때마다 브레인 악셀이 충전돼요. 충전된 채로 코윤을 노린 기술이 오면:</p><ul class="sub"><li>그 기술은 아예 나가지 않아요(주력은 그대로 써요).</li><li>곧바로 왼손 카운터로 받아쳐요({{d('counter')}}).</li><li>기본 공격, 한길의 공격, 영역을 펼친 쪽의 공격, 소환수의 공격은 읽지 못해요.</li></ul></li>
           <li><div class="ab-head"><b>독</b><span class="ab-meta">한 몸에 최대 {{t('poisonMax')}}겹 · 겹당 {{t('poisonDmg')}}</span></div><p>독 묻히기·재산몰수에 맞으면 독이 쌓여요. 독이 있는 상대는 자기 턴이 올 때마다(멈춘 턴에도) 겹당 {{t('poisonDmg')}}의 피해를 입고, 독이 한 겹씩 빠져요.</p></li>
+          <li><div class="ab-head"><b>좌익</b><span class="ab-meta">한길·홍림·조바오·채호·형진 상대 · 공격력 +{{p('leftAtk')}}% · 방어력 +{{p('leftDef')}}%</span></div><p>뼛속까지 좌파예요. 한길·홍림·조바오<span class="ur">·채호·형진</span>과 싸울 때는 공격력 +{{p('leftAtk')}}%, 방어력 +{{p('leftDef')}}%가 돼요. 조바오의 드럼통도 코윤에게는 안 통해요. 드럼통 가두기에 갇히지 않고, 드럼통 폭탄도 코윤의 방어력은 무시하지 못해요.</p></li>
+        </ul>
+        <h4>영역전개</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>「사회주의」</b><span class="ab-meta">주력 {{t('domCostLow')}} · {{t('socialHits')}}번 × {{dr('socialDmg')}} · 적 공격력·방어력 증가 없앰 · 코윤 방어력 +{{p('socialSelfDef')}}%</span></div><p>사방에 붉은 깃발이 올라가고 “모두 평등”이라고 적힌 간판이 서요. 적 모두에게 빨간 도장이 {{t('socialHits')}}번 찍혀요.</p><ul class="sub"><li>영역이 열린 동안 적의 공격력·방어력 증가가 모두 사라져요(우유·여장·공부·AURA·방패의 방어력 등). 줄어드는 쪽(젖음 등)은 그대로예요.</li><li>코윤만 방어력 +{{p('socialSelfDef')}}%예요. 모두 평등하지만, 코윤은 조금 더 평등해요.</li></ul></li>
         </ul>
         <h4>능력</h4>
         <ul class="abil">
@@ -179,35 +184,37 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
           <li><div class="ab-head"><b>해독제</b><span class="ab-meta">반전술식 · 주력 {{RCT_COST}} · 회복 {{r('rctHeal')}} · 한 판에 {{ch('koyun', 'rctMax')}}번</span></div><p>왼손으로 해독제를 들이켜요. 체력을 회복해요.</p></li>
         </ul>
       </article>
-      <article class="fighter-card duo-card" id="card-jaegyu" aria-labelledby="codexName-jaegyu">
-        <p class="eyebrow">축구</p>
-        <h3 id="codexName-jaegyu">재규</h3>
-        <h4>둘이서 한 명</h4>
+      <article class="fighter-card" id="card-jaegyu" aria-labelledby="codexName-jaegyu">
+        <p class="eyebrow">축구 · 안경</p>
+        <h3 id="codexName-jaegyu">규언</h3>
+        <p>열정은 넘치는데 실력은 아직이에요. 공이 자꾸 엉뚱한 데로 가요. 대신 AURA를 느끼고, AURA가 쌓이면 누구보다 무서워져요. (V5.7 전에는 재원과 함께 「재규」였어요.)</p>
+        <h4>패시브</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>규언 + 재원 두 사람</b><span class="ab-meta">체력 각 {{t('duoHp')}} · 공격하고 맞으면 교체 · 둘 다 쓰러져야 패배</span></div><p>재규는 축구하는 두 사람, <b>규언</b>(안경)과 <b>재원</b>이에요. 앞에 나온 사람이 공격하고, 그 자리에 남아 상대 공격을 한 번 맞은 뒤 다른 사람과 교체돼요. 그 사이 아무도 안 때리면 재규의 다음 차례에 교체돼요. 재규가 후공이면 규언이 첫 공격을 맞자마자 재원과 교체돼요.</p><ul class="sub"><li>체력은 각자 {{t('duoHp')}}이에요. 앞사람이 쓰러지면 다른 사람이 바로 나와요.</li><li>뒤에서 쉬는 사람은 재규가 행동할 때마다 주력 +{{t('benchCe')}}, 체력 +{{t('benchHeal')}}을 회복해요.</li><li>같은 기술 이름이라도 누가 쓰느냐에 따라 완전히 달라요.</li></ul></li>
+          <li><div class="ab-head"><b>AURA</b><span class="ab-meta">패시브 · 규언 턴마다 {{p('auraUpP')}}% +0~{{t('auraStep')}} · {{100 - p('auraUpP')}}% −0~{{t('auraStep')}}</span></div><p>규언의 턴마다 AURA가 오르거나({{p('auraUpP')}}%) 떨어져요({{100 - p('auraUpP')}}%). AURA 10마다 공격력·방어력 ±{{round(TUNE.auraK * 100000) / 100}}%예요(가장 낮을 때 공격력 −50%, 방어력 −{{round(-TUNE.auraMin * TUNE.auraK * 1000) / 10}}%).</p><ul class="sub"><li>같은 팀 재원의 완벽한 패스를 받으면 AURA +{{t('passAura')}}.</li><li><b>AURA가 {{t('auraInf')}}을 넘으면 「AURA +무한」</b> — 그 판 내내 공격력 +{{round(TUNE.auraInfAtk * 100)}}%, 방어력 +{{p('auraInfDef')}}%.</li></ul></li>
         </ul>
-        <div class="duo-who g">
-          <div class="dw-h"><span class="av" data-c="jaegyu"></span><div><b>규언</b><small>안경 · 주력 {{TUNE.duoCe.g[0]}} / {{TUNE.duoCe.g[1]}}</small></div></div>
-          <p>열정은 넘치는데 실력은 아직이에요. 공이 자꾸 엉뚱한 데로 가요. 대신 AURA를 느끼고, AURA가 쌓이면 누구보다 무서워져요.</p>
-          <ul class="abil">
-            <li><div class="ab-head"><b>AURA</b><span class="ab-meta">패시브 · 규언 턴마다 {{p('auraUpP')}}% +0~{{t('auraStep')}} · {{100 - p('auraUpP')}}% −0~{{t('auraStep')}}</span></div><p>규언의 턴마다 AURA가 오르거나({{p('auraUpP')}}%) 떨어져요({{100 - p('auraUpP')}}%). AURA 10마다 공격력·방어력 ±1%예요(가장 낮을 때 −50%).</p><ul class="sub"><li>재원의 완벽한 패스를 받으면 AURA +{{t('passAura')}}.</li><li><b>AURA가 {{t('auraInf')}}을 넘으면 「AURA +무한」</b> — 그 판 내내 공격력 +{{round(TUNE.auraInfAtk * 100)}}%, 방어력 +{{p('auraInfDef')}}%.</li></ul></li>
-            <li><div class="ab-head"><b>리프팅 (0~5개)</b><span class="ab-meta">평타 · 피해 {{d('liftG')}}</span></div><p>공을 몇 번 못 띄우고 떨어뜨려요. 크리티컬이 터질 수 있어요.</p></li>
-            <li><div class="ab-head"><b>삑사리 패스</b><span class="ab-meta">능력1 · 주력 {{c('passG')}} · 피해 {{d('passG')}}</span></div><p>엉뚱한 데로 차 버린 공이 튕겨서 상대에게 맞아요.</p></li>
-            <li><div class="ab-head"><b>「어어?」 드리블</b><span class="ab-meta">능력2 · 주력 {{c('dribG')}} · 피해 {{d('dribG')}} · {{p('dribGBurn')}}% 기본 공격만</span></div><p>공에 발이 걸려 상대에게 넘어져요. 너무 어이없어서 {{p('dribGBurn')}}% 확률로 상대는 다음 행동에 기본 공격만 해요.</p></li>
-            <li><div class="ab-head"><b>소녀 슛</b><span class="ab-meta">능력3 · 주력 {{c('shootG')}} · 피해 {{d('shootG')}}</span></div><p>힘없이 데굴데굴 굴러가는 슛이에요.</p></li>
-          </ul>
-        </div>
-        <div class="duo-who j">
-          <div class="dw-h"><span class="av" data-c="jaegyuJ"></span><div><b>재원</b><small>주력 {{TUNE.duoCe.j[0]}} / {{TUNE.duoCe.j[1]}}</small></div></div>
-          <p>그냥 잘해요. 표정 하나 안 바꾸고 공을 다뤄요. 처음부터 강한 쪽이고, 가끔 신이 나면 더 강해져요.</p>
-          <ul class="abil">
-            <li><div class="ab-head"><b>신남</b><span class="ab-meta">패시브 · 재원 턴마다 {{p('hypeP')}}% · {{t('hypeTurns')}}턴 · 공격력 +{{p('hypeAtk')}}% · 방어력 +{{p('hypeDef')}}%</span></div><p>재원의 턴마다 {{p('hypeP')}}% 확률로 신이 나서, 재원의 턴 {{t('hypeTurns')}}번 동안 공격력 +{{p('hypeAtk')}}%, 방어력 +{{p('hypeDef')}}%가 돼요.</p></li>
-            <li><div class="ab-head"><b>리프팅 (10~100개)</b><span class="ab-meta">평타 · 피해 {{d('liftJ')}}</span></div><p>공을 계속 띄우다 그대로 차 넣어요. 크리티컬이 터질 수 있어요.</p></li>
-            <li><div class="ab-head"><b>완벽한 패스</b><span class="ab-meta">능력1 · 주력 {{c('passJ')}} · 피해 {{d('passJ')}} · 규언 AURA +{{t('passAura')}}</span></div><p>상대를 맞히고 튕긴 공이 규언에게 가서, 규언의 AURA가 +{{t('passAura')}} 올라요.</p></li>
-            <li><div class="ab-head"><b>슈슈슉 드리블</b><span class="ab-meta">능력2 · 주력 {{c('dribJ')}} · 피해 {{d('dribJ')}} · 상대 방어력 무시</span></div><p>왼쪽, 오른쪽, 왼쪽으로 제치고 들어가요. 상대 자신의 방어력을 무시해요.</p></li>
-            <li><div class="ab-head"><b>콜파머 슛</b><span class="ab-meta">능력3 · 주력 {{c('shootJ')}} · 피해 {{d('shootJ')}} · {{p('shootStun')}}% 1턴 정지 · {{t('shootCd')}}턴 쉼</span></div><p>침착하게 감아 차요. {{p('shootStun')}}% 확률로 상대가 1턴 멈춰요. 쓰고 나면 {{t('shootCd')}}턴 동안 못 써요.</p></li>
-          </ul>
-        </div>
+        <h4>능력</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>리프팅 (0~5개)</b><span class="ab-meta">평타 · 피해 {{d('liftG')}}</span></div><p>공을 몇 번 못 띄우고 떨어뜨려요. 크리티컬이 터질 수 있어요.</p></li>
+          <li><div class="ab-head"><b>삑사리 패스</b><span class="ab-meta">능력1 · 주력 {{c('passG')}} · 피해 {{d('passG')}}</span></div><p>엉뚱한 데로 차 버린 공이 튕겨서 상대에게 맞아요.</p></li>
+          <li><div class="ab-head"><b>「어어?」 드리블</b><span class="ab-meta">능력2 · 주력 {{c('dribG')}} · 피해 {{d('dribG')}} · {{p('dribGBurn')}}% 기본 공격만</span></div><p>공에 발이 걸려 상대에게 넘어져요. 너무 어이없어서 {{p('dribGBurn')}}% 확률로 상대는 다음 행동에 기본 공격만 해요.</p></li>
+          <li><div class="ab-head"><b>소녀 슛</b><span class="ab-meta">능력3 · 주력 {{c('shootG')}} · 피해 {{d('shootG')}}</span></div><p>힘없이 데굴데굴 굴러가는 슛이에요.</p></li>
+        </ul>
+      </article>
+      <article class="fighter-card" id="card-jaegyuJ" aria-labelledby="codexName-jaegyuJ">
+        <p class="eyebrow">축구</p>
+        <h3 id="codexName-jaegyuJ">재원</h3>
+        <p>그냥 잘해요. 표정 하나 안 바꾸고 공을 다뤄요. 자주 신이 나서 더 강해져요. (V5.7 전에는 규언과 함께 「재규」였어요.)</p>
+        <h4>패시브</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>신남</b><span class="ab-meta">패시브 · 재원 턴마다 {{p('hypeP')}}% · {{t('hypeTurns')}}턴 · 공격력 +{{p('hypeAtk')}}% · 방어력 +{{p('hypeDef')}}%</span></div><p>재원의 턴마다 {{p('hypeP')}}% 확률로 신이 나서, 재원의 턴 {{t('hypeTurns')}}번 동안 공격력 +{{p('hypeAtk')}}%, 방어력 +{{p('hypeDef')}}%가 돼요.</p></li>
+        </ul>
+        <h4>능력</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>리프팅 (10~100개)</b><span class="ab-meta">평타 · 피해 {{d('liftJ')}}</span></div><p>공을 계속 띄우다 그대로 차 넣어요. 크리티컬이 터질 수 있어요.</p></li>
+          <li><div class="ab-head"><b>완벽한 패스</b><span class="ab-meta">능력1 · 주력 {{c('passJ')}} · 피해 {{d('passJ')}} · 같은 팀 규언 AURA +{{t('passAura')}}</span></div><p>상대를 맞히는 완벽한 패스예요. 같은 팀에 규언이 있으면 튕긴 공이 규언에게 가서, 규언의 AURA가 +{{t('passAura')}} 올라요.</p></li>
+          <li><div class="ab-head"><b>슈슈슉 드리블</b><span class="ab-meta">능력2 · 주력 {{c('dribJ')}} · 피해 {{d('dribJ')}} · 상대 방어력 무시</span></div><p>왼쪽, 오른쪽, 왼쪽으로 제치고 들어가요. 상대 자신의 방어력을 무시해요.</p></li>
+          <li><div class="ab-head"><b>콜파머 슛</b><span class="ab-meta">능력3 · 주력 {{c('shootJ')}} · 피해 {{d('shootJ')}} · {{p('shootStun')}}% 1턴 정지 · {{t('shootCd')}}턴 쉼</span></div><p>침착하게 감아 차요. {{p('shootStun')}}% 확률로 상대가 1턴 멈춰요. 쓰고 나면 {{t('shootCd')}}턴 동안 못 써요.</p></li>
+        </ul>
       </article>
       <article class="fighter-card" id="card-geto" aria-labelledby="codexName-geto">
         <p class="eyebrow">상위호환</p>
@@ -246,7 +253,7 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
         <h3 id="codexName-hyungjin">형진</h3>
         <h4>패시브</h4>
         <ul class="abil">
-          <li><div class="ab-head"><b>공부</b><span class="ab-meta">{{t('studyStart')}}단계에서 시작 · 기술마다 +{{r('studySkill')}}단계 · 최대 {{t('studyMax')}} · 단계마다 공격력 +{{p('studyAtk')}}% · 방어력 +{{p('studyDef')}}%</span></div><p>공부 단계 {{t('studyStart')}}에서 시작해, 기술을 쓸 때마다 {{r('studySkill')}} 올라요(기본 공격은 빼고, 최대 {{t('studyMax')}}단계). 단계마다 공격력 +{{p('studyAtk')}}%, 방어력 +{{p('studyDef')}}%(100단계에서 공격력 +{{round(TUNE.studyAtk * TUNE.studyMax * 100)}}%, 방어력 +{{round(TUNE.studyDef * TUNE.studyMax * 100)}}%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요.</p></li>
+          <li><div class="ab-head"><b>공부</b><span class="ab-meta">{{t('studyStart')}}단계에서 시작 · 기술마다 +{{r('studySkill')}}단계 · 최대 {{t('studyMax')}} · 단계마다 공격력 +{{round(TUNE.studyAtk * 10000) / 100}}% · 방어력 +{{p('studyDef')}}%</span></div><p>공부 단계 {{t('studyStart')}}에서 시작해, 기술을 쓸 때마다 {{r('studySkill')}} 올라요(기본 공격은 빼고, 최대 {{t('studyMax')}}단계). 단계마다 공격력 +{{round(TUNE.studyAtk * 10000) / 100}}%, 방어력 +{{p('studyDef')}}%(100단계에서 공격력 +{{round(TUNE.studyAtk * TUNE.studyMax * 100)}}%, 방어력 +{{round(TUNE.studyDef * TUNE.studyMax * 100)}}%). 동연의 뱉은 덩어리가 달려드는 건 공부로 못 줄여요. 처음엔 약해도 뒤로 갈수록 무서워져요.</p></li>
         </ul>
         <h4>능력</h4>
         <ul class="abil">
@@ -303,17 +310,32 @@ const CODEX_T = `      <article class="fighter-card" id="card-gojo" aria-labelle
           <li><div class="ab-head"><b>이게 왜 되지?</b><span class="ab-meta">반전술식 · 주력 {{RCT_COST}} · 회복 {{r('rctHeal')}} · 한 판에 {{ch('chaeho', 'rctMax')}}번</span></div><p>대충 문질렀을 뿐인데 상처가 나아요.</p></li>
         </ul>
       </article>
+      <article class="fighter-card" id="card-jahom" aria-labelledby="codexName-jahom">
+        <p class="eyebrow">짜파게티</p>
+        <h3 id="codexName-jahom">자홈</h3>
+        <h4>패시브</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>흥</b><span class="ab-meta">람자홈자홈자홈마다 +1 · 최대 {{t('grooveMax')}} · 흥 1마다 공격력 +{{p('grooveAtk')}}% · 제로투 +{{p('grooveK')}}%</span></div><p>람자홈자홈자홈을 부를 때마다 흥이 1씩 올라요(최대 {{t('grooveMax')}}). 흥은 판 내내 남고, 흥 1마다 공격력이 +{{p('grooveAtk')}}%예요. 제로투는 흥 1마다 피해가 {{p('grooveK')}}% 더 커져요(4급 제한 {{cap(4, 4)}}까지).</p></li>
+        </ul>
+        <h4>능력</h4>
+        <ul class="abil">
+          <li><div class="ab-head"><b>짜파게티 채찍</b><span class="ab-meta">평타 · 피해 {{d('hairWhip')}}</span></div><p>고개를 휙 돌려 짜파게티 같은 머리카락으로 후려쳐요. 크리티컬이 터질 수 있어요.</p></li>
+          <li><div class="ab-head"><b>짜장 범벅</b><span class="ab-meta">능력1 · 주력 {{c('sauce')}} · 피해 {{d('sauce')}} · {{p('sauceBurn')}}% 기본 공격만</span></div><p>짜장 소스를 상대 얼굴에 끼얹어요. {{p('sauceBurn')}}% 확률로 눈에 들어가서, 상대는 다음 행동에 기본 공격만 해요.</p></li>
+          <li><div class="ab-head"><b>람자홈자홈자홈</b><span class="ab-meta">능력2 · 주력 {{c('ramja')}} · 피해 {{d('ramja')}} · {{p('ramjaStun')}}% 1턴 정지 · 흥 +1</span></div><p>주먹을 마이크 삼아 노래를 불러요. {{p('ramjaStun')}}% 확률로 노래가 머리에서 안 떠나 상대가 1턴 멈추고, 자홈은 흥이 1 올라요.</p></li>
+          <li><div class="ab-head"><b>제로투</b><span class="ab-meta">능력3 · 주력 {{c('zerotwo')}} · 피해 {{d('zerotwo')}} · 흥 1마다 +{{p('grooveK')}}% · {{t('zerotwoCd')}}턴 쉼</span></div><p>갑자기 제로투를 추다가 그 흐름 그대로 들이받아요. 흥이 많을수록 더 세게 때려요. 쓰고 나면 {{t('zerotwoCd')}}턴 동안 못 써요.</p></li>
+        </ul>
+      </article>
     <div class="common">
       <h3>공통 규칙</h3>
       <ul class="abil">
         <li><div class="ab-head"><b>대진</b><span class="ab-meta">팀당 1~3명</span></div><p>두 팀이 번갈아 한 명씩 행동하고, 팀 안에서는 돌아가며 나와요. 한 팀이 모두 쓰러지면 끝나요. 너무 길어지면 남은 체력 비율로 판정해요.</p><ul class="sub"><li><b>선공·후공 보정</b> — 먼저 하는 쪽의 첫 공격은 피해가 {{p('firstCut')}}% 줄고, 나중에 하는 쪽은 모두 주력 +{{t('secondCe')}}을 더 갖고 시작해요.</li><li>3명 팀에 특급이 한 명뿐이면, 그 특급은 팀 차례 두 번에 한 번씩 나와요.</li><li>광역기와 영역은 여러 명을 맞히면 한 명당 피해가 줄어요(2명 {{round(TUNE.aoeSplit[1] * 100)}}%, 3명 {{round(TUNE.aoeSplit[2] * 100)}}%).</li><li>직접 조작할 때 노릴 적은 자동으로 정해지고, 발밑 고리가 빛나요.</li><li>반사 피해처럼 양쪽이 한꺼번에 모두 쓰러지면, 그때 행동한 쪽이 판정으로 이겨요.</li></ul></li>
-        <li><div class="ab-head"><b>등급</b><span class="ab-meta">특급 · 1급 · 2급 · 3급<span class="ur"> · 4급</span></span></div><p>한길·홍림·야동이 특급, 예성·대도가 1급, 익배·조바오·제웅이 2급, <span class="ur">형진·호창·</span>재규가 3급이에요<span class="ur">(코윤·채호·주환·홍찬·동연은 4급)</span>. 특급이 아니면 공격마다 최대 피해가 정해져 있어요.</p><ul class="sub"><li>1급: 평타 {{cap(1, 0)}} · 능력 {{cap(1, 1)}}/{{cap(1, 2)}}/{{cap(1, 3)}}/{{cap(1, 4)}}</li><li>2급: 평타 {{cap(2, 0)}} · 능력 {{cap(2, 1)}}/{{cap(2, 2)}}/{{cap(2, 3)}}/{{cap(2, 4)}}</li><li>3급: 평타 {{cap(3, 0)}} · 능력 {{cap(3, 1)}}/{{cap(3, 2)}}/{{cap(3, 3)}}/{{cap(3, 4)}}</li><li class="ur">4급: 평타 {{cap(4, 0)}} · 능력 {{cap(4, 1)}}/{{cap(4, 2)}}/{{cap(4, 3)}}/{{cap(4, 4)}}</li></ul><p>공격력 증가와 크리티컬은 이 제한에 들어가지 않아요.</p></li>
-        <li><div class="ab-head"><b>체력 · 주력 · 회복</b><span class="ab-meta">행동마다 주력 +{{t('regen')}}</span></div><p>체력은 특급 {{ch('gojo', 'hp')}}, 1급 {{ch('kashimo', 'hp')}}, 나머지 {{ch('megumi', 'hp')}}이에요(재규는 두 사람이 {{t('duoHp')}}씩). 주력은 기술을 쓰는 데 들고, 자기 행동이 끝날 때마다 누구나 {{t('regen')}}씩, 게임이 {{t('lateAt')}}턴이 되면 {{t('lateRegen')}}씩 차요. 한길은 주력 {{ch('gojo', 'ceStart')}}으로 시작해 최대 {{ch('gojo', 'ceMax')}}, 나머지는 {{ch('yuta', 'ceStart')}}으로 시작해 최대 {{ch('yuta', 'ceMax')}}이에요(대도는 주력이 없어요). 기본 공격은 주력 없이 쓸 수 있어요.</p><ul class="sub"><li><b>반전술식</b>(주력 {{RCT_COST}}) — 한길 {{ch('gojo', 'rctMax')}}번, 홍림 {{ch('yuta', 'rctMax')}}번, 야동 {{ch('nanami', 'rctMax')}}번, 조바오 {{ch('panda', 'rctMax')}}번<span class="ur">, 주환 {{ch('jogo', 'rctMax')}}번, 코윤 {{ch('koyun', 'rctMax')}}번, 채호 {{ch('chaeho', 'rctMax')}}번</span>. 체력을 크게 회복해요.</li><li><b>자연회복</b>(누구나) — 한 턴 쉬면 다음 턴에 체력 {{r('restHeal')}} 회복. 그 뒤 {{t('restCd')}}턴 동안 다시 못 쉬어요.</li><li>젖어 있으면 어떤 회복도 못 해요.</li></ul></li>
+        <li><div class="ab-head"><b>등급</b><span class="ab-meta">특급 · 1급 · 2급<span class="ur"> · 3급</span> · 4급</span></div><p>한길·홍림·야동이 특급, 예성·대도가 1급, 익배·조바오·제웅이 2급<span class="ur">, 형진·호창이 3급</span>, 코윤·규언·재원<span class="ur">·채호·주환·홍찬·동연·자홈</span>이 4급이에요. 특급이 아니면 공격마다 최대 피해가 정해져 있어요.</p><ul class="sub"><li>1급: 평타 {{cap(1, 0)}} · 능력 {{cap(1, 1)}}/{{cap(1, 2)}}/{{cap(1, 3)}}/{{cap(1, 4)}}</li><li>2급: 평타 {{cap(2, 0)}} · 능력 {{cap(2, 1)}}/{{cap(2, 2)}}/{{cap(2, 3)}}/{{cap(2, 4)}}</li><li class="ur">3급: 평타 {{cap(3, 0)}} · 능력 {{cap(3, 1)}}/{{cap(3, 2)}}/{{cap(3, 3)}}/{{cap(3, 4)}}</li><li>4급: 평타 {{cap(4, 0)}} · 능력 {{cap(4, 1)}}/{{cap(4, 2)}}/{{cap(4, 3)}}/{{cap(4, 4)}}</li></ul><p>공격력 증가와 크리티컬은 이 제한에 들어가지 않아요.</p></li>
+        <li><div class="ab-head"><b>체력 · 주력 · 회복</b><span class="ab-meta">행동마다 주력 +{{t('regen')}}</span></div><p>체력은 특급 {{ch('gojo', 'hp')}}, 1급 {{ch('kashimo', 'hp')}}, 나머지 {{ch('megumi', 'hp')}}이에요. 주력은 기술을 쓰는 데 들고, 자기 행동이 끝날 때마다 누구나 {{t('regen')}}씩, 게임이 {{t('lateAt')}}턴이 되면 {{t('lateRegen')}}씩 차요. 한길은 주력 {{ch('gojo', 'ceStart')}}으로 시작해 최대 {{ch('gojo', 'ceMax')}}, 나머지는 {{ch('yuta', 'ceStart')}}으로 시작해 최대 {{ch('yuta', 'ceMax')}}이에요(대도는 주력이 없어요). 기본 공격은 주력 없이 쓸 수 있어요.</p><ul class="sub"><li><b>반전술식</b>(주력 {{RCT_COST}}) — 한길 {{ch('gojo', 'rctMax')}}번, 홍림 {{ch('yuta', 'rctMax')}}번, 야동 {{ch('nanami', 'rctMax')}}번, 조바오 {{ch('panda', 'rctMax')}}번, 코윤 {{ch('koyun', 'rctMax')}}번<span class="ur">, 주환 {{ch('jogo', 'rctMax')}}번, 채호 {{ch('chaeho', 'rctMax')}}번</span>. 체력을 크게 회복해요.</li><li><b>자연회복</b>(누구나) — 한 턴 쉬면 다음 턴에 체력 {{r('restHeal')}} 회복. 그 뒤 {{t('restCd')}}턴 동안 다시 못 쉬어요.</li><li>젖어 있으면 어떤 회복도 못 해요.</li></ul></li>
         <li><div class="ab-head"><b>공격력 · 방어력</b><span class="ab-meta">±N% · 방어력은 최대 {{p('defCap')}}%</span></div><p><b>공격력 +N%</b>면 주는 피해가 N% 늘고, <b>방어력 +N%</b>면 받는 피해가 N% 줄어요. −면 반대예요. 지금 붙어 있는 걸 모두 합친 값이 캐릭터 이름 아래에 나와요.</p></li>
         <li><div class="ab-head"><b>크리티컬</b><span class="ab-meta">평타 {{p('bfBase')}}% · 피해 {{t('bfMult')}}배</span></div><p>평타가 {{p('bfBase')}}% 확률로 {{t('bfMult')}}배 피해로 터져요. 방어력을 무시하고, 주력 +{{t('bfCe')}}, 맞은 상대는 {{p('bfStun')}}% 확률로 1턴 멈춰요.</p></li>
         <li><div class="ab-head"><b>기본 공격만</b><span class="ab-meta">다음 행동 1번</span></div><p>몇몇 기술(한길의 허둥지둥, 규언의 「어어?」 드리블 등)에 걸리면 다음 행동에 기본 공격만 할 수 있어요.</p></li>
-        <li><div class="ab-head"><b>영역전개</b><span class="ab-meta">주력 특급 {{t('domCost')}} · 그 외 {{t('domCostLow')}} · {{t('domFrom')}}턴부터 · {{t('domTurns')}}턴 동안</span></div><p>한길·홍림·야동·제웅·익배의 필살기예요. 게임이 {{t('domFrom')}}턴이 되면 펼칠 수 있어요.</p><ul class="sub"><li>펼치는 순간 적 모두에게 영역의 공격이 들어가요. <b>영역의 공격과 효과는 막거나 피할 수 없어요.</b></li><li>{{t('domTurns')}}턴 동안 열려 있고, 그동안 펼친 쪽은 공격력 +{{p('domBuffDmg') - 100}}%에 영역마다 고유한 효과가 걸려요.</li><li>다시 펼치기: 영역이 <b>끝난 뒤</b> 자기 턴 {{t('domCdAfter')}}번이 지나야 해요.</li></ul><ul class="sub"><li><b>모루 지옥</b>(한길) — 적 모두 정지</li><li><b>소인국</b>(홍림) — 홍림 공격력 +{{p('swordSelfAtk')}}%, 방어력 +{{p('swordSelfDef')}}%</li><li><b>오줌받아라</b>(야동) — 맞을 때마다 젖음(겹당 공격력·방어력 −{{p('peeAtk')}}%, 회복 불가)</li><li><b>광대지옥</b>(제웅) — 적이 준 피해의 {{p('hellBack')}}%를 자기가 입음</li><li><b>밤샘 피시방</b>(익배) — 적의 주력 소모 {{t('gardenCost')}}배</li></ul></li>
-        <li><div class="ab-head"><b>영역 대결</b><span class="ab-meta">즉시 판정</span></div><p>상대가 영역을 펼칠 때 나도 펼칠 수 있으면 맞받아칠 수 있어요. 직접 조작이면 <b>영역전개 · 간이영역 · 무시</b> 중에 골라요(영역전개 부적에 이길 확률이 나와요). 맞받아치면 그 자리에서 바로 승패가 정해져요.</p><ul class="sub"><li>이길 확률은 두 영역의 세기 비율로 정하고, 남은 주력이 10 많을 때마다 {{round(TUNE.clashCe * 1000)}}%p씩 더해져요({{round(TUNE.clashP[0] * 100)}}~{{round(TUNE.clashP[1] * 100)}}%). 세기: 한길 {{ch('gojo', 'domStr')}} · 홍림 {{ch('yuta', 'domStr')}} · 야동 {{ch('nanami', 'domStr')}} · 제웅 {{ch('nobara', 'domStr')}} · 익배 {{ch('megumi', 'domStr')}}.</li><li>내가 펼칠 때도 맞받아칠 수 있는 적이 있으면, 영역전개 부적에 그 적과 대결할 때의 승률이 나와요.</li><li>이긴 영역만 혼자 펼친 것처럼 열려요(첫 공격과 효과, {{t('domTurns')}}턴).</li><li>진 쪽은 주력만 쓰고 영역이 열리지 않아요. 다시 펼치기까지 자기 턴 {{t('domCdAfter')}}번을 기다려요.</li></ul></li>
+        <li><div class="ab-head"><b>영역전개</b><span class="ab-meta">주력 특급 {{t('domCost')}} · 그 외 {{t('domCostLow')}} · {{t('domFrom')}}턴부터 · {{t('domTurns')}}턴 동안</span></div><p>한길·홍림·야동·제웅·익배·코윤의 필살기예요. 게임이 {{t('domFrom')}}턴이 되면 펼칠 수 있어요.</p><ul class="sub"><li>펼치는 순간 적 모두에게 영역의 공격이 들어가요. <b>영역의 공격과 효과는 막거나 피할 수 없어요.</b></li><li>{{t('domTurns')}}턴 동안 열려 있고, 그동안 펼친 쪽은 공격력 +{{p('domBuffDmg') - 100}}%에 영역마다 고유한 효과가 걸려요.</li><li>다시 펼치기: 영역이 <b>끝난 뒤</b> 자기 턴 {{t('domCdAfter')}}번이 지나야 해요.</li></ul><ul class="sub"><li><b>모루 지옥</b>(한길) — 적 모두 정지</li><li><b>소인국</b>(홍림) — 홍림 공격력 +{{p('swordSelfAtk')}}%, 방어력 +{{p('swordSelfDef')}}%</li><li><b>오줌받아라</b>(야동) — 맞을 때마다 젖음(겹당 공격력·방어력 −{{p('peeAtk')}}%, 회복 불가)</li><li><b>광대지옥</b>(제웅) — 적이 준 피해의 {{p('hellBack')}}%를 자기가 입음</li><li><b>밤샘 피시방</b>(익배) — 적의 주력 소모 {{t('gardenCost')}}배</li><li><b>사회주의</b>(코윤) — 적의 공격력·방어력 증가가 사라지고, 코윤 방어력 +{{p('socialSelfDef')}}%</li></ul></li>
+        <li><div class="ab-head"><b>영역 대결</b><span class="ab-meta">즉시 판정</span></div><p>상대가 영역을 펼칠 때 나도 펼칠 수 있으면 맞받아칠 수 있어요. 직접 조작이면 <b>영역전개 · 간이영역 · 무시</b> 중에 골라요(영역전개 부적에 이길 확률이 나와요). 맞받아치면 그 자리에서 바로 승패가 정해져요.</p><ul class="sub"><li>이길 확률은 두 영역의 세기 비율로 정하고, 남은 주력이 10 많을 때마다 {{round(TUNE.clashCe * 1000)}}%p씩 더해져요({{round(TUNE.clashP[0] * 100)}}~{{round(TUNE.clashP[1] * 100)}}%). 세기: 한길 {{ch('gojo', 'domStr')}} · 홍림 {{ch('yuta', 'domStr')}} · 야동 {{ch('nanami', 'domStr')}} · 제웅 {{ch('nobara', 'domStr')}} · 익배 {{ch('megumi', 'domStr')}} · 코윤 {{ch('koyun', 'domStr')}}.</li><li>내가 펼칠 때도 맞받아칠 수 있는 적이 있으면, 영역전개 부적에 그 적과 대결할 때의 승률이 나와요.</li><li>이긴 영역만 혼자 펼친 것처럼 열려요(첫 공격과 효과, {{t('domTurns')}}턴).</li><li>진 쪽은 주력만 쓰고 영역이 열리지 않아요. 다시 펼치기까지 자기 턴 {{t('domCdAfter')}}번을 기다려요.</li></ul></li>
         <li><div class="ab-head"><b>간이영역</b><span class="ab-meta">누구나 · 주력 {{t('simpleCost')}}</span></div><p>적이 영역을 펼치는 순간 막아서, 영역의 첫 공격 피해를 {{100 - p('simpleDmg')}}% 줄이고 그 영역이 {{t('simpleTurns')}}턴만 열리게 해요. 영역의 효과는 그대로 받아요. 직접 조작이면 상대가 영역을 펼칠 때 쓸지 골라요.</p></li>
       </ul>
       <p class="note">매 판은 무작위예요. 승률은 승률 탭이나 1000판 돌리기로 볼 수 있어요(최적화 모드에서는 100판).</p>

@@ -37,7 +37,8 @@ for (let k = 0; k < N; k++) {
   const s = end.s || {}; const up = t => L[t].filter(id => s[id] && s[id].hp > 0);
   const cap = o.turnCap || 45 * all.length; if (end.turns >= cap) caps++;
   if (end.w !== 0 && end.w !== 1) note('no winner', JSON.stringify(end).slice(0, 120));
-  else { if (!up(end.w).length) note('winner has nobody standing', JSON.stringify([L, o])); if (end.turns < cap && up(1 - end.w).length) note('loser still standing before the cap', JSON.stringify([L, o]).slice(0, 200)); }
+  // (V5.7) both sides down at once is no fault: the decision rule gives it to the side that acted
+  else { if (!up(end.w).length && !(end.fin === 'decision' && !up(1 - end.w).length)) note('winner has nobody standing', JSON.stringify([L, o])); if (end.turns < cap && up(1 - end.w).length) note('loser still standing before the cap', JSON.stringify([L, o]).slice(0, 200)); }
 }
 console.log(fights + ' fights, ' + kinds.size + ' event kinds, ' + caps + ' reached the turn cap');
 console.log(bad.size ? [...bad.entries()].map(([k, v]) => k + ' ×' + v.n + ' e.g. ' + String(v.ex).slice(0, 220)).join('\n') : 'no problems');
